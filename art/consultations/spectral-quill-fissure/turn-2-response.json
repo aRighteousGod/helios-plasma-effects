@@ -1,0 +1,125 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "exposed": true,
+                "name": "fragmentFraction",
+                "type": "VAR",
+                "value": 0.08,
+                "var_type": "FLOAT"
+              },
+              {
+                "exposed": true,
+                "name": "firstSplitSeconds",
+                "type": "VAR",
+                "value": 0.16,
+                "var_type": "FLOAT"
+              },
+              {
+                "exposed": true,
+                "name": "splitSpreadSeconds",
+                "type": "VAR",
+                "value": 0.34,
+                "var_type": "FLOAT"
+              }
+            ],
+            "name": "Secondary Fragments",
+            "settings": {},
+            "type": "FOLDER"
+          },
+          {
+            "glsl": "void main() {\n  if (particle.emitter == armEmitter) {\n    int id = particle.id;\n    float samplePos = min(math.random(id ^ 7919) * 2.0, 1.999999);\n    float arm = floor(samplePos);\n    float across = fract(samplePos) * 2.0 - 1.0;\n    float along = math.random(id);\n    float age = max(particle.age, 0.0);\n    float bend = age / (age + max(bendTime, 0.001));\n    float heading = armHeading + mix(-9.0, 9.0, arm) + across * 2.0;\n    heading += sweepAngle * mix(0.55, 1.0, arm) * bend;\n    float speed = max(armSpeed, 0.0) * mix(0.72, 1.0, along);\n\n    // A small subset of the existing arm peels away after travelling with it.\n    float split = 0.0;\n    if (math.random(id ^ 104729) < clamp(fragmentFraction, 0.0, 1.0)) {\n      float delay = max(firstSplitSeconds, 0.0) + max(splitSpreadSeconds, 0.0) * math.random(id ^ 65537);\n      split = smoothstep(delay, delay + 0.06, age);\n      heading += split * (across < 0.0 ? -1.0 : 1.0) * mix(8.0, 21.0, abs(across));\n      speed *= 1.0 - 0.24 * split;\n    }\n    float angle = radians(heading);\n    particle.velocity = vec3(cos(angle), sin(angle), 0.0) * speed;\n\n    // Keep the dense common origin dim. A narrow amber seam develops downstream.\n    float seam = 1.0 - smoothstep(0.0, 0.45, abs(across));\n    float heat = mix(0.22, 0.82, smoothstep(0.0, 0.18, age)) * (1.0 - 0.38 * split);\n    particle.color = heat * mix(vec3(0.82, 0.18, 0.012), vec3(1.0, 0.57, 0.065), seam);\n  }\n}",
+            "name": "Sweeping Amber Arms",
+            "params": [
+              {
+                "default": 0,
+                "label": "Amber Source Emitter Index",
+                "name": "armEmitter",
+                "type": "INT"
+              },
+              {
+                "default": 0.0,
+                "label": "Launch Heading in XY (Degrees)",
+                "name": "armHeading",
+                "type": "FLOAT"
+              },
+              {
+                "default": 6.0,
+                "label": "Arm Speed",
+                "name": "armSpeed",
+                "type": "FLOAT"
+              },
+              {
+                "default": 85.0,
+                "label": "Outer Arm Sweep (Degrees)",
+                "name": "sweepAngle",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.45,
+                "label": "Time to Half Sweep (Seconds)",
+                "name": "bendTime",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          },
+          {
+            "glsl": "void main() {\n  if (particle.emitter == crackEmitter) {\n    int id = particle.id;\n    float samplePos = min(math.random(id ^ 7919) * 3.0, 2.999999);\n    float branch = floor(samplePos) - 1.0;\n    float across = fract(samplePos) * 2.0 - 1.0;\n    float along = math.random(id);\n    float age = max(particle.age, 0.0);\n    float spacing = clamp(fanAngle, 1.0, 120.0);\n    float halfWidth = clamp(crackWidth, 0.0, 0.25 * spacing);\n\n    // Preserve the middle heading and give the flanking fissures unequal angles and lengths.\n    float offset = branch < 0.0 ? -0.72 : branch * 1.18;\n    float heading = crackHeading + offset * spacing + across * halfWidth;\n    float lengthScale = branch < 0.0 ? 0.78 : 1.0 - 0.09 * branch;\n    float speed = max(crackSpeed, 0.0) * lengthScale * mix(0.45, 1.0, along);\n\n    // Divert existing grains at staggered ages. Bound the fork angle to keep gaps open.\n    float split = 0.0;\n    if (math.random(id ^ 104729) < clamp(fragmentFraction, 0.0, 1.0)) {\n      float delay = max(firstSplitSeconds, 0.0) + max(splitSpreadSeconds, 0.0) * math.random(id ^ 65537);\n      split = smoothstep(delay, delay + 0.06, age);\n      float forkAngle = min(17.0, 0.30 * spacing) * mix(0.6, 1.0, abs(across));\n      heading += split * (across < 0.0 ? -forkAngle : forkAngle);\n      speed *= 1.0 - 0.32 * split;\n    }\n    float angle = radians(heading);\n    particle.velocity = vec3(cos(angle), sin(angle), 0.0) * speed;\n\n    float seam = 1.0 - smoothstep(0.0, 0.30, abs(across));\n    float heat = mix(0.18, 0.78, smoothstep(0.0, 0.16, age)) * (1.0 - 0.45 * split);\n    particle.color = heat * mix(vec3(0.83, 0.22, 0.018), vec3(1.0, 0.76, 0.34), seam);\n  }\n}",
+            "name": "Three Incandescent Cracks",
+            "params": [
+              {
+                "default": 1,
+                "label": "Crack Source Emitter Index",
+                "name": "crackEmitter",
+                "type": "INT"
+              },
+              {
+                "default": 90.0,
+                "label": "Middle Crack Heading in XY (Degrees)",
+                "name": "crackHeading",
+                "type": "FLOAT"
+              },
+              {
+                "default": 38.0,
+                "label": "Reference Fan Spacing (Degrees)",
+                "name": "fanAngle",
+                "type": "FLOAT"
+              },
+              {
+                "default": 1.2,
+                "label": "Crack Half Width (Degrees)",
+                "name": "crackWidth",
+                "type": "FLOAT"
+              },
+              {
+                "default": 7.0,
+                "label": "Crack Speed",
+                "name": "crackSpeed",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Impact Silhouettes",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Impact Silhouettes\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"FOLDER\",\n          \"name\": \"Secondary Fragments\",\n          \"settings\": {},\n          \"children\": [\n            {\"type\":\"VAR\",\"name\":\"fragmentFraction\",\"var_type\":\"FLOAT\",\"value\":0.08,\"exposed\":true},\n            {\"type\":\"VAR\",\"name\":\"firstSplitSeconds\",\"var_type\":\"FLOAT\",\"value\":0.16,\"exposed\":true},\n            {\"type\":\"VAR\",\"name\":\"splitSpreadSeconds\",\"var_type\":\"FLOAT\",\"value\":0.34,\"exposed\":true}\n          ]\n        },\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Sweeping Amber Arms\",\n          \"glsl\": \"void main() {\\n  if (particle.emitter == armEmitter) {\\n    int id = particle.id;\\n    float samplePos = min(math.random(id ^ 7919) * 2.0, 1.999999);\\n    float arm = floor(samplePos);\\n    float across = fract(samplePos) * 2.0 - 1.0;\\n    float along = math.random(id);\\n    float age = max(particle.age, 0.0);\\n    float bend = age / (age + max(bendTime, 0.001));\\n    float heading = armHeading + mix(-9.0, 9.0, arm) + across * 2.0;\\n    heading += sweepAngle * mix(0.55, 1.0, arm) * bend;\\n    float speed = max(armSpeed, 0.0) * mix(0.72, 1.0, along);\\n\\n    // A small subset of the existing arm peels away after travelling with it.\\n    float split = 0.0;\\n    if (math.random(id ^ 104729) < clamp(fragmentFraction, 0.0, 1.0)) {\\n      float delay = max(firstSplitSeconds, 0.0) + max(splitSpreadSeconds, 0.0) * math.random(id ^ 65537);\\n      split = smoothstep(delay, delay + 0.06, age);\\n      heading += split * (across < 0.0 ? -1.0 : 1.0) * mix(8.0, 21.0, abs(across));\\n      speed *= 1.0 - 0.24 * split;\\n    }\\n    float angle = radians(heading);\\n    particle.velocity = vec3(cos(angle), sin(angle), 0.0) * speed;\\n\\n    // Keep the dense common origin dim. A narrow amber seam develops downstream.\\n    float seam = 1.0 - smoothstep(0.0, 0.45, abs(across));\\n    float heat = mix(0.22, 0.82, smoothstep(0.0, 0.18, age)) * (1.0 - 0.38 * split);\\n    particle.color = heat * mix(vec3(0.82, 0.18, 0.012), vec3(1.0, 0.57, 0.065), seam);\\n  }\\n}\",\n          \"params\": [\n            {\"name\":\"armEmitter\",\"type\":\"INT\",\"default\":0,\"label\":\"Amber Source Emitter Index\"},\n            {\"name\":\"armHeading\",\"type\":\"FLOAT\",\"default\":0.0,\"label\":\"Launch Heading in XY (Degrees)\"},\n            {\"name\":\"armSpeed\",\"type\":\"FLOAT\",\"default\":6.0,\"label\":\"Arm Speed\"},\n            {\"name\":\"sweepAngle\",\"type\":\"FLOAT\",\"default\":85.0,\"label\":\"Outer Arm Sweep (Degrees)\"},\n            {\"name\":\"bendTime\",\"type\":\"FLOAT\",\"default\":0.45,\"label\":\"Time to Half Sweep (Seconds)\"}\n          ]\n        },\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Three Incandescent Cracks\",\n          \"glsl\": \"void main() {\\n  if (particle.emitter == crackEmitter) {\\n    int id = particle.id;\\n    float samplePos = min(math.random(id ^ 7919) * 3.0, 2.999999);\\n    float branch = floor(samplePos) - 1.0;\\n    float across = fract(samplePos) * 2.0 - 1.0;\\n    float along = math.random(id);\\n    float age = max(particle.age, 0.0);\\n    float spacing = clamp(fanAngle, 1.0, 120.0);\\n    float halfWidth = clamp(crackWidth, 0.0, 0.25 * spacing);\\n\\n    // Preserve the middle heading and give the flanking fissures unequal angles and lengths.\\n    float offset = branch < 0.0 ? -0.72 : branch * 1.18;\\n    float heading = crackHeading + offset * spacing + across * halfWidth;\\n    float lengthScale = branch < 0.0 ? 0.78 : 1.0 - 0.09 * branch;\\n    float speed = max(crackSpeed, 0.0) * lengthScale * mix(0.45, 1.0, along);\\n\\n    // Divert existing grains at staggered ages. Bound the fork angle to keep gaps open.\\n    float split = 0.0;\\n    if (math.random(id ^ 104729) < clamp(fragmentFraction, 0.0, 1.0)) {\\n      float delay = max(firstSplitSeconds, 0.0) + max(splitSpreadSeconds, 0.0) * math.random(id ^ 65537);\\n      split = smoothstep(delay, delay + 0.06, age);\\n      float forkAngle = min(17.0, 0.30 * spacing) * mix(0.6, 1.0, abs(across));\\n      heading += split * (across < 0.0 ? -forkAngle : forkAngle);\\n      speed *= 1.0 - 0.32 * split;\\n    }\\n    float angle = radians(heading);\\n    particle.velocity = vec3(cos(angle), sin(angle), 0.0) * speed;\\n\\n    float seam = 1.0 - smoothstep(0.0, 0.30, abs(across));\\n    float heat = mix(0.18, 0.78, smoothstep(0.0, 0.16, age)) * (1.0 - 0.45 * split);\\n    particle.color = heat * mix(vec3(0.83, 0.22, 0.018), vec3(1.0, 0.76, 0.34), seam);\\n  }\\n}\",\n          \"params\": [\n            {\"name\":\"crackEmitter\",\"type\":\"INT\",\"default\":1,\"label\":\"Crack Source Emitter Index\"},\n            {\"name\":\"crackHeading\",\"type\":\"FLOAT\",\"default\":90.0,\"label\":\"Middle Crack Heading in XY (Degrees)\"},\n            {\"name\":\"fanAngle\",\"type\":\"FLOAT\",\"default\":38.0,\"label\":\"Reference Fan Spacing (Degrees)\"},\n            {\"name\":\"crackWidth\",\"type\":\"FLOAT\",\"default\":1.2,\"label\":\"Crack Half Width (Degrees)\"},\n            {\"name\":\"crackSpeed\",\"type\":\"FLOAT\",\"default\":7.0,\"label\":\"Crack Speed\"}\n          ]\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 2,
+  "elapsed_seconds": 46.10457897186279,
+  "applied_to_scene": false
+}

@@ -1,0 +1,50 @@
+{
+  "prompt": "Revise your idea for several luminous points passing close together. How do the heads stay distinct while older particles hang back and fade after the point disappears? Give a compact graph with a short rationale in comments.",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "glsl": "void main() {\n  // At small top-down scale, a straight filament gives the eye one line back to the moving point.\n  // An open half twist reads as a ribbon when its sides are a few pixels apart. Detached cooling sparks read as separate flashes.\n  // The moving point supplies the trail by emitting along its path. Quickly shed launch velocity so those samples stay close to the path.\n  particle.velocity *= exp2(-40.0 * doc.delta);\n\n  float duration = max(wakeSeconds, 0.001);\n  particle.life = particle.life > 0.0 ? min(particle.life, duration) : duration;\n  float remaining = 1.0 - clamp(particle.age / particle.life, 0.0, 1.0);\n  // A near-white head stays easy to locate. Red and green fade first, leaving a short blue tail on a dark background.\n  float bright = remaining * remaining;\n  particle.color = vec3(bright * bright, bright, remaining);\n}",
+        "name": "Straight Ion Filament",
+        "params": [
+          {
+            "default": 0.18,
+            "label": "Wake Duration (Seconds)",
+            "name": "wakeSeconds",
+            "type": "FLOAT"
+          }
+        ],
+        "type": "SCRIPT"
+      }
+    ]
+  },
+  "conversation": [
+    {
+      "prompt": "How would you shape a readable luminous wake behind a fast moving point in a small top-down animation? Compare a straight ion filament, an open half twist, and detached cooling sparks. Give a minimal nxQuestion graph for your preferred motion and a short visual rationale in comments.",
+      "graph": {
+        "iterations": 1,
+        "nodes": [
+          {
+            "glsl": "void main() {\n  // At small top-down scale, a straight filament gives the eye one line back to the moving point.\n  // An open half twist reads as a ribbon when its sides are a few pixels apart. Detached cooling sparks read as separate flashes.\n  // The moving point supplies the trail by emitting along its path. Quickly shed launch velocity so those samples stay close to the path.\n  particle.velocity *= exp2(-40.0 * doc.delta);\n\n  float duration = max(wakeSeconds, 0.001);\n  particle.life = particle.life > 0.0 ? min(particle.life, duration) : duration;\n  float remaining = 1.0 - clamp(particle.age / particle.life, 0.0, 1.0);\n  // A near-white head stays easy to locate. Red and green fade first, leaving a short blue tail on a dark background.\n  float bright = remaining * remaining;\n  particle.color = vec3(bright * bright, bright, remaining);\n}",
+            "name": "Straight Ion Filament",
+            "params": [
+              {
+                "default": 0.18,
+                "label": "Wake Duration (Seconds)",
+                "name": "wakeSeconds",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ]
+      }
+    }
+  ],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796588602.3035922
+}

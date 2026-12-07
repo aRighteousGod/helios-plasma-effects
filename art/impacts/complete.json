@@ -1,0 +1,33 @@
+{
+  "frames": 192,
+  "fps": 60,
+  "native_per_impact": 393216,
+  "channels": [
+    "x",
+    "y",
+    "z",
+    "radius",
+    "red",
+    "green",
+    "blue",
+    "velocity_x",
+    "velocity_y"
+  ],
+  "native_peak_radius_tiles": {
+    "captive-sun-impact": 13.459969520568848,
+    "eclipse-engine-impact": 13.459957122802734,
+    "shear-star-impact": 13.459976196289062,
+    "fractured-helios-impact": 13.459978103637695,
+    "cobalt-undertow-impact": 13.459970474243164,
+    "viridian-thorn-impact": 13.459867477416992
+  },
+  "families": [
+    "captive-sun",
+    "eclipse-engine",
+    "shear-star",
+    "fractured-helios",
+    "cobalt-undertow",
+    "viridian-thorn"
+  ],
+  "one_shot": true
+}

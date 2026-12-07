@@ -1,0 +1,1 @@
+{"name": "esir-plasma-range", "title": "ESIR Plasma Night Range", "version": "0.1.0", "factorio_version": "2.1", "author": "ESIR", "dependencies": ["base >= 2.1.25", "helios-plasma-effects = 1.0.0", "exotic-space-industries-remembrance-graphics-1", "exotic-space-industries-remembrance-graphics-2"]}

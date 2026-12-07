@@ -1,0 +1,20 @@
+{
+  "prompt": "For a top-down shaped contact light and soil kickup, how can a hollow asymmetric crescent preserve its empty bite, and a receding tidal arc expose a dry strip? Use a simple nxQuestion graph with art advice in comments, referencing only generic particle techniques.",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "type": "SCRIPT",
+        "name": "Generic particle consultation",
+        "glsl": "particle.velocity *= 1.0;\n"
+      }
+    ]
+  },
+  "conversation": [],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796606144.587856
+}

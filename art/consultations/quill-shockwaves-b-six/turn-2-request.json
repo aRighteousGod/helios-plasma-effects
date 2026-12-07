@@ -1,0 +1,114 @@
+{
+  "prompt": "Critique those silhouette and timing choices under heavy particle counts on dirt, paving, dark metal and water. Focus on the two easiest patterns to confuse.",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "exposed": true,
+            "name": "duration",
+            "type": "VAR",
+            "value": 0.65,
+            "var_type": "FLOAT"
+          },
+          {
+            "glsl": "void main() {\n  float span = max(duration, 0.001);\n  float grain = math.random(particle.id ^ 173);\n  if (particle.born) {\n    vec3 tint = vec3(0.23, 0.18, 0.14);\n    float size = 0.74;\n    if (grain < 0.26) {\n      tint = vec3(0.44, 0.37, 0.29);\n      size = 1.22;\n    } else if (grain > 0.84) {\n      tint = vec3(0.16, 0.12, 0.09);\n      size = 1.10;\n    }\n    particle.color = tint * (0.88 + 0.24 * particle.random);\n    particle.scale *= size;\n    float endAge = span * mix(0.86, 1.0, particle.random);\n    if (particle.life <= 0.0 || particle.life > endAge) {\n      particle.life = endAge;\n    }\n  }\n  float fadeStart = 0.72 * span;\n  float dt = max(float(doc.delta), 0.0);\n  float fadeStep = clamp(particle.age + dt - fadeStart, 0.0, dt);\n  if (fadeStep > 0.0) {\n    particle.scale *= exp(-8.0 * fadeStep / span);\n  }\n}",
+            "name": "Grit, Dust and Chips",
+            "params": [],
+            "type": "SCRIPT"
+          },
+          {
+            "glsl": "void main() {\n  const float pi = 3.14159265;\n  float span = max(duration, 0.001);\n  float t = clamp((particle.age + 0.5 * float(doc.delta)) / span, 0.0, 1.0);\n  float u = min(particle.random, 0.999999);\n  float v = 2.0 * math.random(particle.id ^ 941) - 1.0;\n  float grain = math.random(particle.id ^ 173);\n  float travel = grain < 0.26 ? 0.90 : (grain > 0.84 ? 1.07 : 1.0);\n  float axis = radians(heading);\n  float forward = 0.0;\n  float sideways = 0.0;\n  int shape = clamp(pattern, 1, 6);\n\n  if (shape == 1) {\n    // Eight scalloped teeth. Alternate teeth punch through a beat later,\n    // leaving open wedges between the tips and a hollow middle.\n    float tooth = floor(8.0 * u);\n    float across = 2.0 * fract(8.0 * u) - 1.0;\n    float delay = 0.16 * mod(tooth, 2.0);\n    float phase = clamp((t - delay) / 0.65, 0.0, 1.0);\n    axis += tooth * (pi / 4.0) + 0.26 * across;\n    float tip = 1.0 - across * across;\n    forward = 0.24 * (1.0 - t);\n    if (t >= delay) {\n      forward += (2.05 + 0.95 * tip + 0.10 * v) * (1.0 - phase);\n    }\n  } else if (shape == 2) {\n    // Two opposing arcs. Broad bellies taper to horns, with two clear\n    // side gaps and an open lens of ground between the arcs.\n    float arc = floor(2.0 * u);\n    float across = 2.0 * fract(2.0 * u) - 1.0;\n    float belly = 1.0 - across * across;\n    axis += arc * pi + 0.98 * across;\n    forward = (2.35 + 0.34 * belly * v - 0.22 * across * across) * (1.0 - t);\n    travel = mix(1.0, travel, belly);\n  } else if (shape == 3) {\n    // Three spokes skid outward, sweep clockwise, then curl back.\n    // Different braking times leave a visible inner pocket in each hook.\n    float arm = floor(3.0 * u);\n    float skid = fract(3.0 * u);\n    float turn = smoothstep(0.16 + 0.32 * skid, 0.72 + 0.15 * skid, t);\n    axis += arm * (2.0 * pi / 3.0) + 0.075 * v - 2.72 * turn;\n    forward = (2.15 + 0.35 * skid) * (1.0 - t * t);\n  } else if (shape == 4) {\n    // A shared stem splits downstream. Slower grit marks the stem while\n    // the two faster prongs open a V-shaped bite beyond the junction.\n    float side = u < 0.5 ? -1.0 : 1.0;\n    float lane = fract(2.0 * u);\n    float split = smoothstep(0.22, 0.43, t);\n    float prong = smoothstep(0.18, 0.36, lane);\n    axis += 0.045 * v + side * 0.60 * split * prong;\n    float stemBrake = 1.0 - smoothstep(0.19, 0.39, t);\n    forward = 2.55 * (1.0 - t) * mix(stemBrake, 0.90 + 0.18 * lane, prong);\n  } else if (shape == 5) {\n    // A broad bowed lip surges forward. Its middle drains back first,\n    // leaving a scoop of bare ground between two lingering shoulders.\n    float across = 2.0 * u - 1.0;\n    float edge = abs(across);\n    float surge = 1.0 - smoothstep(0.08, 0.48, t);\n    float retreat = smoothstep(0.32 + 0.19 * edge, 0.60 + 0.19 * edge, t);\n    forward = (2.75 - 0.75 * across * across + 0.08 * v) * surge;\n    forward -= (2.50 - 1.85 * edge) * retreat * (1.0 - smoothstep(0.78, 1.0, t));\n    sideways = 2.85 * across * surge - 0.32 * across * retreat * (1.0 - t);\n  } else {\n    // Five narrow ribs hinge open from one heel. Alternating rib lengths\n    // and four empty triangular slots keep the fan legible at small scale.\n    float rib = floor(5.0 * u);\n    float along = fract(5.0 * u);\n    float opening = 0.45 + 0.55 * smoothstep(0.0, 0.30, t);\n    axis += (rib - 2.0) * 0.32 * opening + 0.035 * v;\n    forward = (0.60 + 2.10 * along) * (1.0 - 0.18 * mod(rib, 2.0)) * (1.0 - t);\n  }\n\n  vec2 direction = vec2(cos(axis), sin(axis));\n  vec2 crossDirection = vec2(-direction.y, direction.x);\n  vec2 motion = (forward * direction + sideways * crossDirection) * (max(reach, 0.0) * travel / span);\n  particle.velocity = vec3(motion, 0.0);\n}",
+            "name": "Impact Silhouette",
+            "params": [
+              {
+                "default": 1,
+                "label": "1 Crown \u00b7 2 Crescents \u00b7 3 Hooks \u00b7 4 Fork \u00b7 5 Washback \u00b7 6 Fan",
+                "name": "pattern",
+                "type": "INT"
+              },
+              {
+                "default": 1.0,
+                "label": "Travel Scale",
+                "name": "reach",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.0,
+                "label": "Heading (Degrees)",
+                "name": "heading",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Top-Down Impact",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "conversation": [
+    {
+      "prompt": "For six top-down stylized game impact animations with non-emissive grit, dust and chips, contrast staggered splash crowns, separated crescents, clockwise skidding hooks, forked jets, tidal washback and pleated fans. What motion and negative spaces make each recognizable at gameplay zoom?",
+      "graph": {
+        "iterations": 1,
+        "nodes": [
+          {
+            "children": [
+              {
+                "exposed": true,
+                "name": "duration",
+                "type": "VAR",
+                "value": 0.65,
+                "var_type": "FLOAT"
+              },
+              {
+                "glsl": "void main() {\n  float span = max(duration, 0.001);\n  float grain = math.random(particle.id ^ 173);\n  if (particle.born) {\n    vec3 tint = vec3(0.23, 0.18, 0.14);\n    float size = 0.74;\n    if (grain < 0.26) {\n      tint = vec3(0.44, 0.37, 0.29);\n      size = 1.22;\n    } else if (grain > 0.84) {\n      tint = vec3(0.16, 0.12, 0.09);\n      size = 1.10;\n    }\n    particle.color = tint * (0.88 + 0.24 * particle.random);\n    particle.scale *= size;\n    float endAge = span * mix(0.86, 1.0, particle.random);\n    if (particle.life <= 0.0 || particle.life > endAge) {\n      particle.life = endAge;\n    }\n  }\n  float fadeStart = 0.72 * span;\n  float dt = max(float(doc.delta), 0.0);\n  float fadeStep = clamp(particle.age + dt - fadeStart, 0.0, dt);\n  if (fadeStep > 0.0) {\n    particle.scale *= exp(-8.0 * fadeStep / span);\n  }\n}",
+                "name": "Grit, Dust and Chips",
+                "params": [],
+                "type": "SCRIPT"
+              },
+              {
+                "glsl": "void main() {\n  const float pi = 3.14159265;\n  float span = max(duration, 0.001);\n  float t = clamp((particle.age + 0.5 * float(doc.delta)) / span, 0.0, 1.0);\n  float u = min(particle.random, 0.999999);\n  float v = 2.0 * math.random(particle.id ^ 941) - 1.0;\n  float grain = math.random(particle.id ^ 173);\n  float travel = grain < 0.26 ? 0.90 : (grain > 0.84 ? 1.07 : 1.0);\n  float axis = radians(heading);\n  float forward = 0.0;\n  float sideways = 0.0;\n  int shape = clamp(pattern, 1, 6);\n\n  if (shape == 1) {\n    // Eight scalloped teeth. Alternate teeth punch through a beat later,\n    // leaving open wedges between the tips and a hollow middle.\n    float tooth = floor(8.0 * u);\n    float across = 2.0 * fract(8.0 * u) - 1.0;\n    float delay = 0.16 * mod(tooth, 2.0);\n    float phase = clamp((t - delay) / 0.65, 0.0, 1.0);\n    axis += tooth * (pi / 4.0) + 0.26 * across;\n    float tip = 1.0 - across * across;\n    forward = 0.24 * (1.0 - t);\n    if (t >= delay) {\n      forward += (2.05 + 0.95 * tip + 0.10 * v) * (1.0 - phase);\n    }\n  } else if (shape == 2) {\n    // Two opposing arcs. Broad bellies taper to horns, with two clear\n    // side gaps and an open lens of ground between the arcs.\n    float arc = floor(2.0 * u);\n    float across = 2.0 * fract(2.0 * u) - 1.0;\n    float belly = 1.0 - across * across;\n    axis += arc * pi + 0.98 * across;\n    forward = (2.35 + 0.34 * belly * v - 0.22 * across * across) * (1.0 - t);\n    travel = mix(1.0, travel, belly);\n  } else if (shape == 3) {\n    // Three spokes skid outward, sweep clockwise, then curl back.\n    // Different braking times leave a visible inner pocket in each hook.\n    float arm = floor(3.0 * u);\n    float skid = fract(3.0 * u);\n    float turn = smoothstep(0.16 + 0.32 * skid, 0.72 + 0.15 * skid, t);\n    axis += arm * (2.0 * pi / 3.0) + 0.075 * v - 2.72 * turn;\n    forward = (2.15 + 0.35 * skid) * (1.0 - t * t);\n  } else if (shape == 4) {\n    // A shared stem splits downstream. Slower grit marks the stem while\n    // the two faster prongs open a V-shaped bite beyond the junction.\n    float side = u < 0.5 ? -1.0 : 1.0;\n    float lane = fract(2.0 * u);\n    float split = smoothstep(0.22, 0.43, t);\n    float prong = smoothstep(0.18, 0.36, lane);\n    axis += 0.045 * v + side * 0.60 * split * prong;\n    float stemBrake = 1.0 - smoothstep(0.19, 0.39, t);\n    forward = 2.55 * (1.0 - t) * mix(stemBrake, 0.90 + 0.18 * lane, prong);\n  } else if (shape == 5) {\n    // A broad bowed lip surges forward. Its middle drains back first,\n    // leaving a scoop of bare ground between two lingering shoulders.\n    float across = 2.0 * u - 1.0;\n    float edge = abs(across);\n    float surge = 1.0 - smoothstep(0.08, 0.48, t);\n    float retreat = smoothstep(0.32 + 0.19 * edge, 0.60 + 0.19 * edge, t);\n    forward = (2.75 - 0.75 * across * across + 0.08 * v) * surge;\n    forward -= (2.50 - 1.85 * edge) * retreat * (1.0 - smoothstep(0.78, 1.0, t));\n    sideways = 2.85 * across * surge - 0.32 * across * retreat * (1.0 - t);\n  } else {\n    // Five narrow ribs hinge open from one heel. Alternating rib lengths\n    // and four empty triangular slots keep the fan legible at small scale.\n    float rib = floor(5.0 * u);\n    float along = fract(5.0 * u);\n    float opening = 0.45 + 0.55 * smoothstep(0.0, 0.30, t);\n    axis += (rib - 2.0) * 0.32 * opening + 0.035 * v;\n    forward = (0.60 + 2.10 * along) * (1.0 - 0.18 * mod(rib, 2.0)) * (1.0 - t);\n  }\n\n  vec2 direction = vec2(cos(axis), sin(axis));\n  vec2 crossDirection = vec2(-direction.y, direction.x);\n  vec2 motion = (forward * direction + sideways * crossDirection) * (max(reach, 0.0) * travel / span);\n  particle.velocity = vec3(motion, 0.0);\n}",
+                "name": "Impact Silhouette",
+                "params": [
+                  {
+                    "default": 1,
+                    "label": "1 Crown \u00b7 2 Crescents \u00b7 3 Hooks \u00b7 4 Fork \u00b7 5 Washback \u00b7 6 Fan",
+                    "name": "pattern",
+                    "type": "INT"
+                  },
+                  {
+                    "default": 1.0,
+                    "label": "Travel Scale",
+                    "name": "reach",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.0,
+                    "label": "Heading (Degrees)",
+                    "name": "heading",
+                    "type": "FLOAT"
+                  }
+                ],
+                "type": "SCRIPT"
+              }
+            ],
+            "name": "Top-Down Impact",
+            "settings": {},
+            "type": "FOLDER"
+          }
+        ]
+      }
+    }
+  ],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796611217.6342099
+}

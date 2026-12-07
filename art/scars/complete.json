@@ -1,0 +1,57 @@
+{
+  "count_per_family": 393216,
+  "families": [
+    "captive-sun",
+    "eclipse-engine",
+    "shear-star",
+    "fractured-helios",
+    "cobalt-undertow",
+    "viridian-thorn"
+  ],
+  "last_step": 80,
+  "sample_stride": 2,
+  "release_columns": [
+    "x",
+    "y",
+    "z",
+    "vx",
+    "vy",
+    "vz",
+    "radius",
+    "r",
+    "g",
+    "b"
+  ],
+  "final_witness": {
+    "captive-sun-impact": {
+      "contact": 393216,
+      "floor": 0.0071,
+      "max_r": 13.457
+    },
+    "eclipse-engine-impact": {
+      "contact": 393216,
+      "floor": 0.0071,
+      "max_r": 13.451
+    },
+    "shear-star-impact": {
+      "contact": 393216,
+      "floor": 0.0071,
+      "max_r": 13.426
+    },
+    "fractured-helios-impact": {
+      "contact": 393216,
+      "floor": 0.0071,
+      "max_r": 13.428
+    },
+    "cobalt-undertow-impact": {
+      "contact": 393216,
+      "floor": 0.0071,
+      "max_r": 13.383
+    },
+    "viridian-thorn-impact": {
+      "contact": 393216,
+      "floor": 0.0071,
+      "max_r": 13.428
+    }
+  }
+}

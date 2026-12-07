@@ -1,0 +1,65 @@
+{
+  "frames": 192,
+  "first_frame": 18,
+  "continuation": 210,
+  "count_by_asset": {
+    "cobalt-undertow-flight": 4096,
+    "viridian-thorn-flight": 4096,
+    "captive-sun-impact": 8192,
+    "eclipse-engine-impact": 8192,
+    "shear-star-impact": 8192,
+    "fractured-helios-impact": 8192,
+    "cobalt-undertow-impact": 8192,
+    "viridian-thorn-impact": 8192
+  },
+  "native_closure": {
+    "cobalt-undertow-flight": {
+      "xyz": 0.0,
+      "velocity": 0.0,
+      "radius": 0.0,
+      "rgb": 0.0
+    },
+    "viridian-thorn-flight": {
+      "xyz": 0.0,
+      "velocity": 0.0,
+      "radius": 0.0,
+      "rgb": 0.0
+    },
+    "captive-sun-impact": {
+      "xyz": 0.0,
+      "velocity": 0.0,
+      "radius": 0.0,
+      "rgb": 0.0
+    },
+    "eclipse-engine-impact": {
+      "xyz": 0.0,
+      "velocity": 0.0,
+      "radius": 0.0,
+      "rgb": 0.0
+    },
+    "shear-star-impact": {
+      "xyz": 0.0,
+      "velocity": 0.0,
+      "radius": 0.0,
+      "rgb": 0.0
+    },
+    "fractured-helios-impact": {
+      "xyz": 0.0,
+      "velocity": 0.0,
+      "radius": 0.0,
+      "rgb": 0.0
+    },
+    "cobalt-undertow-impact": {
+      "xyz": 0.0,
+      "velocity": 0.0,
+      "radius": 0.0,
+      "rgb": 0.0
+    },
+    "viridian-thorn-impact": {
+      "xyz": 0.0,
+      "velocity": 0.0,
+      "radius": 0.0,
+      "rgb": 0.0
+    }
+  }
+}

@@ -1,0 +1,519 @@
+{
+  "archive": "helios-plasma-effects_1.0.0.zip",
+  "sha256": "8a5cebeb2021eb6cb88ee373106fd93b397fe8571f6c9efd5850db8e73362ce9",
+  "bytes": 262095347,
+  "limit": 262100000,
+  "baseline": 240656931,
+  "headroom": 4653,
+  "base_sha256": "7c84e25da6db99abd6ccc7438e6ccfb6da130de994230cff196271a1dbb6adda",
+  "trail_pngs": 24,
+  "removed_media": [
+    "turret/plasma-turret.png",
+    "turret/plasma-turret_animation.png",
+    "turret/plasma_turret_firing_1.ogg",
+    "turret/plasma_turret_firing_2.ogg",
+    "turret/plasma_turret_firing_3.ogg",
+    "turret/plasma_turret_firing_4.ogg",
+    "turret/plasma_turret_firing_5.ogg",
+    "turret/plasma_turret_firing_6.ogg"
+  ],
+  "upgrades": [
+    {
+      "file": "captive-sun/captive-sun.png",
+      "upgrade": "RGBA8 orb",
+      "bytes": 741423,
+      "prior_premultiplied_rmse": 4.0735
+    },
+    {
+      "file": "captive-sun/captive-sun-glow.png",
+      "upgrade": "RGBA8 orb emission",
+      "bytes": 840502,
+      "prior_premultiplied_rmse": 3.1841
+    },
+    {
+      "family": "captive-sun",
+      "upgrade": "scar emission 10 to 12 px/tile",
+      "bytes": 247197
+    },
+    {
+      "family": "captive-sun",
+      "upgrade": "filament emission 32 to 64 px/tile",
+      "bytes": 135985
+    },
+    {
+      "file": "eclipse-engine/eclipse-engine.png",
+      "upgrade": "RGBA8 orb",
+      "bytes": 746140,
+      "prior_premultiplied_rmse": 3.308
+    },
+    {
+      "file": "eclipse-engine/eclipse-engine-glow.png",
+      "upgrade": "RGBA8 orb emission",
+      "bytes": 757241,
+      "prior_premultiplied_rmse": 3.1386
+    },
+    {
+      "family": "eclipse-engine",
+      "upgrade": "scar emission 10 to 12 px/tile",
+      "bytes": 255438
+    },
+    {
+      "family": "eclipse-engine",
+      "upgrade": "filament emission 32 to 64 px/tile",
+      "bytes": 139036
+    },
+    {
+      "family": "eclipse-engine",
+      "upgrade": "terrain light 128 to 256",
+      "bytes": 10771
+    },
+    {
+      "file": "shear-star/shear-star.png",
+      "upgrade": "RGBA8 orb",
+      "bytes": 689779,
+      "prior_premultiplied_rmse": 3.992
+    },
+    {
+      "file": "shear-star/shear-star-glow.png",
+      "upgrade": "RGBA8 orb emission",
+      "bytes": 748472,
+      "prior_premultiplied_rmse": 3.2328
+    },
+    {
+      "family": "shear-star",
+      "upgrade": "scar emission 10 to 12 px/tile",
+      "bytes": 389171
+    },
+    {
+      "family": "shear-star",
+      "upgrade": "filament emission 32 to 64 px/tile",
+      "bytes": 130202
+    },
+    {
+      "file": "fractured-helios/fractured-helios.png",
+      "upgrade": "RGBA8 orb",
+      "bytes": 625688,
+      "prior_premultiplied_rmse": 3.8237
+    },
+    {
+      "file": "fractured-helios/fractured-helios-glow.png",
+      "upgrade": "RGBA8 orb emission",
+      "bytes": 719777,
+      "prior_premultiplied_rmse": 2.9601
+    },
+    {
+      "family": "fractured-helios",
+      "upgrade": "scar emission 10 to 12 px/tile",
+      "bytes": 134236
+    },
+    {
+      "family": "fractured-helios",
+      "upgrade": "filament emission 32 to 64 px/tile",
+      "bytes": 134914
+    },
+    {
+      "file": "cobalt-undertow/cobalt-undertow-flight.png",
+      "upgrade": "RGBA8 orb",
+      "bytes": 2735936,
+      "prior_premultiplied_rmse": 2.8841
+    },
+    {
+      "file": "cobalt-undertow/cobalt-undertow-flight-glow.png",
+      "upgrade": "RGBA8 orb emission",
+      "bytes": 2933668,
+      "prior_premultiplied_rmse": 2.3755
+    },
+    {
+      "family": "cobalt-undertow",
+      "upgrade": "scar emission 10 to 12 px/tile",
+      "bytes": 366558
+    },
+    {
+      "family": "cobalt-undertow",
+      "upgrade": "filament emission 32 to 64 px/tile",
+      "bytes": 135253
+    },
+    {
+      "family": "cobalt-undertow",
+      "upgrade": "terrain light 128 to 256",
+      "bytes": 11217
+    },
+    {
+      "file": "viridian-thorn/viridian-thorn-flight.png",
+      "upgrade": "RGBA8 orb",
+      "bytes": 2854071,
+      "prior_premultiplied_rmse": 2.4441
+    },
+    {
+      "file": "viridian-thorn/viridian-thorn-flight-glow.png",
+      "upgrade": "RGBA8 orb emission",
+      "bytes": 3005935,
+      "prior_premultiplied_rmse": 1.7483
+    },
+    {
+      "family": "viridian-thorn",
+      "upgrade": "scar emission 10 to 12 px/tile",
+      "bytes": 394055
+    },
+    {
+      "family": "viridian-thorn",
+      "upgrade": "filament emission 32 to 64 px/tile",
+      "bytes": 128870
+    },
+    {
+      "family": "viridian-thorn",
+      "upgrade": "terrain light 128 to 256",
+      "bytes": 5677
+    },
+    {
+      "file": "captive-sun/captive-sun-impact-01-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 1,
+      "last_frame": 8,
+      "bytes": 19054,
+      "prior_premultiplied_rmse": 2.6396
+    },
+    {
+      "file": "captive-sun/captive-sun-impact-02-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 9,
+      "last_frame": 16,
+      "bytes": 56665,
+      "prior_premultiplied_rmse": 3.7083
+    },
+    {
+      "file": "captive-sun/captive-sun-impact-03-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 17,
+      "last_frame": 24,
+      "bytes": 101597,
+      "prior_premultiplied_rmse": 3.6693
+    },
+    {
+      "file": "captive-sun/captive-sun-impact-23-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 177,
+      "last_frame": 184,
+      "bytes": 27069,
+      "prior_premultiplied_rmse": 0.546
+    },
+    {
+      "file": "captive-sun/captive-sun-impact-24-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 185,
+      "last_frame": 192,
+      "bytes": -866,
+      "prior_premultiplied_rmse": 0.3059
+    },
+    {
+      "file": "eclipse-engine/eclipse-engine-impact-01-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 1,
+      "last_frame": 8,
+      "bytes": 12454,
+      "prior_premultiplied_rmse": 5.7024
+    },
+    {
+      "file": "eclipse-engine/eclipse-engine-impact-02-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 9,
+      "last_frame": 16,
+      "bytes": 57040,
+      "prior_premultiplied_rmse": 7.9238
+    },
+    {
+      "file": "eclipse-engine/eclipse-engine-impact-03-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 17,
+      "last_frame": 24,
+      "bytes": 115301,
+      "prior_premultiplied_rmse": 6.0615
+    },
+    {
+      "file": "eclipse-engine/eclipse-engine-impact-23-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 177,
+      "last_frame": 184,
+      "bytes": 7083,
+      "prior_premultiplied_rmse": 0.446
+    },
+    {
+      "file": "eclipse-engine/eclipse-engine-impact-24-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 185,
+      "last_frame": 192,
+      "bytes": -1121,
+      "prior_premultiplied_rmse": 0.0
+    },
+    {
+      "file": "shear-star/shear-star-impact-01-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 1,
+      "last_frame": 8,
+      "bytes": 10465,
+      "prior_premultiplied_rmse": 10.6445
+    },
+    {
+      "file": "shear-star/shear-star-impact-02-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 9,
+      "last_frame": 16,
+      "bytes": 122749,
+      "prior_premultiplied_rmse": 11.099
+    },
+    {
+      "file": "shear-star/shear-star-impact-03-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 17,
+      "last_frame": 24,
+      "bytes": 369618,
+      "prior_premultiplied_rmse": 8.4624
+    },
+    {
+      "file": "shear-star/shear-star-impact-23-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 177,
+      "last_frame": 184,
+      "bytes": 18214,
+      "prior_premultiplied_rmse": 0.4793
+    },
+    {
+      "file": "shear-star/shear-star-impact-24-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 185,
+      "last_frame": 192,
+      "bytes": -1093,
+      "prior_premultiplied_rmse": 0.5
+    },
+    {
+      "file": "fractured-helios/fractured-helios-impact-01-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 1,
+      "last_frame": 8,
+      "bytes": 6350,
+      "prior_premultiplied_rmse": 5.6232
+    },
+    {
+      "file": "fractured-helios/fractured-helios-impact-02-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 9,
+      "last_frame": 16,
+      "bytes": 124759,
+      "prior_premultiplied_rmse": 3.9768
+    },
+    {
+      "file": "fractured-helios/fractured-helios-impact-03-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 17,
+      "last_frame": 24,
+      "bytes": 382448,
+      "prior_premultiplied_rmse": 3.0314
+    },
+    {
+      "file": "fractured-helios/fractured-helios-impact-23-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 177,
+      "last_frame": 184,
+      "bytes": 15798,
+      "prior_premultiplied_rmse": 0.339
+    },
+    {
+      "file": "fractured-helios/fractured-helios-impact-24-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 185,
+      "last_frame": 192,
+      "bytes": -1086,
+      "prior_premultiplied_rmse": 0.3536
+    },
+    {
+      "file": "cobalt-undertow/cobalt-undertow-impact-01-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 1,
+      "last_frame": 8,
+      "bytes": 5979,
+      "prior_premultiplied_rmse": 2.7894
+    },
+    {
+      "file": "cobalt-undertow/cobalt-undertow-impact-02-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 9,
+      "last_frame": 16,
+      "bytes": 28416,
+      "prior_premultiplied_rmse": 3.0217
+    },
+    {
+      "file": "cobalt-undertow/cobalt-undertow-impact-03-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 17,
+      "last_frame": 24,
+      "bytes": 64791,
+      "prior_premultiplied_rmse": 3.6519
+    },
+    {
+      "file": "cobalt-undertow/cobalt-undertow-impact-23-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 177,
+      "last_frame": 184,
+      "bytes": 10385,
+      "prior_premultiplied_rmse": 0.4005
+    },
+    {
+      "file": "cobalt-undertow/cobalt-undertow-impact-24-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 185,
+      "last_frame": 192,
+      "bytes": -1115,
+      "prior_premultiplied_rmse": 0.0
+    },
+    {
+      "file": "viridian-thorn/viridian-thorn-impact-01-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 1,
+      "last_frame": 8,
+      "bytes": 10283,
+      "prior_premultiplied_rmse": 3.3911
+    },
+    {
+      "file": "viridian-thorn/viridian-thorn-impact-02-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 9,
+      "last_frame": 16,
+      "bytes": 127848,
+      "prior_premultiplied_rmse": 3.6934
+    },
+    {
+      "file": "viridian-thorn/viridian-thorn-impact-03-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 17,
+      "last_frame": 24,
+      "bytes": 388620,
+      "prior_premultiplied_rmse": 2.6843
+    },
+    {
+      "file": "viridian-thorn/viridian-thorn-impact-23-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 177,
+      "last_frame": 184,
+      "bytes": 3029,
+      "prior_premultiplied_rmse": 0.3205
+    },
+    {
+      "file": "viridian-thorn/viridian-thorn-impact-24-glow.png",
+      "upgrade": "RGBA8 explosion emission",
+      "first_frame": 185,
+      "last_frame": 192,
+      "bytes": -1111,
+      "prior_premultiplied_rmse": 0.0
+    },
+    {
+      "file": "cobalt-undertow/cobalt-undertow-impact-15.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -18639
+    },
+    {
+      "file": "cobalt-undertow/cobalt-undertow-impact-14.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -21455
+    },
+    {
+      "file": "cobalt-undertow/cobalt-undertow-impact-16.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -13819
+    },
+    {
+      "file": "cobalt-undertow/cobalt-undertow-impact-13.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -23398
+    },
+    {
+      "file": "cobalt-undertow/cobalt-undertow-impact-17.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -6200
+    },
+    {
+      "file": "shear-star/shear-star-impact-10.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -40234
+    },
+    {
+      "file": "shear-star/shear-star-impact-11.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -38614
+    },
+    {
+      "file": "shear-star/shear-star-impact-09.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -40371
+    },
+    {
+      "file": "cobalt-undertow/cobalt-undertow-impact-12.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -25636
+    },
+    {
+      "file": "captive-sun/captive-sun-impact-14.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -37930
+    },
+    {
+      "file": "shear-star/shear-star-impact-12.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -35808
+    },
+    {
+      "file": "captive-sun/captive-sun-impact-13.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -39803
+    },
+    {
+      "file": "viridian-thorn/viridian-thorn-impact-10.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -28643
+    },
+    {
+      "file": "captive-sun/captive-sun-impact-15.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -34275
+    },
+    {
+      "file": "viridian-thorn/viridian-thorn-impact-09.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -29679
+    },
+    {
+      "file": "shear-star/shear-star-impact-08.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -39311
+    },
+    {
+      "file": "viridian-thorn/viridian-thorn-impact-11.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -26526
+    },
+    {
+      "file": "shear-star/shear-star-impact-13.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -32514
+    },
+    {
+      "file": "viridian-thorn/viridian-thorn-impact-08.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -31204
+    },
+    {
+      "file": "viridian-thorn/viridian-thorn-impact-12.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -25414
+    },
+    {
+      "file": "captive-sun/captive-sun-impact-12.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -38940
+    },
+    {
+      "file": "shear-star/shear-star-impact-14.png",
+      "upgrade": "lossless PNG repack",
+      "bytes": -30051
+    }
+  ]
+}

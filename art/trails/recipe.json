@@ -1,0 +1,179 @@
+{
+  "name": "Plasma projectile trails",
+  "fps": 60,
+  "frame_end": 27,
+  "objects": [
+    {
+      "name": "captive-sun",
+      "type": "NX_EMITTER",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "ID_NX_EMITTER_BIRTHRATE": 60,
+        "ID_NX_EMITTER_SPEED": 0,
+        "ID_NX_EMITTER_SUBFRAME_EMIT": false,
+        "ID_NX_EMITTER_SPEED_VAR": 0,
+        "ID_NX_EMITTER_RADIUS": 0.012,
+        "ID_NX_EMITTER_SHAPE_RECT_W": 0.002,
+        "ID_NX_EMITTER_SHAPE_RECT_H": 0.002,
+        "ID_NX_EMITTER_SHAPE_ROTATION": "Y_NEG",
+        "ID_NX_EMITTER_FULL_LIFETIME": false,
+        "ID_NX_EMITTER_LIFETIME": 35,
+        "ID_NX_EMITTER_LIFETIME_VAR": 0,
+        "create_point_cloud": false,
+        "point_cloud_props": "ALL",
+        "ID_NX_EMITTER_EMITTYPE": "SHOT",
+        "ID_NX_EMITTER_SHOT_COUNT": 8192,
+        "ID_NX_EMITTER_SHOT_START": 2,
+        "ID_NX_EMITTER_SHOT_DURATION": 1
+      }
+    },
+    {
+      "name": "eclipse-engine",
+      "type": "NX_EMITTER",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "ID_NX_EMITTER_BIRTHRATE": 60,
+        "ID_NX_EMITTER_SPEED": 0,
+        "ID_NX_EMITTER_SUBFRAME_EMIT": false,
+        "ID_NX_EMITTER_SPEED_VAR": 0,
+        "ID_NX_EMITTER_RADIUS": 0.012,
+        "ID_NX_EMITTER_SHAPE_RECT_W": 0.002,
+        "ID_NX_EMITTER_SHAPE_RECT_H": 0.002,
+        "ID_NX_EMITTER_SHAPE_ROTATION": "Y_NEG",
+        "ID_NX_EMITTER_FULL_LIFETIME": false,
+        "ID_NX_EMITTER_LIFETIME": 35,
+        "ID_NX_EMITTER_LIFETIME_VAR": 0,
+        "create_point_cloud": false,
+        "point_cloud_props": "ALL",
+        "ID_NX_EMITTER_EMITTYPE": "SHOT",
+        "ID_NX_EMITTER_SHOT_COUNT": 8192,
+        "ID_NX_EMITTER_SHOT_START": 2,
+        "ID_NX_EMITTER_SHOT_DURATION": 1
+      }
+    },
+    {
+      "name": "shear-star",
+      "type": "NX_EMITTER",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "ID_NX_EMITTER_BIRTHRATE": 60,
+        "ID_NX_EMITTER_SPEED": 0,
+        "ID_NX_EMITTER_SUBFRAME_EMIT": false,
+        "ID_NX_EMITTER_SPEED_VAR": 0,
+        "ID_NX_EMITTER_RADIUS": 0.012,
+        "ID_NX_EMITTER_SHAPE_RECT_W": 0.002,
+        "ID_NX_EMITTER_SHAPE_RECT_H": 0.002,
+        "ID_NX_EMITTER_SHAPE_ROTATION": "Y_NEG",
+        "ID_NX_EMITTER_FULL_LIFETIME": false,
+        "ID_NX_EMITTER_LIFETIME": 35,
+        "ID_NX_EMITTER_LIFETIME_VAR": 0,
+        "create_point_cloud": false,
+        "point_cloud_props": "ALL",
+        "ID_NX_EMITTER_EMITTYPE": "SHOT",
+        "ID_NX_EMITTER_SHOT_COUNT": 8192,
+        "ID_NX_EMITTER_SHOT_START": 2,
+        "ID_NX_EMITTER_SHOT_DURATION": 1
+      }
+    },
+    {
+      "name": "fractured-helios",
+      "type": "NX_EMITTER",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "ID_NX_EMITTER_BIRTHRATE": 60,
+        "ID_NX_EMITTER_SPEED": 0,
+        "ID_NX_EMITTER_SUBFRAME_EMIT": false,
+        "ID_NX_EMITTER_SPEED_VAR": 0,
+        "ID_NX_EMITTER_RADIUS": 0.012,
+        "ID_NX_EMITTER_SHAPE_RECT_W": 0.002,
+        "ID_NX_EMITTER_SHAPE_RECT_H": 0.002,
+        "ID_NX_EMITTER_SHAPE_ROTATION": "Y_NEG",
+        "ID_NX_EMITTER_FULL_LIFETIME": false,
+        "ID_NX_EMITTER_LIFETIME": 35,
+        "ID_NX_EMITTER_LIFETIME_VAR": 0,
+        "create_point_cloud": false,
+        "point_cloud_props": "ALL",
+        "ID_NX_EMITTER_EMITTYPE": "SHOT",
+        "ID_NX_EMITTER_SHOT_COUNT": 8192,
+        "ID_NX_EMITTER_SHOT_START": 2,
+        "ID_NX_EMITTER_SHOT_DURATION": 1
+      }
+    },
+    {
+      "name": "cobalt-undertow",
+      "type": "NX_EMITTER",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "ID_NX_EMITTER_BIRTHRATE": 60,
+        "ID_NX_EMITTER_SPEED": 0,
+        "ID_NX_EMITTER_SUBFRAME_EMIT": false,
+        "ID_NX_EMITTER_SPEED_VAR": 0,
+        "ID_NX_EMITTER_RADIUS": 0.012,
+        "ID_NX_EMITTER_SHAPE_RECT_W": 0.002,
+        "ID_NX_EMITTER_SHAPE_RECT_H": 0.002,
+        "ID_NX_EMITTER_SHAPE_ROTATION": "Y_NEG",
+        "ID_NX_EMITTER_FULL_LIFETIME": false,
+        "ID_NX_EMITTER_LIFETIME": 35,
+        "ID_NX_EMITTER_LIFETIME_VAR": 0,
+        "create_point_cloud": false,
+        "point_cloud_props": "ALL",
+        "ID_NX_EMITTER_EMITTYPE": "SHOT",
+        "ID_NX_EMITTER_SHOT_COUNT": 8192,
+        "ID_NX_EMITTER_SHOT_START": 2,
+        "ID_NX_EMITTER_SHOT_DURATION": 1
+      }
+    },
+    {
+      "name": "viridian-thorn",
+      "type": "NX_EMITTER",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "ID_NX_EMITTER_BIRTHRATE": 60,
+        "ID_NX_EMITTER_SPEED": 0,
+        "ID_NX_EMITTER_SUBFRAME_EMIT": false,
+        "ID_NX_EMITTER_SPEED_VAR": 0,
+        "ID_NX_EMITTER_RADIUS": 0.012,
+        "ID_NX_EMITTER_SHAPE_RECT_W": 0.002,
+        "ID_NX_EMITTER_SHAPE_RECT_H": 0.002,
+        "ID_NX_EMITTER_SHAPE_ROTATION": "Y_NEG",
+        "ID_NX_EMITTER_FULL_LIFETIME": false,
+        "ID_NX_EMITTER_LIFETIME": 35,
+        "ID_NX_EMITTER_LIFETIME_VAR": 0,
+        "create_point_cloud": false,
+        "point_cloud_props": "ALL",
+        "ID_NX_EMITTER_EMITTYPE": "SHOT",
+        "ID_NX_EMITTER_SHOT_COUNT": 8192,
+        "ID_NX_EMITTER_SHOT_START": 2,
+        "ID_NX_EMITTER_SHOT_DURATION": 1
+      }
+    },
+    {
+      "name": "Plasma rim shedding",
+      "type": "NX_QUESTION"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "prompt": "How can the leading lip curl and remain luminous while the crescent opening stays empty? Revise the graph; expose heat as a particle color for a separate emissive material.",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  // Aim a shallow spray along +X onto the Z=0 plane. A tapered arc catches the spray while misses skim past.\n  // Smoke stores the deposited fraction of a second-scale rise. Pinned grains lift into shared folds with flat edges.\n  if (particle.born) { particle.smoke = 0.0; }\n  vec3 p = particle.position;\n  if (particle.smoke <= 0.0 && (p.z > 0.0 || particle.velocity.z > 0.0)) { return; }\n\n  float radius = max(arcRadius, 0.001);\n  float r = length(p.xy);\n  float facing = p.x / max(r, 0.0001);\n  float taper = smoothstep(-0.35, 1.0, facing);\n  float halfWidth = min(0.5 * max(bandWidth, 0.0), 0.95 * radius) * taper;\n  float offset = r - radius;\n  if (halfWidth <= 0.0001 || abs(offset) >= halfWidth) {\n    particle.smoke = 0.0;\n    if (p.z <= 0.0) {\n      particle.position = vec3(p.xy, 0.0);\n      vec3 v = particle.velocity;\n      particle.velocity = vec3(v.xy, max(v.z, 0.0));\n    }\n    return;\n  }\n\n  float rise = clamp(particle.smoke + doc.delta / max(riseTime, 0.001), 0.0, 1.0);\n  particle.smoke = rise;\n  float across = offset / halfWidth;\n  float envelope = taper * (1.0 - across * across);\n  float angle = atan(p.y, p.x);\n  float ridge = 0.5 + 0.5 * cos(16.0 * angle + 2.0 * across);\n  float relief = envelope * ridge * ridge * smoothstep(0.0, 1.0, rise);\n  particle.velocity = vec3(0.0);\n  particle.position = vec3(p.xy, max(foldHeight, 0.0) * relief);\n  particle.color = mix(vec3(0.12, 0.40, 0.45), vec3(0.78, 0.95, 1.0), relief);\n}",
+            "name": "Catch the Spray and Fold the Sheet",
+            "params": [
+              {
+                "default": 1.0,
+                "label": "Crescent Radius",
+                "name": "arcRadius",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.32,
+                "label": "Band Width at Center",
+                "name": "bandWidth",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.09,
+                "label": "Fold Height",
+                "name": "foldHeight",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.25,
+                "label": "Buckling Time (s)",
+                "name": "riseTime",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Buckling Glass",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "conversation": [
+    {
+      "prompt": "How can a grazing spray lay an open crescent of buckling glass on a plane? Give the general particle technique as a small nxQuestion graph with a short rationale.",
+      "graph": {
+        "iterations": 1,
+        "nodes": [
+          {
+            "children": [
+              {
+                "glsl": "void main() {\n  // Aim a shallow spray along +X onto the Z=0 plane. A tapered arc catches the spray while misses skim past.\n  // Smoke stores the deposited fraction of a second-scale rise. Pinned grains lift into shared folds with flat edges.\n  if (particle.born) { particle.smoke = 0.0; }\n  vec3 p = particle.position;\n  if (particle.smoke <= 0.0 && (p.z > 0.0 || particle.velocity.z > 0.0)) { return; }\n\n  float radius = max(arcRadius, 0.001);\n  float r = length(p.xy);\n  float facing = p.x / max(r, 0.0001);\n  float taper = smoothstep(-0.35, 1.0, facing);\n  float halfWidth = min(0.5 * max(bandWidth, 0.0), 0.95 * radius) * taper;\n  float offset = r - radius;\n  if (halfWidth <= 0.0001 || abs(offset) >= halfWidth) {\n    particle.smoke = 0.0;\n    if (p.z <= 0.0) {\n      particle.position = vec3(p.xy, 0.0);\n      vec3 v = particle.velocity;\n      particle.velocity = vec3(v.xy, max(v.z, 0.0));\n    }\n    return;\n  }\n\n  float rise = clamp(particle.smoke + doc.delta / max(riseTime, 0.001), 0.0, 1.0);\n  particle.smoke = rise;\n  float across = offset / halfWidth;\n  float envelope = taper * (1.0 - across * across);\n  float angle = atan(p.y, p.x);\n  float ridge = 0.5 + 0.5 * cos(16.0 * angle + 2.0 * across);\n  float relief = envelope * ridge * ridge * smoothstep(0.0, 1.0, rise);\n  particle.velocity = vec3(0.0);\n  particle.position = vec3(p.xy, max(foldHeight, 0.0) * relief);\n  particle.color = mix(vec3(0.12, 0.40, 0.45), vec3(0.78, 0.95, 1.0), relief);\n}",
+                "name": "Catch the Spray and Fold the Sheet",
+                "params": [
+                  {
+                    "default": 1.0,
+                    "label": "Crescent Radius",
+                    "name": "arcRadius",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.32,
+                    "label": "Band Width at Center",
+                    "name": "bandWidth",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.09,
+                    "label": "Fold Height",
+                    "name": "foldHeight",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.25,
+                    "label": "Buckling Time (s)",
+                    "name": "riseTime",
+                    "type": "FLOAT"
+                  }
+                ],
+                "type": "SCRIPT"
+              }
+            ],
+            "name": "Buckling Glass",
+            "settings": {},
+            "type": "FOLDER"
+          }
+        ]
+      }
+    }
+  ],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796521415.6702335
+}

@@ -1,0 +1,20 @@
+{
+  "prompt": "How would you shape a readable luminous wake behind a fast moving point in a small top-down animation? Compare a straight ion filament, an open half twist, and detached cooling sparks. Give a minimal nxQuestion graph for your preferred motion and a short visual rationale in comments.",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "type": "SCRIPT",
+        "name": "Generic particle consultation",
+        "glsl": "particle.velocity *= 1.0;\n"
+      }
+    ]
+  },
+  "conversation": [],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796588575.117662
+}

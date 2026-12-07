@@ -1,0 +1,38 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  // Use a brief point burst at the contact. Local X runs along the surface and local Y points up in the sprite. Choose the shape before emission.\n  if (particle.born) {\n    float u = math.random(particle.id);\n    float lane = math.random(particle.id ^ 17389);\n    float grain = math.random(particle.id ^ 52711) - 0.5;\n    vec2 p = vec2(u, 0.022 * sin(6.2831853 * u) + 0.009 * sin(18.849556 * u));\n    if (shapeMode == 1) {\n      // Falling droplets start on the contact. A sparse subset peels off as the kernel passes.\n      p.y *= 0.5;\n    } else if (shapeMode == 2) {\n      // Sweep an open crescent from one tip. The gap keeps the background visible.\n      float a = 4.2 * u;\n      p = 0.42 * vec2(sin(a), 1.0 - cos(a));\n    } else if (shapeMode == 3) {\n      // A straight shear turns smoothly into a tight hook at its far end.\n      float a = 2.65 * max(u - 0.6, 0.0) / 0.4;\n      p = vec2(min(u, 0.6), 0.0) + 0.151 * vec2(sin(a), 1.0 - cos(a));\n    } else if (shapeMode == 4) {\n      // Keep one common root, then split the existing particles among three fine tips.\n      float branch = min(floor(3.0 * lane), 2.0) - 1.0;\n      float fork = max((u - 0.46) / 0.54, 0.0);\n      p.y += branch * 0.23 * fork * fork;\n    } else if (shapeMode == 5) {\n      // The outgoing and returning tide share this shallow channel.\n      p.y = 0.07 * sin(3.1415927 * u);\n    } else if (shapeMode == 6) {\n      // Four discrete pleats widen from a pinched root. Leave clear space between folds.\n      float pleat = min(floor(4.0 * lane), 3.0) - 1.5;\n      p.y = u * (0.15 * pleat + 0.065 * sin(8.0 * u + 0.9 * pleat));\n    }\n    p.y += 0.008 * grain;\n    // Place each sample once at birth. The pulse travels by lighting successive samples.\n    particle.position = particle.origin + vec3(max(contactSpan, 0.0) * p, 0.0);\n    particle.velocity = vec3(0.0);\n  }\n}",
+            "name": "Filament Shape",
+            "params": [
+              {
+                "default": 0.6,
+                "label": "Contact Span (scene units)",
+                "name": "contactSpan",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Plasma Contact",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "diagnostics": [
+    "[Filament Shape] line 8: 'shapeMode' : undeclared identifier"
+  ],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Plasma Contact\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Filament Shape\",\n          \"glsl\": \"void main() {\\n  // Use a brief point burst at the contact. Local X runs along the surface and local Y points up in the sprite. Choose the shape before emission.\\n  if (particle.born) {\\n    float u = math.random(particle.id);\\n    float lane = math.random(particle.id ^ 17389);\\n    float grain = math.random(particle.id ^ 52711) - 0.5;\\n    vec2 p = vec2(u, 0.022 * sin(6.2831853 * u) + 0.009 * sin(18.849556 * u));\\n    if (shapeMode == 1) {\\n      // Falling droplets start on the contact. A sparse subset peels off as the kernel passes.\\n      p.y *= 0.5;\\n    } else if (shapeMode == 2) {\\n      // Sweep an open crescent from one tip. The gap keeps the background visible.\\n      float a = 4.2 * u;\\n      p = 0.42 * vec2(sin(a), 1.0 - cos(a));\\n    } else if (shapeMode == 3) {\\n      // A straight shear turns smoothly into a tight hook at its far end.\\n      float a = 2.65 * max(u - 0.6, 0.0) / 0.4;\\n      p = vec2(min(u, 0.6), 0.0) + 0.151 * vec2(sin(a), 1.0 - cos(a));\\n    } else if (shapeMode == 4) {\\n      // Keep one common root, then split the existing particles among three fine tips.\\n      float branch = min(floor(3.0 * lane), 2.0) - 1.0;\\n      float fork = max((u - 0.46) / 0.54, 0.0);\\n      p.y += branch * 0.23 * fork * fork;\\n    } else if (shapeMode == 5) {\\n      // The outgoing and returning tide share this shallow channel.\\n      p.y = 0.07 * sin(3.1415927 * u);\\n    } else if (shapeMode == 6) {\\n      // Four discrete pleats widen from a pinched root. Leave clear space between folds.\\n      float pleat = min(floor(4.0 * lane), 3.0) - 1.5;\\n      p.y = u * (0.15 * pleat + 0.065 * sin(8.0 * u + 0.9 * pleat));\\n    }\\n    p.y += 0.008 * grain;\\n    // Place each sample once at birth. The pulse travels by lighting successive samples.\\n    particle.position = particle.origin + vec3(max(contactSpan, 0.0) * p, 0.0);\\n    particle.velocity = vec3(0.0);\\n  }\\n}\",\n          \"params\": [\n            {\n              \"name\": \"contactSpan\",\n              \"type\": \"FLOAT\",\n              \"default\": 0.6,\n              \"label\": \"Contact Span (scene units)\"\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": false,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 1,
+  "elapsed_seconds": 70.60952734947205,
+  "applied_to_scene": false
+}

@@ -1,0 +1,663 @@
+{
+  "count": 8192,
+  "poses": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "families": [
+    "captive-sun",
+    "eclipse-engine",
+    "shear-star",
+    "fractured-helios",
+    "cobalt-undertow",
+    "viridian-thorn"
+  ],
+  "visible": [
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4172
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4168
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        4222
+      ],
+      "eclipse-engine": [
+        3966,
+        4208
+      ],
+      "shear-star": [
+        4002,
+        4160
+      ],
+      "fractured-helios": [
+        4051,
+        4125
+      ],
+      "cobalt-undertow": [
+        4009,
+        4156
+      ],
+      "viridian-thorn": [
+        4008,
+        4129
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        1600
+      ],
+      "eclipse-engine": [
+        3966,
+        1846
+      ],
+      "shear-star": [
+        4002,
+        2105
+      ],
+      "fractured-helios": [
+        4051,
+        2589
+      ],
+      "cobalt-undertow": [
+        4009,
+        1668
+      ],
+      "viridian-thorn": [
+        4008,
+        1269
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        0
+      ],
+      "eclipse-engine": [
+        3966,
+        0
+      ],
+      "shear-star": [
+        4002,
+        0
+      ],
+      "fractured-helios": [
+        4051,
+        0
+      ],
+      "cobalt-undertow": [
+        4009,
+        0
+      ],
+      "viridian-thorn": [
+        4008,
+        0
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        0
+      ],
+      "eclipse-engine": [
+        3966,
+        0
+      ],
+      "shear-star": [
+        4002,
+        0
+      ],
+      "fractured-helios": [
+        4051,
+        0
+      ],
+      "cobalt-undertow": [
+        4009,
+        0
+      ],
+      "viridian-thorn": [
+        4008,
+        0
+      ]
+    },
+    {
+      "captive-sun": [
+        3950,
+        0
+      ],
+      "eclipse-engine": [
+        3966,
+        0
+      ],
+      "shear-star": [
+        4002,
+        0
+      ],
+      "fractured-helios": [
+        4051,
+        0
+      ],
+      "cobalt-undertow": [
+        4009,
+        0
+      ],
+      "viridian-thorn": [
+        4008,
+        0
+      ]
+    }
+  ]
+}

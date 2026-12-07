@@ -1,0 +1,20 @@
+{
+  "prompt": "For a top-down night scene, propose six distinct colored contact lights inspired by falling solar sparks, a hollow eclipse crescent, a turning amber wheel, a three-way ember fracture, a blue receding tide and a green auroral fan. For each give a hot core, main reflected ground hue and dying hue, and explain which color and shape should dominate on terrain. Express this as a simple nxQuestion color study with recommendations and readable color names in comments.",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "type": "SCRIPT",
+        "name": "Generic particle consultation",
+        "glsl": "particle.velocity *= 1.0;\n"
+      }
+    ]
+  },
+  "conversation": [],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796604501.9969091
+}

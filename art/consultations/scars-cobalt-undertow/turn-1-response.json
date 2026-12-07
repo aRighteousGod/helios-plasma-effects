@@ -1,0 +1,64 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  // Start with a shallow burst near the centre. A fixed random radius per particle spreads the burst over a disk.\n  float dt = max(doc.delta, 0.00001);\n  float radius = max(sheetRadius, 0.0001);\n  float duration = max(spreadTime, 0.0001);\n  float reach = sqrt(math.random(particle.id));\n  vec2 offset = particle.position.xy - sheetCenter.xy;\n  float r = length(offset);\n  vec2 dir;\n  if (r > 0.000001) {\n    dir = offset / r;\n  } else {\n    float angle = 6.2831853 * math.random(particle.id ^ 7919);\n    dir = vec2(cos(angle), sin(angle));\n  }\n\n  float outer = radius * reach;\n  float speed;\n  if (particle.age < duration) {\n    speed = clamp((outer - r) / dt, -outer / duration, outer / duration);\n  } else {\n    // A mask shared by nearby directions leaves arcs along the outer edge. The rest contract into a smaller disk.\n    float arc = sin(8.0 * dir.x + 3.0 * dir.y) + 0.5 * sin(9.0 * dir.y - 2.0 * dir.x);\n    bool deposit = reach > 0.9 && arc > 0.0;\n    float target = deposit ? outer : min(max(poolRadius, 0.0), radius) * reach;\n    float blend = 1.0 - exp(-dt / max(retractTime, 0.0001));\n    speed = (target - r) * blend / dt;\n  }\n  particle.velocity = vec3(dir * speed, 0.0);\n}",
+            "name": "Spread, Deposit and Retract",
+            "params": [
+              {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "label": "Sheet Centre (XY)",
+                "name": "sheetCenter",
+                "type": "VEC"
+              },
+              {
+                "default": 1.0,
+                "label": "Sheet Radius",
+                "name": "sheetRadius",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.4,
+                "label": "Spread Time (s)",
+                "name": "spreadTime",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.22,
+                "label": "Pool Radius",
+                "name": "poolRadius",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.3,
+                "label": "Retraction Time Constant (s)",
+                "name": "retractTime",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Sheet and Pool",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Sheet and Pool\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Spread, Deposit and Retract\",\n          \"glsl\": \"void main() {\\n  // Start with a shallow burst near the centre. A fixed random radius per particle spreads the burst over a disk.\\n  float dt = max(doc.delta, 0.00001);\\n  float radius = max(sheetRadius, 0.0001);\\n  float duration = max(spreadTime, 0.0001);\\n  float reach = sqrt(math.random(particle.id));\\n  vec2 offset = particle.position.xy - sheetCenter.xy;\\n  float r = length(offset);\\n  vec2 dir;\\n  if (r > 0.000001) {\\n    dir = offset / r;\\n  } else {\\n    float angle = 6.2831853 * math.random(particle.id ^ 7919);\\n    dir = vec2(cos(angle), sin(angle));\\n  }\\n\\n  float outer = radius * reach;\\n  float speed;\\n  if (particle.age < duration) {\\n    speed = clamp((outer - r) / dt, -outer / duration, outer / duration);\\n  } else {\\n    // A mask shared by nearby directions leaves arcs along the outer edge. The rest contract into a smaller disk.\\n    float arc = sin(8.0 * dir.x + 3.0 * dir.y) + 0.5 * sin(9.0 * dir.y - 2.0 * dir.x);\\n    bool deposit = reach > 0.9 && arc > 0.0;\\n    float target = deposit ? outer : min(max(poolRadius, 0.0), radius) * reach;\\n    float blend = 1.0 - exp(-dt / max(retractTime, 0.0001));\\n    speed = (target - r) * blend / dt;\\n  }\\n  particle.velocity = vec3(dir * speed, 0.0);\\n}\",\n          \"params\": [\n            {\"name\": \"sheetCenter\", \"type\": \"VEC\", \"default\": [0.0, 0.0, 0.0], \"label\": \"Sheet Centre (XY)\"},\n            {\"name\": \"sheetRadius\", \"type\": \"FLOAT\", \"default\": 1.0, \"label\": \"Sheet Radius\"},\n            {\"name\": \"spreadTime\", \"type\": \"FLOAT\", \"default\": 0.4, \"label\": \"Spread Time (s)\"},\n            {\"name\": \"poolRadius\", \"type\": \"FLOAT\", \"default\": 0.22, \"label\": \"Pool Radius\"},\n            {\"name\": \"retractTime\", \"type\": \"FLOAT\", \"default\": 0.3, \"label\": \"Retraction Time Constant (s)\"}\n          ]\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 1,
+  "elapsed_seconds": 59.22653651237488,
+  "applied_to_scene": false
+}

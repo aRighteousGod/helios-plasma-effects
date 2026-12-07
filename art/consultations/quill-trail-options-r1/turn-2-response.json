@@ -1,0 +1,29 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "glsl": "void main() {\n  // Each moving point uses its own emitter. Spacing successive hues around the color wheel makes close passes easier to follow.\n  float hue = fract(float(particle.emitter) * 0.618034);\n  vec3 rgb = clamp(abs(fract(hue + vec3(0.0, 0.666667, 0.333333)) * 6.0 - 3.0) - 1.0, 0.0, 1.0);\n  vec3 tint = mix(vec3(0.12), vec3(1.0), rgb);\n\n  // Shed launch speed so older samples hang back along the path. Each sample keeps fading on its own clock after emission stops.\n  particle.velocity *= exp2(-40.0 * doc.delta);\n  float duration = max(wakeSeconds, 0.001);\n  particle.life = particle.life > 0.0 ? min(particle.life, duration) : duration;\n  float remaining = 1.0 - clamp(particle.age / duration, 0.0, 1.0);\n  float glow = remaining * remaining;\n\n  // A brief pale core marks the newest sample. It keeps its source hue while older samples dim quickly at crossings.\n  particle.color = glow * mix(tint, vec3(1.0), 0.35 * glow * glow);\n}",
+        "name": "Straight Ion Filament",
+        "params": [
+          {
+            "default": 0.18,
+            "label": "Wake Duration (Seconds)",
+            "name": "wakeSeconds",
+            "type": "FLOAT"
+          }
+        ],
+        "type": "SCRIPT"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"SCRIPT\",\n      \"name\": \"Straight Ion Filament\",\n      \"glsl\": \"void main() {\\n  // Each moving point uses its own emitter. Spacing successive hues around the color wheel makes close passes easier to follow.\\n  float hue = fract(float(particle.emitter) * 0.618034);\\n  vec3 rgb = clamp(abs(fract(hue + vec3(0.0, 0.666667, 0.333333)) * 6.0 - 3.0) - 1.0, 0.0, 1.0);\\n  vec3 tint = mix(vec3(0.12), vec3(1.0), rgb);\\n\\n  // Shed launch speed so older samples hang back along the path. Each sample keeps fading on its own clock after emission stops.\\n  particle.velocity *= exp2(-40.0 * doc.delta);\\n  float duration = max(wakeSeconds, 0.001);\\n  particle.life = particle.life > 0.0 ? min(particle.life, duration) : duration;\\n  float remaining = 1.0 - clamp(particle.age / duration, 0.0, 1.0);\\n  float glow = remaining * remaining;\\n\\n  // A brief pale core marks the newest sample. It keeps its source hue while older samples dim quickly at crossings.\\n  particle.color = glow * mix(tint, vec3(1.0), 0.35 * glow * glow);\\n}\",\n      \"params\": [\n        {\n          \"name\": \"wakeSeconds\",\n          \"type\": \"FLOAT\",\n          \"default\": 0.18,\n          \"label\": \"Wake Duration (Seconds)\"\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 2,
+  "elapsed_seconds": 17.052889823913574,
+  "applied_to_scene": false
+}

@@ -1,0 +1,20 @@
+{
+  "prompt": "How would you art direct an emissive thread behind a spinning orb together with occasional clusters shed from its rim? Propose a compact nxQuestion graph. Focus on separate emission and coverage and keeping the orb readable at night. Give rationale as comments.",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "type": "SCRIPT",
+        "name": "Generic particle consultation",
+        "glsl": "particle.velocity *= 1.0;\n"
+      }
+    ]
+  },
+  "conversation": [],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796589145.946478
+}

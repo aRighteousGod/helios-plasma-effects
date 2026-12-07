@@ -1,0 +1,20 @@
+{
+  "prompt": "For a game sprite of a brief localized plasma contact, devise an nxQuestion particle graph for a luminous surface filament with a travelling bright kernel and a finite cooling tail. Discuss adaptations for falling droplets, an open crescent, hooked shear, three forks, a returning tide and a folded auroral fan. A silhouette behind the sprite must remain readable.",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "type": "SCRIPT",
+        "name": "Generic particle consultation",
+        "glsl": "particle.velocity *= 1.0;\n"
+      }
+    ]
+  },
+  "conversation": [],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796577519.8807693
+}

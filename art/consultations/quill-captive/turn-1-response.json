@@ -1,0 +1,51 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "glsl": "void main() {\n  // Choose one bead on the existing Z-up looping arch. Its spawned twin has a different ID, so it cannot split again.\n  if (particle.id != beadId) return;\n\n  vec3 v = particle.velocity;\n  vec3 bright = vec3(1.0, 0.84, 0.48);\n  if (particle.born || v.z > 0.0) particle.color = bright;\n\n  // Reserve smoke on the lead bead as a one-bit memory. The first level or descending step after a climb marks one crest, even across a flat top.\n  bool atCrest = !particle.born && particle.smoke > 0.5 && v.z <= 0.0;\n  particle.smoke = (v.z > 0.0) ? 1.0 : 0.0;\n  if (!atCrest || peelSpeed <= 0.0 || pieceLife <= 0.0) return;\n\n  // At the crest of an edge-on arch, the horizontal tangent points nearly along the camera's horizontal sightline, in either direction.\n  vec2 sight = viewDirection.xy;\n  float sightSq = dot(sight, sight);\n  float tangentSq = dot(v.xy, v.xy);\n  float alignment = dot(v.xy, sight);\n  if (sightSq < 1e-8 || tangentSq < 1e-8 || alignment * alignment < 0.9 * sightSq * tangentSq) return;\n\n  // Split across the sightline so the gap reads on screen. Both pieces inherit forward motion and start at exactly the same point.\n  vec3 kick = vec3(-sight.y, sight.x, 0.0) * (peelSpeed * inversesqrt(sightSq));\n  vec3 faint = bright * 0.38;\n  emitter[particle.emitter].create(particle.position, v - kick, faint, particle.radius, pieceLife, 0, 0);\n\n  // The original bead becomes the other piece and brightens on its next climb. This is a one-time velocity impulse; the engine advances both positions.\n  particle.velocity = v + kick;\n  particle.color = faint;\n}",
+        "name": "Crest and Split",
+        "params": [
+          {
+            "default": 1,
+            "label": "Lead Bead Particle ID",
+            "name": "beadId",
+            "type": "INT"
+          },
+          {
+            "default": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "label": "Camera Look Direction",
+            "name": "viewDirection",
+            "type": "VEC"
+          },
+          {
+            "default": 0.8,
+            "label": "Sideways Speed per Piece",
+            "name": "peelSpeed",
+            "type": "FLOAT"
+          },
+          {
+            "default": 0.45,
+            "label": "Twin Lifetime (Seconds)",
+            "name": "pieceLife",
+            "type": "FLOAT"
+          }
+        ],
+        "type": "SCRIPT"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"SCRIPT\",\n      \"name\": \"Crest and Split\",\n      \"params\": [\n        {\"name\": \"beadId\", \"type\": \"INT\", \"default\": 1, \"label\": \"Lead Bead Particle ID\"},\n        {\"name\": \"viewDirection\", \"type\": \"VEC\", \"default\": [0.0, 1.0, 0.0], \"label\": \"Camera Look Direction\"},\n        {\"name\": \"peelSpeed\", \"type\": \"FLOAT\", \"default\": 0.8, \"label\": \"Sideways Speed per Piece\"},\n        {\"name\": \"pieceLife\", \"type\": \"FLOAT\", \"default\": 0.45, \"label\": \"Twin Lifetime (Seconds)\"}\n      ],\n      \"glsl\": \"void main() {\\n  // Choose one bead on the existing Z-up looping arch. Its spawned twin has a different ID, so it cannot split again.\\n  if (particle.id != beadId) return;\\n\\n  vec3 v = particle.velocity;\\n  vec3 bright = vec3(1.0, 0.84, 0.48);\\n  if (particle.born || v.z > 0.0) particle.color = bright;\\n\\n  // Reserve smoke on the lead bead as a one-bit memory. The first level or descending step after a climb marks one crest, even across a flat top.\\n  bool atCrest = !particle.born && particle.smoke > 0.5 && v.z <= 0.0;\\n  particle.smoke = (v.z > 0.0) ? 1.0 : 0.0;\\n  if (!atCrest || peelSpeed <= 0.0 || pieceLife <= 0.0) return;\\n\\n  // At the crest of an edge-on arch, the horizontal tangent points nearly along the camera's horizontal sightline, in either direction.\\n  vec2 sight = viewDirection.xy;\\n  float sightSq = dot(sight, sight);\\n  float tangentSq = dot(v.xy, v.xy);\\n  float alignment = dot(v.xy, sight);\\n  if (sightSq < 1e-8 || tangentSq < 1e-8 || alignment * alignment < 0.9 * sightSq * tangentSq) return;\\n\\n  // Split across the sightline so the gap reads on screen. Both pieces inherit forward motion and start at exactly the same point.\\n  vec3 kick = vec3(-sight.y, sight.x, 0.0) * (peelSpeed * inversesqrt(sightSq));\\n  vec3 faint = bright * 0.38;\\n  emitter[particle.emitter].create(particle.position, v - kick, faint, particle.radius, pieceLife, 0, 0);\\n\\n  // The original bead becomes the other piece and brightens on its next climb. This is a one-time velocity impulse; the engine advances both positions.\\n  particle.velocity = v + kick;\\n  particle.color = faint;\\n}\"\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 1,
+  "elapsed_seconds": 87.6494209766388,
+  "applied_to_scene": false
+}

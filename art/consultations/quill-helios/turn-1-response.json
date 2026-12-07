@@ -1,0 +1,63 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "// The Y lies in XY, with the stem toward -Y and the vent pointing up +Z.\n// Six of every seven particle IDs trace the paired banks. The seventh is a reusable droplet.\nfloat fissureRand(uint x) {\n  x ^= x >> 16u;\n  x *= 0x7feb352du;\n  x ^= x >> 15u;\n  x *= 0x846ca68bu;\n  x ^= x >> 16u;\n  return float(x >> 8u) * (1.0 / 16777216.0);\n}\n\nvoid main() {\n  float cycle = max(periodSec, 0.1);\n  float phase = fract(doc.time / cycle);\n  float dt = max(doc.delta, 0.0);\n  uint id = uint(particle.id);\n  int slot = int(id % 7u);\n  float u = fissureRand(id);\n\n  if (slot == 6) {\n    // At 48-54% the junction vents. Staggered launches make one short burst per cycle.\n    float flight = (phase - mix(0.48, 0.54, u)) * cycle;\n    float duration = min(0.70, 0.24 * cycle);\n    if (flight < 0.0 || flight >= duration) {\n      // Park the hidden droplet at its launch point until the next burst.\n      particle.position = junction;\n      particle.velocity = vec3(0.0);\n      particle.scale = vec3(0.0);\n    } else {\n      // A broad X spread and a narrow Y spread form a fan. Gravity returns each tip to the seam.\n      float angle = mix(-0.85, 0.85, fissureRand(id + 1u));\n      float skew = mix(-0.12, 0.12, fissureRand(id + 2u));\n      vec3 launch = max(ventSpeed, 0.0) * normalize(vec3(sin(angle), skew, cos(angle)));\n      if (particle.born) { particle.position = junction; }\n      float stepTime = min(dt, duration - flight);\n      vec3 v = launch;\n      v.z *= 1.0 - (2.0 * flight + stepTime) / duration;\n      particle.velocity = v * (stepTime / max(dt, 0.000001));\n      float t = flight / duration;\n      particle.scale = vec3(0.65 * (1.0 - smoothstep(0.65, 1.0, t)));\n      particle.color = mix(vec3(1.0, 0.76, 0.17), vec3(0.85, 0.07, 0.008), t);\n    }\n  } else {\n    int arm = slot / 2;\n    float side = (slot % 2 == 0) ? -1.0 : 1.0;\n    vec2 axis = (arm == 0) ? vec2(0.0, -1.0) : vec2((arm == 1) ? -0.8660254 : 0.8660254, 0.5);\n    vec2 normal = vec2(-axis.y, axis.x);\n    // 0-30%: the stem opens from its tip to the junction. 30-48%: both forks open outward.\n    float arrival = (arm == 0) ? 0.20 * (1.0 - u) : 0.30 + 0.10 * u;\n    float opening = smoothstep(arrival, arrival + ((arm == 0) ? 0.10 : 0.08), phase);\n    // Hold through the vent. At 64-92% all three tips draw closed toward the junction.\n    // The last 8% is a closed, dim seam before the next pulse.\n    float closing = 0.64 + 0.16 * (1.0 - u);\n    float gap = opening * (1.0 - smoothstep(closing, closing + 0.12, phase));\n    float width = max(halfGap, 0.0) * (1.0 - smoothstep(0.72, 1.0, u));\n    vec2 offset = axis * (u * max(armLength, 0.0)) + normal * (side * width * gap);\n    vec3 target = junction + vec3(offset, 0.0);\n    if (particle.born) { particle.position = target; }\n    // Steer each bank toward its moving target. NeXus integrates the velocity once.\n    particle.velocity = (target - particle.position) / max(0.025, dt);\n    particle.color = mix(vec3(0.12, 0.012, 0.003), vec3(1.0, 0.32, 0.025), gap);\n  }\n}",
+            "name": "Fissure Cycle",
+            "params": [
+              {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "label": "Junction Position",
+                "name": "junction",
+                "type": "VEC"
+              },
+              {
+                "default": 5.0,
+                "label": "Cycle Duration (s)",
+                "name": "periodSec",
+                "type": "FLOAT"
+              },
+              {
+                "default": 2.0,
+                "label": "Arm Length",
+                "name": "armLength",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.16,
+                "label": "Bank Opening per Side",
+                "name": "halfGap",
+                "type": "FLOAT"
+              },
+              {
+                "default": 3.4,
+                "label": "Droplet Launch Speed",
+                "name": "ventSpeed",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Molten Fissure",
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Molten Fissure\",\n      \"children\": [\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Fissure Cycle\",\n          \"params\": [\n            {\"name\": \"junction\", \"type\": \"VEC\", \"default\": [0.0, 0.0, 0.0], \"label\": \"Junction Position\"},\n            {\"name\": \"periodSec\", \"type\": \"FLOAT\", \"default\": 5.0, \"label\": \"Cycle Duration (s)\"},\n            {\"name\": \"armLength\", \"type\": \"FLOAT\", \"default\": 2.0, \"label\": \"Arm Length\"},\n            {\"name\": \"halfGap\", \"type\": \"FLOAT\", \"default\": 0.16, \"label\": \"Bank Opening per Side\"},\n            {\"name\": \"ventSpeed\", \"type\": \"FLOAT\", \"default\": 3.4, \"label\": \"Droplet Launch Speed\"}\n          ],\n          \"glsl\": \"// The Y lies in XY, with the stem toward -Y and the vent pointing up +Z.\\n// Six of every seven particle IDs trace the paired banks. The seventh is a reusable droplet.\\nfloat fissureRand(uint x) {\\n  x ^= x >> 16u;\\n  x *= 0x7feb352du;\\n  x ^= x >> 15u;\\n  x *= 0x846ca68bu;\\n  x ^= x >> 16u;\\n  return float(x >> 8u) * (1.0 / 16777216.0);\\n}\\n\\nvoid main() {\\n  float cycle = max(periodSec, 0.1);\\n  float phase = fract(doc.time / cycle);\\n  float dt = max(doc.delta, 0.0);\\n  uint id = uint(particle.id);\\n  int slot = int(id % 7u);\\n  float u = fissureRand(id);\\n\\n  if (slot == 6) {\\n    // At 48-54% the junction vents. Staggered launches make one short burst per cycle.\\n    float flight = (phase - mix(0.48, 0.54, u)) * cycle;\\n    float duration = min(0.70, 0.24 * cycle);\\n    if (flight < 0.0 || flight >= duration) {\\n      // Park the hidden droplet at its launch point until the next burst.\\n      particle.position = junction;\\n      particle.velocity = vec3(0.0);\\n      particle.scale = vec3(0.0);\\n    } else {\\n      // A broad X spread and a narrow Y spread form a fan. Gravity returns each tip to the seam.\\n      float angle = mix(-0.85, 0.85, fissureRand(id + 1u));\\n      float skew = mix(-0.12, 0.12, fissureRand(id + 2u));\\n      vec3 launch = max(ventSpeed, 0.0) * normalize(vec3(sin(angle), skew, cos(angle)));\\n      if (particle.born) { particle.position = junction; }\\n      float stepTime = min(dt, duration - flight);\\n      vec3 v = launch;\\n      v.z *= 1.0 - (2.0 * flight + stepTime) / duration;\\n      particle.velocity = v * (stepTime / max(dt, 0.000001));\\n      float t = flight / duration;\\n      particle.scale = vec3(0.65 * (1.0 - smoothstep(0.65, 1.0, t)));\\n      particle.color = mix(vec3(1.0, 0.76, 0.17), vec3(0.85, 0.07, 0.008), t);\\n    }\\n  } else {\\n    int arm = slot / 2;\\n    float side = (slot % 2 == 0) ? -1.0 : 1.0;\\n    vec2 axis = (arm == 0) ? vec2(0.0, -1.0) : vec2((arm == 1) ? -0.8660254 : 0.8660254, 0.5);\\n    vec2 normal = vec2(-axis.y, axis.x);\\n    // 0-30%: the stem opens from its tip to the junction. 30-48%: both forks open outward.\\n    float arrival = (arm == 0) ? 0.20 * (1.0 - u) : 0.30 + 0.10 * u;\\n    float opening = smoothstep(arrival, arrival + ((arm == 0) ? 0.10 : 0.08), phase);\\n    // Hold through the vent. At 64-92% all three tips draw closed toward the junction.\\n    // The last 8% is a closed, dim seam before the next pulse.\\n    float closing = 0.64 + 0.16 * (1.0 - u);\\n    float gap = opening * (1.0 - smoothstep(closing, closing + 0.12, phase));\\n    float width = max(halfGap, 0.0) * (1.0 - smoothstep(0.72, 1.0, u));\\n    vec2 offset = axis * (u * max(armLength, 0.0)) + normal * (side * width * gap);\\n    vec3 target = junction + vec3(offset, 0.0);\\n    if (particle.born) { particle.position = target; }\\n    // Steer each bank toward its moving target. NeXus integrates the velocity once.\\n    particle.velocity = (target - particle.position) / max(0.025, dt);\\n    particle.color = mix(vec3(0.12, 0.012, 0.003), vec3(1.0, 0.32, 0.025), gap);\\n  }\\n}\"\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 1,
+  "elapsed_seconds": 70.50582933425903,
+  "applied_to_scene": false
+}

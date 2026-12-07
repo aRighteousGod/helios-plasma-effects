@@ -1,0 +1,12 @@
+{
+  "graph": null,
+  "diagnostics": [],
+  "raw_reply": "{\"message\":\"nxQuestion can mark the bead on impact and keep it marked through rest while the tail stays still, but an actual light needs a separate setup that follows the marked particle; would a persistent bright tint on the bead give you the look you want?\"}",
+  "error": "nxQuestion can mark the bead on impact and keep it marked through rest while the tail stays still, but an actual light needs a separate setup that follows the marked particle; would a persistent bright tint on the bead give you the look you want?",
+  "clean": false,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 2,
+  "elapsed_seconds": 13.02842926979065,
+  "applied_to_scene": false
+}

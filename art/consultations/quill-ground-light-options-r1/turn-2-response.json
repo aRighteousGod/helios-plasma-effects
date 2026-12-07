@@ -1,0 +1,42 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  // Groups 0 through 5 select palettes. The footprint notes guide particle placement on terrain.\n  // Y is approximate relative luminance in linear RGB, before additive gain.\n  vec3 core, ground, dying;\n  switch (particle.group) {\n    case 0: // Falling solar sparks\n      core   = vec3(1.00, 0.96, 0.58);    // lemon white\n      ground = vec3(0.96, 0.75, 0.045);   // canary gold, Y 0.74\n      dying  = vec3(0.22, 0.15, 0.009);   // yellow ochre\n      // Let bright yellow dashes carry the reflection. Put a lemon point at each impact and keep bare ground between strikes.\n      break;\n    case 1: // Hollow eclipse crescent\n      core   = vec3(0.96, 0.85, 1.00);     // pearl lilac\n      ground = vec3(0.48, 0.13, 0.82);     // amethyst violet\n      dying  = vec3(0.07, 0.02, 0.11);     // black plum\n      // Let one amethyst crescent carry the reflection. Keep pearl on the thick lip and leave the hollow and the gap between the horns dark.\n      break;\n    case 2: // Turning amber wheel\n      core   = vec3(1.00, 0.66, 0.24);     // honey amber\n      ground = vec3(0.78, 0.22, 0.018);    // burnt orange, Y 0.32\n      dying  = vec3(0.18, 0.044, 0.006);   // dark copper\n      // The wheel is the lower-value warm light. Use a broken orange rim with honey on each leading tip and copper behind it. Keep the hub and rim breaks dark.\n      break;\n    case 3: // Three-way ember fracture\n      core   = vec3(1.00, 0.78, 0.65);     // peach white\n      ground = vec3(0.88, 0.075, 0.025);   // vermilion\n      dying  = vec3(0.13, 0.012, 0.018);   // oxblood\n      // Let three narrow vermilion arms form a Y. Reserve peach for the junction and leave a wedge of bare terrain between each pair of arms.\n      break;\n    case 4: // Blue receding tide\n      core   = vec3(0.70, 0.94, 1.00);     // ice white\n      ground = vec3(0.040, 0.17, 0.80);    // deep cobalt, Y 0.19\n      dying  = vec3(0.012, 0.030, 0.17);   // ink blue, Y 0.036\n      // A single low blue arc marks the retreat. Keep the ice line thin and the exposed shore dark. Enough blue survives in the tail to trace the arc.\n      break;\n    case 5: // Green auroral fan\n      core   = vec3(0.72, 1.00, 0.79);     // mint white\n      ground = vec3(0.065, 0.62, 0.14);    // emerald green, Y 0.47\n      dying  = vec3(0.022, 0.13, 0.024);   // fern green, Y 0.099\n      // Keep the green tail brighter than the blue and keep its blue channel low. Dark slivers should reach nearly to the mint root so the fan still reads when dim.\n      break;\n    default:\n      return;\n  }\n  float t = max(particle.age, 0.0) / max(fadeSeconds, 0.001);\n  // A brief core gives way to a long ground-color hold. At crossings, place one hot tip and let the other footprints cross in their ground or dying hues.\n  vec3 tint = mix(core, ground, smoothstep(0.0, 0.08, t));\n  tint = mix(tint, dying, smoothstep(0.65, 1.0, t));\n  // Hold the recognizable dying hue briefly, then dim all channels together. Immortal particles also reach black.\n  float tail = 1.0 - smoothstep(1.10, 1.45, t);\n  // At unit material gain, 0.30 leaves headroom for three full-strength contributions on black. Count overlapping particles as well as distinct lights.\n  particle.color = tint * (tail * clamp(glowGain, 0.0, 1.0));\n}",
+            "name": "Six Ground Reflections",
+            "params": [
+              {
+                "default": 1.5,
+                "label": "Seconds to Dying Hue",
+                "name": "fadeSeconds",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.3,
+                "label": "Additive Glow Gain",
+                "name": "glowGain",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Night Contact Lights",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Night Contact Lights\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Six Ground Reflections\",\n          \"glsl\": \"void main() {\\n  // Groups 0 through 5 select palettes. The footprint notes guide particle placement on terrain.\\n  // Y is approximate relative luminance in linear RGB, before additive gain.\\n  vec3 core, ground, dying;\\n  switch (particle.group) {\\n    case 0: // Falling solar sparks\\n      core   = vec3(1.00, 0.96, 0.58);    // lemon white\\n      ground = vec3(0.96, 0.75, 0.045);   // canary gold, Y 0.74\\n      dying  = vec3(0.22, 0.15, 0.009);   // yellow ochre\\n      // Let bright yellow dashes carry the reflection. Put a lemon point at each impact and keep bare ground between strikes.\\n      break;\\n    case 1: // Hollow eclipse crescent\\n      core   = vec3(0.96, 0.85, 1.00);     // pearl lilac\\n      ground = vec3(0.48, 0.13, 0.82);     // amethyst violet\\n      dying  = vec3(0.07, 0.02, 0.11);     // black plum\\n      // Let one amethyst crescent carry the reflection. Keep pearl on the thick lip and leave the hollow and the gap between the horns dark.\\n      break;\\n    case 2: // Turning amber wheel\\n      core   = vec3(1.00, 0.66, 0.24);     // honey amber\\n      ground = vec3(0.78, 0.22, 0.018);    // burnt orange, Y 0.32\\n      dying  = vec3(0.18, 0.044, 0.006);   // dark copper\\n      // The wheel is the lower-value warm light. Use a broken orange rim with honey on each leading tip and copper behind it. Keep the hub and rim breaks dark.\\n      break;\\n    case 3: // Three-way ember fracture\\n      core   = vec3(1.00, 0.78, 0.65);     // peach white\\n      ground = vec3(0.88, 0.075, 0.025);   // vermilion\\n      dying  = vec3(0.13, 0.012, 0.018);   // oxblood\\n      // Let three narrow vermilion arms form a Y. Reserve peach for the junction and leave a wedge of bare terrain between each pair of arms.\\n      break;\\n    case 4: // Blue receding tide\\n      core   = vec3(0.70, 0.94, 1.00);     // ice white\\n      ground = vec3(0.040, 0.17, 0.80);    // deep cobalt, Y 0.19\\n      dying  = vec3(0.012, 0.030, 0.17);   // ink blue, Y 0.036\\n      // A single low blue arc marks the retreat. Keep the ice line thin and the exposed shore dark. Enough blue survives in the tail to trace the arc.\\n      break;\\n    case 5: // Green auroral fan\\n      core   = vec3(0.72, 1.00, 0.79);     // mint white\\n      ground = vec3(0.065, 0.62, 0.14);    // emerald green, Y 0.47\\n      dying  = vec3(0.022, 0.13, 0.024);   // fern green, Y 0.099\\n      // Keep the green tail brighter than the blue and keep its blue channel low. Dark slivers should reach nearly to the mint root so the fan still reads when dim.\\n      break;\\n    default:\\n      return;\\n  }\\n  float t = max(particle.age, 0.0) / max(fadeSeconds, 0.001);\\n  // A brief core gives way to a long ground-color hold. At crossings, place one hot tip and let the other footprints cross in their ground or dying hues.\\n  vec3 tint = mix(core, ground, smoothstep(0.0, 0.08, t));\\n  tint = mix(tint, dying, smoothstep(0.65, 1.0, t));\\n  // Hold the recognizable dying hue briefly, then dim all channels together. Immortal particles also reach black.\\n  float tail = 1.0 - smoothstep(1.10, 1.45, t);\\n  // At unit material gain, 0.30 leaves headroom for three full-strength contributions on black. Count overlapping particles as well as distinct lights.\\n  particle.color = tint * (tail * clamp(glowGain, 0.0, 1.0));\\n}\",\n          \"params\": [\n            {\n              \"name\": \"fadeSeconds\",\n              \"type\": \"FLOAT\",\n              \"default\": 1.5,\n              \"label\": \"Seconds to Dying Hue\"\n            },\n            {\n              \"name\": \"glowGain\",\n              \"type\": \"FLOAT\",\n              \"default\": 0.3,\n              \"label\": \"Additive Glow Gain\"\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 2,
+  "elapsed_seconds": 36.09393239021301,
+  "applied_to_scene": false
+}

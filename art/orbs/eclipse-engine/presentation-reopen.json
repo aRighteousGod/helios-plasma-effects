@@ -1,0 +1,9 @@
+{
+  "scene": "eclipse-engine",
+  "clean_reopen": true,
+  "verified_frames": 96,
+  "visible_meshes_per_frame": 2,
+  "min_vertices": 20248,
+  "max_vertices": 20318,
+  "fps": 60
+}

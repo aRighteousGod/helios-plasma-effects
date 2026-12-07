@@ -1,0 +1,48 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  // Feed one source particle for one knot. Use its color with an emissive material\n  // and a render shape whose local X axis responds to particle scale and rotation.\n  const float tau = 6.28318530718;\n  const vec3 gold = vec3(1.0, 0.72, 0.24);\n  const vec3 cyan = vec3(0.0, 1.0, 1.0);\n  float period = max(orbitPeriod, 0.05);\n  float radius = max(orbitRadius, 0.0);\n  float dt = doc.delta;\n  if (dt <= 0.0) return;\n\n  // Reserve pure cyan for the spawned daughter. Gold keeps the source particle's\n  // ID through the split, so it can be tracked continuously. Smoke is the split latch.\n  bool daughter = all(equal(particle.color, cyan));\n  if (particle.born) particle.smoke = 0.0;\n  float progress = particle.age / period;\n  float omega = tau / period;\n  float turn = daughter ? -1.0 : 1.0;\n\n  // Both sparks start the fork with the same tangent. Subtracting twice the\n  // daughter's age reverses her turn while preserving the heading at birth.\n  float heading = omega * (doc.time - (daughter ? 2.0 * particle.age : 0.0));\n  float halfStep = 0.5 * omega * dt;\n  float midHeading = heading + turn * halfStep;\n  vec3 tangent = vec3(cos(midHeading), sin(midHeading), 0.0);\n  // The chord spans exactly one circular step. The engine applies velocity * dt,\n  // so the orbit stays bounded without writing position or accumulating radial drift.\n  particle.velocity = tangent * (2.0 * radius * sin(halfStep) / dt);\n  particle.rotation = vec3(0.0, 0.0, midHeading);\n\n  // Elongate along the moving tangent in the final third of the first orbit.\n  // Narrow the other two axes as X grows, then round the gold spark after release.\n  float envelope = smoothstep(0.66, 1.0, progress) * (1.0 - smoothstep(1.0, 1.14, progress));\n  float stretch = daughter ? 1.0 : mix(1.0, max(peakStretch, 1.0), envelope);\n  float width = inversesqrt(stretch);\n  float size = daughter ? 0.72 : 1.0;\n  particle.scale = size * vec3(stretch, width, width);\n  particle.color = daughter ? cyan : gold;\n\n  // A source that lives at least one period releases exactly one cyan spark.\n  // The shorter cyan lifetime ends its arc before the two circular paths meet again.\n  if (!daughter && progress >= 1.0 && particle.smoke < 0.5) {\n    particle.smoke = 1.0;\n    emitter[particle.emitter].create(particle.position, particle.velocity, cyan, particle.radius, 0.72 * period, 0, 0);\n  }\n}",
+            "name": "Stretch and Split",
+            "params": [
+              {
+                "default": 0.6,
+                "label": "Orbit Radius",
+                "name": "orbitRadius",
+                "type": "FLOAT"
+              },
+              {
+                "default": 2.0,
+                "label": "Orbit Period (s)",
+                "name": "orbitPeriod",
+                "type": "FLOAT"
+              },
+              {
+                "default": 3.0,
+                "label": "Peak Tangent Stretch",
+                "name": "peakStretch",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Equatorial Spark",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Equatorial Spark\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Stretch and Split\",\n          \"params\": [\n            {\"name\": \"orbitRadius\", \"type\": \"FLOAT\", \"default\": 0.6, \"label\": \"Orbit Radius\"},\n            {\"name\": \"orbitPeriod\", \"type\": \"FLOAT\", \"default\": 2.0, \"label\": \"Orbit Period (s)\"},\n            {\"name\": \"peakStretch\", \"type\": \"FLOAT\", \"default\": 3.0, \"label\": \"Peak Tangent Stretch\"}\n          ],\n          \"glsl\": \"void main() {\\n  // Feed one source particle for one knot. Use its color with an emissive material\\n  // and a render shape whose local X axis responds to particle scale and rotation.\\n  const float tau = 6.28318530718;\\n  const vec3 gold = vec3(1.0, 0.72, 0.24);\\n  const vec3 cyan = vec3(0.0, 1.0, 1.0);\\n  float period = max(orbitPeriod, 0.05);\\n  float radius = max(orbitRadius, 0.0);\\n  float dt = doc.delta;\\n  if (dt <= 0.0) return;\\n\\n  // Reserve pure cyan for the spawned daughter. Gold keeps the source particle's\\n  // ID through the split, so it can be tracked continuously. Smoke is the split latch.\\n  bool daughter = all(equal(particle.color, cyan));\\n  if (particle.born) particle.smoke = 0.0;\\n  float progress = particle.age / period;\\n  float omega = tau / period;\\n  float turn = daughter ? -1.0 : 1.0;\\n\\n  // Both sparks start the fork with the same tangent. Subtracting twice the\\n  // daughter's age reverses her turn while preserving the heading at birth.\\n  float heading = omega * (doc.time - (daughter ? 2.0 * particle.age : 0.0));\\n  float halfStep = 0.5 * omega * dt;\\n  float midHeading = heading + turn * halfStep;\\n  vec3 tangent = vec3(cos(midHeading), sin(midHeading), 0.0);\\n  // The chord spans exactly one circular step. The engine applies velocity * dt,\\n  // so the orbit stays bounded without writing position or accumulating radial drift.\\n  particle.velocity = tangent * (2.0 * radius * sin(halfStep) / dt);\\n  particle.rotation = vec3(0.0, 0.0, midHeading);\\n\\n  // Elongate along the moving tangent in the final third of the first orbit.\\n  // Narrow the other two axes as X grows, then round the gold spark after release.\\n  float envelope = smoothstep(0.66, 1.0, progress) * (1.0 - smoothstep(1.0, 1.14, progress));\\n  float stretch = daughter ? 1.0 : mix(1.0, max(peakStretch, 1.0), envelope);\\n  float width = inversesqrt(stretch);\\n  float size = daughter ? 0.72 : 1.0;\\n  particle.scale = size * vec3(stretch, width, width);\\n  particle.color = daughter ? cyan : gold;\\n\\n  // A source that lives at least one period releases exactly one cyan spark.\\n  // The shorter cyan lifetime ends its arc before the two circular paths meet again.\\n  if (!daughter && progress >= 1.0 && particle.smoke < 0.5) {\\n    particle.smoke = 1.0;\\n    emitter[particle.emitter].create(particle.position, particle.velocity, cyan, particle.radius, 0.72 * period, 0, 0);\\n  }\\n}\"\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 1,
+  "elapsed_seconds": 100.3196268081665,
+  "applied_to_scene": false
+}

@@ -1,0 +1,76 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "vec3 auroraPath(float seconds, float halfCycle, float hold, float peel, float radius, float speed, float u, float v, float w, bool leader, out vec3 tint) {\n  const float tau = 6.2831853;\n  float clock = mod(seconds, 2.0 * halfCycle);\n  float folded = min(clock, 2.0 * halfCycle - clock);\n  float longitude = min(u, 0.999999) * 6.0;\n  float strand = fract(longitude);\n  float meridian = tau * (floor(longitude) + 0.5) / 6.0;\n  float side = v < 0.5 ? -1.0 : 1.0;\n  float lane = leader ? 0.0 : 2.0 * w - 1.0;\n  float peelStart = hold + 0.42 * (1.0 - strand) * peel;\n  float burstStart = peelStart + peel;\n  float gather = smoothstep(0.55 * hold, hold, folded);\n  float p = smoothstep(peelStart, burstStart, folded);\n\n  // The tips peel first. Upper and lower fins finish on alternating spokes, 30 degrees apart.\n  float z = mix(2.0 * v - 1.0, side * (0.72 + 0.23 * strand), gather);\n  float angle = mix(tau * u, meridian + 0.045 * lane, gather) + side * (tau / 24.0) * p;\n  float radial = radius * (sqrt(max(0.0, 1.0 - z * z)) + 1.8 * p * p);\n  float height = radius * (z + side * 0.65 * p);\n  float lateral = 0.0;\n  vec3 lime = vec3(0.50, 1.0, 0.02);\n  vec3 mint = vec3(0.08, 1.0, 0.46);\n  vec3 green = vec3(0.04, 1.0, 0.08);\n  tint = mix(lime, mint, gather * (0.25 + 0.75 * p));\n\n  if (folded > burstStart) {\n    // Each fan makes one full twist. Its reach and spread ease to zero at both ends of that turn.\n    float window = 2.0 * (halfCycle - burstStart);\n    float turn = tau * (clock - burstStart) / window;\n    float c = cos(turn);\n    float s = sin(turn);\n    float bloom = 0.5 * (1.0 - c);\n    float reach = (speed * window / tau) * (1.0 - c);\n    reach *= leader ? 1.15 : mix(0.65, 0.98, strand);\n    radial += reach;\n    // The bright spine stays on axis. Fine sparks spread mostly in height, leaving dark angular gaps even at full reach.\n    lateral = 0.14 * reach * lane * c;\n    height += 0.42 * reach * lane * side * s;\n    tint = mix(tint, green, smoothstep(0.0, 0.20, bloom));\n  }\n\n  tint = leader ? mix(tint, vec3(0.82, 1.0, 0.38), 0.76 * gather) : tint * mix(1.0, 0.62, gather);\n  vec2 axis = vec2(cos(angle), sin(angle));\n  return vec3(radial * axis + lateral * vec2(-axis.y, axis.x), height);\n}\n\nvoid main() {\n  float dt = max(float(doc.delta), 0.0);\n  if (dt > 0.0) {\n    float hold = max(orbSeconds, 0.05);\n    float peel = max(peelSeconds, 0.05);\n    float halfCycle = hold + 1.42 * peel + max(fanSeconds, 0.05);\n    float r = max(orbRadius, 0.001);\n    float speed = max(sparkSpeed, 0.0);\n    float u = math.random(particle.id + 53);\n    float v = math.random(particle.id + 137);\n    float w = math.random(particle.id + 619);\n    bool leader = math.random(particle.id + 887) < clamp(leaderShare, 0.0, 1.0);\n    float now = mod(float(doc.time), 2.0 * halfCycle);\n    vec3 tintNow, tintNext;\n    vec3 here = orbCenter + auroraPath(now, halfCycle, hold, peel, r, speed, u, v, w, leader, tintNow);\n    vec3 next = orbCenter + auroraPath(now + dt, halfCycle, hold, peel, r, speed, u, v, w, leader, tintNext);\n    // Follow the closed path across this step. Newly emitted particles ease onto it, and the engine advances position once.\n    float catchUp = 1.0 - exp(-9.0 * dt);\n    particle.velocity = ((next - here) + (here - particle.position) * catchUp) / dt;\n    particle.color = tintNext;\n    particle.scale = vec3(leader ? 1.35 : 0.70);\n  }\n}",
+            "name": "Orb, Cusp Ribbons and Spark Fans",
+            "params": [
+              {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "label": "Orb Center",
+                "name": "orbCenter",
+                "type": "VEC"
+              },
+              {
+                "default": 1.0,
+                "label": "Orb Radius",
+                "name": "orbRadius",
+                "type": "FLOAT"
+              },
+              {
+                "default": 1.8,
+                "label": "Orb and Cusp Duration (s)",
+                "name": "orbSeconds",
+                "type": "FLOAT"
+              },
+              {
+                "default": 1.2,
+                "label": "Ribbon Peel Duration (s)",
+                "name": "peelSeconds",
+                "type": "FLOAT"
+              },
+              {
+                "default": 5.0,
+                "label": "Spark Launch Speed",
+                "name": "sparkSpeed",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.9,
+                "label": "Fan Opening Duration (s)",
+                "name": "fanSeconds",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.07,
+                "label": "Leader Fraction",
+                "name": "leaderShare",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Chartreuse Aurora",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Chartreuse Aurora\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Orb, Cusp Ribbons and Spark Fans\",\n          \"glsl\": \"vec3 auroraPath(float seconds, float halfCycle, float hold, float peel, float radius, float speed, float u, float v, float w, bool leader, out vec3 tint) {\\n  const float tau = 6.2831853;\\n  float clock = mod(seconds, 2.0 * halfCycle);\\n  float folded = min(clock, 2.0 * halfCycle - clock);\\n  float longitude = min(u, 0.999999) * 6.0;\\n  float strand = fract(longitude);\\n  float meridian = tau * (floor(longitude) + 0.5) / 6.0;\\n  float side = v < 0.5 ? -1.0 : 1.0;\\n  float lane = leader ? 0.0 : 2.0 * w - 1.0;\\n  float peelStart = hold + 0.42 * (1.0 - strand) * peel;\\n  float burstStart = peelStart + peel;\\n  float gather = smoothstep(0.55 * hold, hold, folded);\\n  float p = smoothstep(peelStart, burstStart, folded);\\n\\n  // The tips peel first. Upper and lower fins finish on alternating spokes, 30 degrees apart.\\n  float z = mix(2.0 * v - 1.0, side * (0.72 + 0.23 * strand), gather);\\n  float angle = mix(tau * u, meridian + 0.045 * lane, gather) + side * (tau / 24.0) * p;\\n  float radial = radius * (sqrt(max(0.0, 1.0 - z * z)) + 1.8 * p * p);\\n  float height = radius * (z + side * 0.65 * p);\\n  float lateral = 0.0;\\n  vec3 lime = vec3(0.50, 1.0, 0.02);\\n  vec3 mint = vec3(0.08, 1.0, 0.46);\\n  vec3 green = vec3(0.04, 1.0, 0.08);\\n  tint = mix(lime, mint, gather * (0.25 + 0.75 * p));\\n\\n  if (folded > burstStart) {\\n    // Each fan makes one full twist. Its reach and spread ease to zero at both ends of that turn.\\n    float window = 2.0 * (halfCycle - burstStart);\\n    float turn = tau * (clock - burstStart) / window;\\n    float c = cos(turn);\\n    float s = sin(turn);\\n    float bloom = 0.5 * (1.0 - c);\\n    float reach = (speed * window / tau) * (1.0 - c);\\n    reach *= leader ? 1.15 : mix(0.65, 0.98, strand);\\n    radial += reach;\\n    // The bright spine stays on axis. Fine sparks spread mostly in height, leaving dark angular gaps even at full reach.\\n    lateral = 0.14 * reach * lane * c;\\n    height += 0.42 * reach * lane * side * s;\\n    tint = mix(tint, green, smoothstep(0.0, 0.20, bloom));\\n  }\\n\\n  tint = leader ? mix(tint, vec3(0.82, 1.0, 0.38), 0.76 * gather) : tint * mix(1.0, 0.62, gather);\\n  vec2 axis = vec2(cos(angle), sin(angle));\\n  return vec3(radial * axis + lateral * vec2(-axis.y, axis.x), height);\\n}\\n\\nvoid main() {\\n  float dt = max(float(doc.delta), 0.0);\\n  if (dt > 0.0) {\\n    float hold = max(orbSeconds, 0.05);\\n    float peel = max(peelSeconds, 0.05);\\n    float halfCycle = hold + 1.42 * peel + max(fanSeconds, 0.05);\\n    float r = max(orbRadius, 0.001);\\n    float speed = max(sparkSpeed, 0.0);\\n    float u = math.random(particle.id + 53);\\n    float v = math.random(particle.id + 137);\\n    float w = math.random(particle.id + 619);\\n    bool leader = math.random(particle.id + 887) < clamp(leaderShare, 0.0, 1.0);\\n    float now = mod(float(doc.time), 2.0 * halfCycle);\\n    vec3 tintNow, tintNext;\\n    vec3 here = orbCenter + auroraPath(now, halfCycle, hold, peel, r, speed, u, v, w, leader, tintNow);\\n    vec3 next = orbCenter + auroraPath(now + dt, halfCycle, hold, peel, r, speed, u, v, w, leader, tintNext);\\n    // Follow the closed path across this step. Newly emitted particles ease onto it, and the engine advances position once.\\n    float catchUp = 1.0 - exp(-9.0 * dt);\\n    particle.velocity = ((next - here) + (here - particle.position) * catchUp) / dt;\\n    particle.color = tintNext;\\n    particle.scale = vec3(leader ? 1.35 : 0.70);\\n  }\\n}\",\n          \"params\": [\n            {\"name\":\"orbCenter\",\"type\":\"VEC\",\"default\":[0.0,0.0,0.0],\"label\":\"Orb Center\"},\n            {\"name\":\"orbRadius\",\"type\":\"FLOAT\",\"default\":1.0,\"label\":\"Orb Radius\"},\n            {\"name\":\"orbSeconds\",\"type\":\"FLOAT\",\"default\":1.8,\"label\":\"Orb and Cusp Duration (s)\"},\n            {\"name\":\"peelSeconds\",\"type\":\"FLOAT\",\"default\":1.2,\"label\":\"Ribbon Peel Duration (s)\"},\n            {\"name\":\"sparkSpeed\",\"type\":\"FLOAT\",\"default\":5.0,\"label\":\"Spark Launch Speed\"},\n            {\"name\":\"fanSeconds\",\"type\":\"FLOAT\",\"default\":0.9,\"label\":\"Fan Opening Duration (s)\"},\n            {\"name\":\"leaderShare\",\"type\":\"FLOAT\",\"default\":0.07,\"label\":\"Leader Fraction\"}\n          ]\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 2,
+  "elapsed_seconds": 67.18398666381836,
+  "applied_to_scene": false
+}

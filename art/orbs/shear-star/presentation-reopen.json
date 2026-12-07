@@ -1,0 +1,9 @@
+{
+  "scene": "shear-star",
+  "clean_reopen": true,
+  "verified_frames": 96,
+  "visible_meshes_per_frame": 2,
+  "min_vertices": 19843,
+  "max_vertices": 19950,
+  "fps": 60
+}

@@ -1,0 +1,29 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "glsl": "void main() {\n  // At small top-down scale, a straight filament gives the eye one line back to the moving point.\n  // An open half twist reads as a ribbon when its sides are a few pixels apart. Detached cooling sparks read as separate flashes.\n  // The moving point supplies the trail by emitting along its path. Quickly shed launch velocity so those samples stay close to the path.\n  particle.velocity *= exp2(-40.0 * doc.delta);\n\n  float duration = max(wakeSeconds, 0.001);\n  particle.life = particle.life > 0.0 ? min(particle.life, duration) : duration;\n  float remaining = 1.0 - clamp(particle.age / particle.life, 0.0, 1.0);\n  // A near-white head stays easy to locate. Red and green fade first, leaving a short blue tail on a dark background.\n  float bright = remaining * remaining;\n  particle.color = vec3(bright * bright, bright, remaining);\n}",
+        "name": "Straight Ion Filament",
+        "params": [
+          {
+            "default": 0.18,
+            "label": "Wake Duration (Seconds)",
+            "name": "wakeSeconds",
+            "type": "FLOAT"
+          }
+        ],
+        "type": "SCRIPT"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"SCRIPT\",\n      \"name\": \"Straight Ion Filament\",\n      \"glsl\": \"void main() {\\n  // At small top-down scale, a straight filament gives the eye one line back to the moving point.\\n  // An open half twist reads as a ribbon when its sides are a few pixels apart. Detached cooling sparks read as separate flashes.\\n  // The moving point supplies the trail by emitting along its path. Quickly shed launch velocity so those samples stay close to the path.\\n  particle.velocity *= exp2(-40.0 * doc.delta);\\n\\n  float duration = max(wakeSeconds, 0.001);\\n  particle.life = particle.life > 0.0 ? min(particle.life, duration) : duration;\\n  float remaining = 1.0 - clamp(particle.age / particle.life, 0.0, 1.0);\\n  // A near-white head stays easy to locate. Red and green fade first, leaving a short blue tail on a dark background.\\n  float bright = remaining * remaining;\\n  particle.color = vec3(bright * bright, bright, remaining);\\n}\",\n      \"params\": [\n        {\n          \"name\": \"wakeSeconds\",\n          \"type\": \"FLOAT\",\n          \"default\": 0.18,\n          \"label\": \"Wake Duration (Seconds)\"\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 1,
+  "elapsed_seconds": 27.18514347076416,
+  "applied_to_scene": false
+}

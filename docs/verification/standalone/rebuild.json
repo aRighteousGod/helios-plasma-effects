@@ -1,0 +1,10 @@
+{
+  "engine": "2.1.25",
+  "archive": "helios-plasma-effects_1.0.0.zip",
+  "bytes": 262095347,
+  "sha256": "8a5cebeb2021eb6cb88ee373106fd93b397fe8571f6c9efd5850db8e73362ce9",
+  "standalone_rebuild_identical": true,
+  "solo_families": 6,
+  "targets_per_lane": 4,
+  "family_size_combinations": 36
+}

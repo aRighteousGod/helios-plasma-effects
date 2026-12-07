@@ -1,0 +1,1 @@
+Challenge the two warm palettes that are easiest to confuse, blue versus green at low brightness, and additive overlap when several lights fire together. Refine the color study with explicit hue and value differences, where to keep dark openings, and how to keep the final ground glow legible as it fades.

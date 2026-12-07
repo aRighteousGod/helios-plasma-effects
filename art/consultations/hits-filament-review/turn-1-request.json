@@ -1,0 +1,20 @@
+{
+  "prompt": "Author a small self-contained nxQuestion graph showing how to stagger the six surface contact gestures of a droplet, crescent, pinwheel, split fork, wave, and pleated fan. Use only declared local values, leave a readable hole, and convey motion with a kernel travelling down a fading filament.",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "type": "SCRIPT",
+        "name": "Generic particle consultation",
+        "glsl": "particle.velocity *= 1.0;\n"
+      }
+    ]
+  },
+  "conversation": [],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796577657.5103245
+}

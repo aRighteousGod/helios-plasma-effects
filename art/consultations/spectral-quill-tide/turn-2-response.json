@@ -1,0 +1,82 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "float tidalHash(uint x) {\n  x ^= x >> 16u;\n  x *= 0x7feb352du;\n  x ^= x >> 15u;\n  x *= 0x846ca68bu;\n  x ^= x >> 16u;\n  return float(x >> 8u) * (1.0 / 16777216.0);\n}\n\nvec3 clearTidalCap(vec3 dir, vec3 axis, float capCos, float capSin) {\n  // Move particles inside this opening onto its lip. More particles sharpen the rim.\n  float h = dot(dir, axis);\n  if (h <= capCos) return dir;\n  vec3 side = dir - h * axis;\n  float side2 = dot(side, side);\n  if (side2 > 1e-10) side *= inversesqrt(side2);\n  else side = normalize(vec3(-axis.y, axis.x, 0.0));\n  return capCos * axis + capSin * side;\n}\n\nfloat tidalCrest(float phase) {\n  // An eighth-power cosine lobe gives the wave a narrow peak and a broad trough.\n  float c = 0.5 + 0.5 * cos(phase);\n  c *= c;\n  c *= c;\n  return c * c;\n}\n\nvoid main() {\n  const float tau = 6.2831853;\n  float dt = float(doc.delta);\n  if (dt <= 0.0) return;\n  uint id = uint(particle.id);\n  float u = tidalHash(id);\n  float v = tidalHash(id + 1u);\n  float w = tidalHash(id + 2u);\n  float role = tidalHash(id + 3u);\n  float r = max(orbRadius, 0.001);\n  float lead = max(impactTime, 0.0);\n  float tail = max(impactDuration, 0.001);\n  float period = lead + tail;\n  float clockTime = float(doc.time);\n  float phaseTime = mod(clockTime, period);\n  float t = phaseTime - lead;\n  bool newCycle = floor(clockTime / period) != floor((clockTime - dt) / period);\n  float follow = min(12.0, 1.0 / dt);\n\n  if (t < 0.0) {\n    float descent = 1.5 * r;\n    vec3 center = impactPoint + vec3(0.0, 0.0, r - descent * t);\n    vec3 offset;\n    vec3 flow = vec3(0.0, 0.0, -descent);\n    vec3 tint;\n    if (role < 0.55) {\n      float z = 2.0 * v - 1.0;\n      float xy = sqrt(max(0.0, 1.0 - z * z));\n      float a = tau * u;\n      offset = r * pow(w, 1.0 / 3.0) * vec3(xy * cos(a), xy * sin(a), z);\n      tint = mix(vec3(0.015, 0.07, 0.55), vec3(0.07, 0.46, 1.0), 1.0 - w);\n    } else {\n      float a = tau * u + braidRate * t;\n      float b = 2.0 * a + (role < 0.775 ? 0.0 : 3.14159265);\n      float ca = cos(a), sa = sin(a), cb = cos(b), sb = sin(b);\n      vec3 radial = vec3(ca, 0.80 * sa, 0.60 * sa);\n      vec3 tangent = vec3(-sa, 0.80 * ca, 0.60 * ca);\n      vec3 normal = vec3(0.0, -0.60, 0.80);\n      float ring = 0.98 + 0.085 * cb + 0.045 * (v - 0.5);\n      float lift = 0.14 * sb + 0.045 * (w - 0.5);\n      offset = r * (ring * radial + lift * normal);\n      flow += r * braidRate * (ring * tangent - 0.17 * sb * radial + 0.28 * cb * normal);\n      tint = role < 0.775 ? vec3(0.35, 0.94, 1.0) : vec3(0.16, 0.60, 1.0);\n    }\n    vec3 target = center + offset;\n    // Recycle faded particles directly into the new orb so no return streak crosses the frame.\n    if (newCycle || particle.born || particle.age <= dt) particle.position = target;\n    particle.velocity = flow + follow * (target - particle.position);\n    float reveal = smoothstep(0.0, min(0.12, lead), phaseTime);\n    particle.scale = vec3(reveal);\n    particle.color = tint * reveal;\n    return;\n  }\n\n  // Both branches shrink from unit scale and dim together. The last 6% is fully hidden.\n  float visibility = 1.0 - smoothstep(0.60, 0.94, t / tail);\n  particle.scale = vec3(visibility);\n  if (visibility <= 0.0) {\n    particle.color = vec3(0.0);\n    particle.velocity = vec3(0.0);\n    return;\n  }\n\n  float expansion = max(waveSpeed, 0.0);\n  if (role < clamp(sprayFraction, 0.0, 1.0)) {\n    if (t < dt || newCycle || particle.born || particle.age <= dt) {\n      float a = tau * u;\n      vec2 outward = vec2(cos(a), sin(a));\n      // Reset to a small contact footprint for this launch, including particles born after impact.\n      particle.position = impactPoint + vec3(outward * (0.18 * r * sqrt(v)), 0.0);\n      particle.velocity = vec3(outward * expansion * (0.35 + 0.75 * v), r * (2.4 + 2.8 * w));\n    }\n    particle.velocity -= vec3(0.0, 0.0, 4.5 * r * dt);\n    particle.color = visibility * vec3(0.48, 0.83, 1.0);\n    return;\n  }\n\n  // Each ID owns a fixed direction on the dome. The apertures stay in place as the crest travels past them.\n  float a = tau * u;\n  float xy = sqrt(max(0.0, 1.0 - v * v));\n  vec3 dir = vec3(xy * cos(a), xy * sin(a), v);\n  float aperture = radians(clamp(holeAngle, 0.0, 28.0));\n  if (aperture > 0.0) {\n    float capCos = cos(aperture), capSin = sin(aperture);\n    dir = clearTidalCap(dir, vec3(0.80, 0.0, 0.60), capCos, capSin);\n    dir = clearTidalCap(dir, vec3(-0.48, -0.64, 0.60), capCos, capSin);\n  }\n\n  float wavePhase = 14.0 * dir.z - 7.0 * t;\n  float crest = tidalCrest(wavePhase);\n  float amplitude = 0.13 * r * exp(-1.3 * t);\n  float shellRadius = r + expansion * t + amplitude * crest;\n  float nextRadius = r + expansion * (t + dt) + amplitude * exp(-1.3 * dt) * tidalCrest(wavePhase - 7.0 * dt);\n  vec3 target = impactPoint + dir * shellRadius;\n  // Gather briefly from the orb, then reach the next wave surface in one engine step to keep the shell thin.\n  float lockRate = mix(follow, 1.0 / dt, smoothstep(0.0, min(0.20, 0.25 * tail), t));\n  if (newCycle || particle.born) particle.position = target;\n  particle.velocity = dir * ((nextRadius - shellRadius) / dt) + lockRate * (target - particle.position);\n  particle.color = visibility * mix(vec3(0.025, 0.22, 0.85), vec3(0.42, 0.91, 1.0), crest);\n}",
+            "name": "Orb, Impact Shell and Spray",
+            "params": [
+              {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "label": "Impact Point",
+                "name": "impactPoint",
+                "type": "VEC"
+              },
+              {
+                "default": 1.0,
+                "label": "Orb Radius",
+                "name": "orbRadius",
+                "type": "FLOAT"
+              },
+              {
+                "default": 2.0,
+                "label": "Impact Time (Seconds)",
+                "name": "impactTime",
+                "type": "FLOAT"
+              },
+              {
+                "default": 1.4,
+                "label": "Current Speed (Radians per Second)",
+                "name": "braidRate",
+                "type": "FLOAT"
+              },
+              {
+                "default": 2.2,
+                "label": "Shell Expansion Speed",
+                "name": "waveSpeed",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.22,
+                "label": "Spray Fraction",
+                "name": "sprayFraction",
+                "type": "FLOAT"
+              },
+              {
+                "default": 16.0,
+                "label": "Hole Half-Angle (Degrees)",
+                "name": "holeAngle",
+                "type": "FLOAT"
+              },
+              {
+                "default": 2.4,
+                "label": "Time From Impact to Next Orb (Seconds)",
+                "name": "impactDuration",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Blue Tidal Orb",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Blue Tidal Orb\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Orb, Impact Shell and Spray\",\n          \"glsl\": \"float tidalHash(uint x) {\\n  x ^= x >> 16u;\\n  x *= 0x7feb352du;\\n  x ^= x >> 15u;\\n  x *= 0x846ca68bu;\\n  x ^= x >> 16u;\\n  return float(x >> 8u) * (1.0 / 16777216.0);\\n}\\n\\nvec3 clearTidalCap(vec3 dir, vec3 axis, float capCos, float capSin) {\\n  // Move particles inside this opening onto its lip. More particles sharpen the rim.\\n  float h = dot(dir, axis);\\n  if (h <= capCos) return dir;\\n  vec3 side = dir - h * axis;\\n  float side2 = dot(side, side);\\n  if (side2 > 1e-10) side *= inversesqrt(side2);\\n  else side = normalize(vec3(-axis.y, axis.x, 0.0));\\n  return capCos * axis + capSin * side;\\n}\\n\\nfloat tidalCrest(float phase) {\\n  // An eighth-power cosine lobe gives the wave a narrow peak and a broad trough.\\n  float c = 0.5 + 0.5 * cos(phase);\\n  c *= c;\\n  c *= c;\\n  return c * c;\\n}\\n\\nvoid main() {\\n  const float tau = 6.2831853;\\n  float dt = float(doc.delta);\\n  if (dt <= 0.0) return;\\n  uint id = uint(particle.id);\\n  float u = tidalHash(id);\\n  float v = tidalHash(id + 1u);\\n  float w = tidalHash(id + 2u);\\n  float role = tidalHash(id + 3u);\\n  float r = max(orbRadius, 0.001);\\n  float lead = max(impactTime, 0.0);\\n  float tail = max(impactDuration, 0.001);\\n  float period = lead + tail;\\n  float clockTime = float(doc.time);\\n  float phaseTime = mod(clockTime, period);\\n  float t = phaseTime - lead;\\n  bool newCycle = floor(clockTime / period) != floor((clockTime - dt) / period);\\n  float follow = min(12.0, 1.0 / dt);\\n\\n  if (t < 0.0) {\\n    float descent = 1.5 * r;\\n    vec3 center = impactPoint + vec3(0.0, 0.0, r - descent * t);\\n    vec3 offset;\\n    vec3 flow = vec3(0.0, 0.0, -descent);\\n    vec3 tint;\\n    if (role < 0.55) {\\n      float z = 2.0 * v - 1.0;\\n      float xy = sqrt(max(0.0, 1.0 - z * z));\\n      float a = tau * u;\\n      offset = r * pow(w, 1.0 / 3.0) * vec3(xy * cos(a), xy * sin(a), z);\\n      tint = mix(vec3(0.015, 0.07, 0.55), vec3(0.07, 0.46, 1.0), 1.0 - w);\\n    } else {\\n      float a = tau * u + braidRate * t;\\n      float b = 2.0 * a + (role < 0.775 ? 0.0 : 3.14159265);\\n      float ca = cos(a), sa = sin(a), cb = cos(b), sb = sin(b);\\n      vec3 radial = vec3(ca, 0.80 * sa, 0.60 * sa);\\n      vec3 tangent = vec3(-sa, 0.80 * ca, 0.60 * ca);\\n      vec3 normal = vec3(0.0, -0.60, 0.80);\\n      float ring = 0.98 + 0.085 * cb + 0.045 * (v - 0.5);\\n      float lift = 0.14 * sb + 0.045 * (w - 0.5);\\n      offset = r * (ring * radial + lift * normal);\\n      flow += r * braidRate * (ring * tangent - 0.17 * sb * radial + 0.28 * cb * normal);\\n      tint = role < 0.775 ? vec3(0.35, 0.94, 1.0) : vec3(0.16, 0.60, 1.0);\\n    }\\n    vec3 target = center + offset;\\n    // Recycle faded particles directly into the new orb so no return streak crosses the frame.\\n    if (newCycle || particle.born || particle.age <= dt) particle.position = target;\\n    particle.velocity = flow + follow * (target - particle.position);\\n    float reveal = smoothstep(0.0, min(0.12, lead), phaseTime);\\n    particle.scale = vec3(reveal);\\n    particle.color = tint * reveal;\\n    return;\\n  }\\n\\n  // Both branches shrink from unit scale and dim together. The last 6% is fully hidden.\\n  float visibility = 1.0 - smoothstep(0.60, 0.94, t / tail);\\n  particle.scale = vec3(visibility);\\n  if (visibility <= 0.0) {\\n    particle.color = vec3(0.0);\\n    particle.velocity = vec3(0.0);\\n    return;\\n  }\\n\\n  float expansion = max(waveSpeed, 0.0);\\n  if (role < clamp(sprayFraction, 0.0, 1.0)) {\\n    if (t < dt || newCycle || particle.born || particle.age <= dt) {\\n      float a = tau * u;\\n      vec2 outward = vec2(cos(a), sin(a));\\n      // Reset to a small contact footprint for this launch, including particles born after impact.\\n      particle.position = impactPoint + vec3(outward * (0.18 * r * sqrt(v)), 0.0);\\n      particle.velocity = vec3(outward * expansion * (0.35 + 0.75 * v), r * (2.4 + 2.8 * w));\\n    }\\n    particle.velocity -= vec3(0.0, 0.0, 4.5 * r * dt);\\n    particle.color = visibility * vec3(0.48, 0.83, 1.0);\\n    return;\\n  }\\n\\n  // Each ID owns a fixed direction on the dome. The apertures stay in place as the crest travels past them.\\n  float a = tau * u;\\n  float xy = sqrt(max(0.0, 1.0 - v * v));\\n  vec3 dir = vec3(xy * cos(a), xy * sin(a), v);\\n  float aperture = radians(clamp(holeAngle, 0.0, 28.0));\\n  if (aperture > 0.0) {\\n    float capCos = cos(aperture), capSin = sin(aperture);\\n    dir = clearTidalCap(dir, vec3(0.80, 0.0, 0.60), capCos, capSin);\\n    dir = clearTidalCap(dir, vec3(-0.48, -0.64, 0.60), capCos, capSin);\\n  }\\n\\n  float wavePhase = 14.0 * dir.z - 7.0 * t;\\n  float crest = tidalCrest(wavePhase);\\n  float amplitude = 0.13 * r * exp(-1.3 * t);\\n  float shellRadius = r + expansion * t + amplitude * crest;\\n  float nextRadius = r + expansion * (t + dt) + amplitude * exp(-1.3 * dt) * tidalCrest(wavePhase - 7.0 * dt);\\n  vec3 target = impactPoint + dir * shellRadius;\\n  // Gather briefly from the orb, then reach the next wave surface in one engine step to keep the shell thin.\\n  float lockRate = mix(follow, 1.0 / dt, smoothstep(0.0, min(0.20, 0.25 * tail), t));\\n  if (newCycle || particle.born) particle.position = target;\\n  particle.velocity = dir * ((nextRadius - shellRadius) / dt) + lockRate * (target - particle.position);\\n  particle.color = visibility * mix(vec3(0.025, 0.22, 0.85), vec3(0.42, 0.91, 1.0), crest);\\n}\",\n          \"params\": [\n            {\"name\":\"impactPoint\",\"type\":\"VEC\",\"default\":[0.0,0.0,0.0],\"label\":\"Impact Point\"},\n            {\"name\":\"orbRadius\",\"type\":\"FLOAT\",\"default\":1.0,\"label\":\"Orb Radius\"},\n            {\"name\":\"impactTime\",\"type\":\"FLOAT\",\"default\":2.0,\"label\":\"Impact Time (Seconds)\"},\n            {\"name\":\"braidRate\",\"type\":\"FLOAT\",\"default\":1.4,\"label\":\"Current Speed (Radians per Second)\"},\n            {\"name\":\"waveSpeed\",\"type\":\"FLOAT\",\"default\":2.2,\"label\":\"Shell Expansion Speed\"},\n            {\"name\":\"sprayFraction\",\"type\":\"FLOAT\",\"default\":0.22,\"label\":\"Spray Fraction\"},\n            {\"name\":\"holeAngle\",\"type\":\"FLOAT\",\"default\":16.0,\"label\":\"Hole Half-Angle (Degrees)\"},\n            {\"name\":\"impactDuration\",\"type\":\"FLOAT\",\"default\":2.4,\"label\":\"Time From Impact to Next Orb (Seconds)\"}\n          ]\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 2,
+  "elapsed_seconds": 70.16475796699524,
+  "applied_to_scene": false
+}

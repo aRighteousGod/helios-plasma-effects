@@ -1,0 +1,9 @@
+{
+  "scene": "captive-sun",
+  "clean_reopen": true,
+  "verified_frames": 96,
+  "visible_meshes_per_frame": 2,
+  "min_vertices": 19823,
+  "max_vertices": 19946,
+  "fps": 60
+}

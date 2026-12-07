@@ -1,0 +1,20 @@
+{
+  "prompt": "For six top-down stylized game impact animations with non-emissive grit, dust and chips, contrast staggered splash crowns, separated crescents, clockwise skidding hooks, forked jets, tidal washback and pleated fans. What motion and negative spaces make each recognizable at gameplay zoom?",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "type": "SCRIPT",
+        "name": "Generic particle consultation",
+        "glsl": "particle.velocity *= 1.0;\n"
+      }
+    ]
+  },
+  "conversation": [],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796611150.4402866
+}

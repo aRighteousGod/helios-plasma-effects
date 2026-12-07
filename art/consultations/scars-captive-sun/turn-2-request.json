@@ -1,0 +1,100 @@
+{
+  "prompt": "How can the final rolling bead carry a light through rest without making the whole tail slide?",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n    vec3 p = particle.position;\n    vec3 v = particle.velocity;\n    float r = max(particle.radius, 0.00001);\n    float dt = max(doc.delta, 0.0);\n    if (p.z > floorZ + r || v.z > 0.0) {\n        particle.velocity = v - vec3(0.0, 0.0, max(fallGravity, 0.0) * dt);\n        return;\n    }\n\n    float restHeight = clamp(beadHeight, 0.12, 0.95);\n    float run = max(trailRadii, 0.0) * r;\n    const float drag = 8.0;\n    float launchSpeed = drag * run;\n    vec2 slide = v.xy;\n    bool impact = v.z < 0.0;\n    if (impact) {\n        // Follow incoming sideways motion. A vertical drop draws its tail along +X.\n        float lateralSpeed = length(slide);\n        vec2 heading = vec2(1.0, 0.0);\n        if (lateralSpeed > 0.00001) heading = slide / lateralSpeed;\n        slide = heading * launchSpeed;\n        particle.origin = vec3(p.xy, floorZ);\n    }\n\n    float speed = length(slide);\n    float moving = clamp(speed / max(launchSpeed, 0.000001), 0.0, 1.0);\n    float height = mix(restHeight, 0.5 * restHeight, impact ? 1.0 : moving);\n    float width = inversesqrt(height);\n    particle.scale = vec3(width, width, height);\n    particle.position = vec3(p.xy, floorZ + r * height);\n\n    if (!impact && speed > 0.0 && run > 0.0) {\n        // Stamp only the distance the head has actually travelled since its last deposit.\n        vec3 anchor = particle.origin;\n        vec2 segment = p.xy - anchor.xy;\n        float travelled = length(segment);\n        float tailRadius = r * mix(0.36, 0.14, moving);\n        float spacing = 1.5 * tailRadius;\n        if (travelled >= spacing) {\n            int count = int(min(floor(travelled / spacing), 8.0));\n            float stride = max(spacing, travelled / 8.0);\n            vec2 stepXY = segment * (stride / travelled);\n            int source = particle.emitter;\n            float remainingLife = particle.life > 0.0 ? max(particle.life - particle.age, 0.001) : -1.0;\n            for (int i = 0; i < count; ++i) {\n                anchor.xy += stepXY;\n                vec3 deposit = vec3(anchor.xy, floorZ + tailRadius * restHeight);\n                emitter[source].create(deposit, vec3(0.0), particle.color, tailRadius, remainingLife, 0, 0);\n            }\n            particle.origin = anchor;\n        }\n    }\n\n    // Deposits start at rest on the plane. Only the moving head draws a tail.\n    if (speed <= max(0.015 * r, 0.000001)) {\n        particle.velocity = vec3(0.0);\n    } else {\n        particle.velocity = vec3(slide * exp(-drag * dt), 0.0);\n    }\n}",
+            "name": "Flatten, Trail and Pool",
+            "params": [
+              {
+                "default": 0.0,
+                "label": "Contact Plane Z",
+                "name": "floorZ",
+                "type": "FLOAT"
+              },
+              {
+                "default": 9.81,
+                "label": "Downward Acceleration",
+                "name": "fallGravity",
+                "type": "FLOAT"
+              },
+              {
+                "default": 4.0,
+                "label": "Tail Length in Droplet Radii",
+                "name": "trailRadii",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.45,
+                "label": "Pooled Bead Height Ratio",
+                "name": "beadHeight",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Droplet Contact",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "conversation": [
+    {
+      "prompt": "How can a falling droplet flatten on contact, drag a tail and leave a pooled glass bead?",
+      "graph": {
+        "iterations": 1,
+        "nodes": [
+          {
+            "children": [
+              {
+                "glsl": "void main() {\n    vec3 p = particle.position;\n    vec3 v = particle.velocity;\n    float r = max(particle.radius, 0.00001);\n    float dt = max(doc.delta, 0.0);\n    if (p.z > floorZ + r || v.z > 0.0) {\n        particle.velocity = v - vec3(0.0, 0.0, max(fallGravity, 0.0) * dt);\n        return;\n    }\n\n    float restHeight = clamp(beadHeight, 0.12, 0.95);\n    float run = max(trailRadii, 0.0) * r;\n    const float drag = 8.0;\n    float launchSpeed = drag * run;\n    vec2 slide = v.xy;\n    bool impact = v.z < 0.0;\n    if (impact) {\n        // Follow incoming sideways motion. A vertical drop draws its tail along +X.\n        float lateralSpeed = length(slide);\n        vec2 heading = vec2(1.0, 0.0);\n        if (lateralSpeed > 0.00001) heading = slide / lateralSpeed;\n        slide = heading * launchSpeed;\n        particle.origin = vec3(p.xy, floorZ);\n    }\n\n    float speed = length(slide);\n    float moving = clamp(speed / max(launchSpeed, 0.000001), 0.0, 1.0);\n    float height = mix(restHeight, 0.5 * restHeight, impact ? 1.0 : moving);\n    float width = inversesqrt(height);\n    particle.scale = vec3(width, width, height);\n    particle.position = vec3(p.xy, floorZ + r * height);\n\n    if (!impact && speed > 0.0 && run > 0.0) {\n        // Stamp only the distance the head has actually travelled since its last deposit.\n        vec3 anchor = particle.origin;\n        vec2 segment = p.xy - anchor.xy;\n        float travelled = length(segment);\n        float tailRadius = r * mix(0.36, 0.14, moving);\n        float spacing = 1.5 * tailRadius;\n        if (travelled >= spacing) {\n            int count = int(min(floor(travelled / spacing), 8.0));\n            float stride = max(spacing, travelled / 8.0);\n            vec2 stepXY = segment * (stride / travelled);\n            int source = particle.emitter;\n            float remainingLife = particle.life > 0.0 ? max(particle.life - particle.age, 0.001) : -1.0;\n            for (int i = 0; i < count; ++i) {\n                anchor.xy += stepXY;\n                vec3 deposit = vec3(anchor.xy, floorZ + tailRadius * restHeight);\n                emitter[source].create(deposit, vec3(0.0), particle.color, tailRadius, remainingLife, 0, 0);\n            }\n            particle.origin = anchor;\n        }\n    }\n\n    // Deposits start at rest on the plane. Only the moving head draws a tail.\n    if (speed <= max(0.015 * r, 0.000001)) {\n        particle.velocity = vec3(0.0);\n    } else {\n        particle.velocity = vec3(slide * exp(-drag * dt), 0.0);\n    }\n}",
+                "name": "Flatten, Trail and Pool",
+                "params": [
+                  {
+                    "default": 0.0,
+                    "label": "Contact Plane Z",
+                    "name": "floorZ",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 9.81,
+                    "label": "Downward Acceleration",
+                    "name": "fallGravity",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 4.0,
+                    "label": "Tail Length in Droplet Radii",
+                    "name": "trailRadii",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.45,
+                    "label": "Pooled Bead Height Ratio",
+                    "name": "beadHeight",
+                    "type": "FLOAT"
+                  }
+                ],
+                "type": "SCRIPT"
+              }
+            ],
+            "name": "Droplet Contact",
+            "settings": {},
+            "type": "FOLDER"
+          }
+        ]
+      }
+    }
+  ],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796521253.0568547
+}

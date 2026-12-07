@@ -1,0 +1,452 @@
+{
+  "name": "shear-star",
+  "fps": 60,
+  "frame_end": 386,
+  "objects": [
+    {
+      "name": "shear-star_0",
+      "type": "NX_EMITTER",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "ID_NX_EMITTER_BIRTHRATE": 60,
+        "ID_NX_EMITTER_SPEED": 0,
+        "ID_NX_EMITTER_SUBFRAME_EMIT": false,
+        "ID_NX_EMITTER_SPEED_VAR": 0,
+        "ID_NX_EMITTER_RADIUS": 0.02,
+        "ID_NX_EMITTER_SHAPE_RECT_W": 0.002,
+        "ID_NX_EMITTER_SHAPE_RECT_H": 0.002,
+        "ID_NX_EMITTER_SHAPE_ROTATION": "Y_NEG",
+        "ID_NX_EMITTER_FULL_LIFETIME": false,
+        "ID_NX_EMITTER_LIFETIME": 26,
+        "ID_NX_EMITTER_LIFETIME_VAR": 0,
+        "create_point_cloud": true,
+        "point_cloud_props": "ALL",
+        "ID_NX_EMITTER_EMITTYPE": "PULSE",
+        "ID_NX_EMITTER_PULSE_START": 2,
+        "ID_NX_EMITTER_PULSE_LENGTH": 1,
+        "ID_NX_EMITTER_PULSE_INTERVAL": 2,
+        "ID_NX_EMITTER_SHOT_COUNT": 1
+      }
+    },
+    {
+      "name": "shear-star_1",
+      "type": "NX_EMITTER",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "ID_NX_EMITTER_BIRTHRATE": 60,
+        "ID_NX_EMITTER_SPEED": 0,
+        "ID_NX_EMITTER_SUBFRAME_EMIT": false,
+        "ID_NX_EMITTER_SPEED_VAR": 0,
+        "ID_NX_EMITTER_RADIUS": 0.02,
+        "ID_NX_EMITTER_SHAPE_RECT_W": 0.002,
+        "ID_NX_EMITTER_SHAPE_RECT_H": 0.002,
+        "ID_NX_EMITTER_SHAPE_ROTATION": "Y_NEG",
+        "ID_NX_EMITTER_FULL_LIFETIME": false,
+        "ID_NX_EMITTER_LIFETIME": 26,
+        "ID_NX_EMITTER_LIFETIME_VAR": 0,
+        "create_point_cloud": true,
+        "point_cloud_props": "ALL",
+        "ID_NX_EMITTER_EMITTYPE": "PULSE",
+        "ID_NX_EMITTER_PULSE_START": 3,
+        "ID_NX_EMITTER_PULSE_LENGTH": 1,
+        "ID_NX_EMITTER_PULSE_INTERVAL": 3,
+        "ID_NX_EMITTER_SHOT_COUNT": 1
+      }
+    },
+    {
+      "name": "shear-star_2",
+      "type": "NX_EMITTER",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "ID_NX_EMITTER_BIRTHRATE": 60,
+        "ID_NX_EMITTER_SPEED": 0,
+        "ID_NX_EMITTER_SUBFRAME_EMIT": false,
+        "ID_NX_EMITTER_SPEED_VAR": 0,
+        "ID_NX_EMITTER_RADIUS": 0.02,
+        "ID_NX_EMITTER_SHAPE_RECT_W": 0.002,
+        "ID_NX_EMITTER_SHAPE_RECT_H": 0.002,
+        "ID_NX_EMITTER_SHAPE_ROTATION": "Y_NEG",
+        "ID_NX_EMITTER_FULL_LIFETIME": false,
+        "ID_NX_EMITTER_LIFETIME": 26,
+        "ID_NX_EMITTER_LIFETIME_VAR": 0,
+        "create_point_cloud": true,
+        "point_cloud_props": "ALL",
+        "ID_NX_EMITTER_EMITTYPE": "PULSE",
+        "ID_NX_EMITTER_PULSE_START": 4,
+        "ID_NX_EMITTER_PULSE_LENGTH": 1,
+        "ID_NX_EMITTER_PULSE_INTERVAL": 4,
+        "ID_NX_EMITTER_SHOT_COUNT": 1
+      }
+    },
+    {
+      "name": "shear-star_3",
+      "type": "NX_EMITTER",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "ID_NX_EMITTER_BIRTHRATE": 60,
+        "ID_NX_EMITTER_SPEED": 0,
+        "ID_NX_EMITTER_SUBFRAME_EMIT": false,
+        "ID_NX_EMITTER_SPEED_VAR": 0,
+        "ID_NX_EMITTER_RADIUS": 0.02,
+        "ID_NX_EMITTER_SHAPE_RECT_W": 0.002,
+        "ID_NX_EMITTER_SHAPE_RECT_H": 0.002,
+        "ID_NX_EMITTER_SHAPE_ROTATION": "Y_NEG",
+        "ID_NX_EMITTER_FULL_LIFETIME": false,
+        "ID_NX_EMITTER_LIFETIME": 18,
+        "ID_NX_EMITTER_LIFETIME_VAR": 0,
+        "create_point_cloud": true,
+        "point_cloud_props": "ALL",
+        "ID_NX_EMITTER_EMITTYPE": "PULSE",
+        "ID_NX_EMITTER_PULSE_START": 5,
+        "ID_NX_EMITTER_PULSE_LENGTH": 1,
+        "ID_NX_EMITTER_PULSE_INTERVAL": 8,
+        "ID_NX_EMITTER_SHOT_COUNT": 1
+      }
+    },
+    {
+      "name": "shear-star_4",
+      "type": "NX_EMITTER",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "ID_NX_EMITTER_BIRTHRATE": 60,
+        "ID_NX_EMITTER_SPEED": 0,
+        "ID_NX_EMITTER_SUBFRAME_EMIT": false,
+        "ID_NX_EMITTER_SPEED_VAR": 0,
+        "ID_NX_EMITTER_RADIUS": 0.02,
+        "ID_NX_EMITTER_SHAPE_RECT_W": 0.002,
+        "ID_NX_EMITTER_SHAPE_RECT_H": 0.002,
+        "ID_NX_EMITTER_SHAPE_ROTATION": "Y_NEG",
+        "ID_NX_EMITTER_FULL_LIFETIME": false,
+        "ID_NX_EMITTER_LIFETIME": 18,
+        "ID_NX_EMITTER_LIFETIME_VAR": 0,
+        "create_point_cloud": true,
+        "point_cloud_props": "ALL",
+        "ID_NX_EMITTER_EMITTYPE": "PULSE",
+        "ID_NX_EMITTER_PULSE_START": 6,
+        "ID_NX_EMITTER_PULSE_LENGTH": 1,
+        "ID_NX_EMITTER_PULSE_INTERVAL": 6,
+        "ID_NX_EMITTER_SHOT_COUNT": 1
+      }
+    },
+    {
+      "name": "shear-star_5",
+      "type": "NX_EMITTER",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "ID_NX_EMITTER_BIRTHRATE": 60,
+        "ID_NX_EMITTER_SPEED": 0,
+        "ID_NX_EMITTER_SUBFRAME_EMIT": false,
+        "ID_NX_EMITTER_SPEED_VAR": 0,
+        "ID_NX_EMITTER_RADIUS": 0.02,
+        "ID_NX_EMITTER_SHAPE_RECT_W": 0.002,
+        "ID_NX_EMITTER_SHAPE_RECT_H": 0.002,
+        "ID_NX_EMITTER_SHAPE_ROTATION": "Y_NEG",
+        "ID_NX_EMITTER_FULL_LIFETIME": false,
+        "ID_NX_EMITTER_LIFETIME": 18,
+        "ID_NX_EMITTER_LIFETIME_VAR": 0,
+        "create_point_cloud": true,
+        "point_cloud_props": "ALL",
+        "ID_NX_EMITTER_EMITTYPE": "PULSE",
+        "ID_NX_EMITTER_PULSE_START": 7,
+        "ID_NX_EMITTER_PULSE_LENGTH": 1,
+        "ID_NX_EMITTER_PULSE_INTERVAL": 12,
+        "ID_NX_EMITTER_SHOT_COUNT": 1
+      }
+    },
+    {
+      "name": "shear-star_6",
+      "type": "NX_EMITTER",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "ID_NX_EMITTER_BIRTHRATE": 60,
+        "ID_NX_EMITTER_SPEED": 0,
+        "ID_NX_EMITTER_SUBFRAME_EMIT": false,
+        "ID_NX_EMITTER_SPEED_VAR": 0,
+        "ID_NX_EMITTER_RADIUS": 0.02,
+        "ID_NX_EMITTER_SHAPE_RECT_W": 0.002,
+        "ID_NX_EMITTER_SHAPE_RECT_H": 0.002,
+        "ID_NX_EMITTER_SHAPE_ROTATION": "Y_NEG",
+        "ID_NX_EMITTER_FULL_LIFETIME": false,
+        "ID_NX_EMITTER_LIFETIME": 24,
+        "ID_NX_EMITTER_LIFETIME_VAR": 0,
+        "create_point_cloud": true,
+        "point_cloud_props": "ALL",
+        "ID_NX_EMITTER_EMITTYPE": "PULSE",
+        "ID_NX_EMITTER_PULSE_START": 5,
+        "ID_NX_EMITTER_PULSE_LENGTH": 1,
+        "ID_NX_EMITTER_PULSE_INTERVAL": 24,
+        "ID_NX_EMITTER_SHOT_COUNT": 1
+      }
+    },
+    {
+      "name": "shear-star_7",
+      "type": "NX_EMITTER",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "ID_NX_EMITTER_BIRTHRATE": 60,
+        "ID_NX_EMITTER_SPEED": 0,
+        "ID_NX_EMITTER_SUBFRAME_EMIT": false,
+        "ID_NX_EMITTER_SPEED_VAR": 0,
+        "ID_NX_EMITTER_RADIUS": 0.02,
+        "ID_NX_EMITTER_SHAPE_RECT_W": 0.002,
+        "ID_NX_EMITTER_SHAPE_RECT_H": 0.002,
+        "ID_NX_EMITTER_SHAPE_ROTATION": "Y_NEG",
+        "ID_NX_EMITTER_FULL_LIFETIME": false,
+        "ID_NX_EMITTER_LIFETIME": 24,
+        "ID_NX_EMITTER_LIFETIME_VAR": 0,
+        "create_point_cloud": true,
+        "point_cloud_props": "ALL",
+        "ID_NX_EMITTER_EMITTYPE": "PULSE",
+        "ID_NX_EMITTER_PULSE_START": 5,
+        "ID_NX_EMITTER_PULSE_LENGTH": 1,
+        "ID_NX_EMITTER_PULSE_INTERVAL": 24,
+        "ID_NX_EMITTER_SHOT_COUNT": 1
+      }
+    },
+    {
+      "name": "shear-star_8",
+      "type": "NX_EMITTER",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "settings": {
+        "ID_NX_EMITTER_BIRTHRATE": 60,
+        "ID_NX_EMITTER_SPEED": 0,
+        "ID_NX_EMITTER_SUBFRAME_EMIT": false,
+        "ID_NX_EMITTER_SPEED_VAR": 0,
+        "ID_NX_EMITTER_RADIUS": 0.02,
+        "ID_NX_EMITTER_SHAPE_RECT_W": 0.002,
+        "ID_NX_EMITTER_SHAPE_RECT_H": 0.002,
+        "ID_NX_EMITTER_SHAPE_ROTATION": "Y_NEG",
+        "ID_NX_EMITTER_FULL_LIFETIME": false,
+        "ID_NX_EMITTER_LIFETIME": 24,
+        "ID_NX_EMITTER_LIFETIME_VAR": 0,
+        "create_point_cloud": true,
+        "point_cloud_props": "ALL",
+        "ID_NX_EMITTER_EMITTYPE": "PULSE",
+        "ID_NX_EMITTER_PULSE_START": 5,
+        "ID_NX_EMITTER_PULSE_LENGTH": 1,
+        "ID_NX_EMITTER_PULSE_INTERVAL": 24,
+        "ID_NX_EMITTER_SHOT_COUNT": 1
+      }
+    },
+    {
+      "name": "shear-star_spline",
+      "type": "NX_TRAIL",
+      "settings": {
+        "trail_display": "SPLINES",
+        "trail_emitters": [
+          {
+            "obj": {
+              "object": "shear-star_0"
+            },
+            "trail_algorithm": "NO_CONNECTIONS",
+            "trail_full_scene": false,
+            "trail_length_mode": "TIME",
+            "trail_length": 5,
+            "trail_frame_sampling": 1,
+            "trail_spline_type": "LINEAR",
+            "trail_thickness_mode": "VALUE",
+            "trail_thickness_value": 0.018,
+            "trail_color": [
+              0.06,
+              0.28,
+              1,
+              1
+            ]
+          },
+          {
+            "obj": {
+              "object": "shear-star_1"
+            },
+            "trail_algorithm": "NO_CONNECTIONS",
+            "trail_full_scene": false,
+            "trail_length_mode": "TIME",
+            "trail_length": 5,
+            "trail_frame_sampling": 1,
+            "trail_spline_type": "LINEAR",
+            "trail_thickness_mode": "VALUE",
+            "trail_thickness_value": 0.018,
+            "trail_color": [
+              0.06,
+              0.28,
+              1,
+              1
+            ]
+          },
+          {
+            "obj": {
+              "object": "shear-star_2"
+            },
+            "trail_algorithm": "NO_CONNECTIONS",
+            "trail_full_scene": false,
+            "trail_length_mode": "TIME",
+            "trail_length": 5,
+            "trail_frame_sampling": 1,
+            "trail_spline_type": "LINEAR",
+            "trail_thickness_mode": "VALUE",
+            "trail_thickness_value": 0.018,
+            "trail_color": [
+              0.06,
+              0.28,
+              1,
+              1
+            ]
+          },
+          {
+            "obj": {
+              "object": "shear-star_3"
+            },
+            "trail_algorithm": "NO_CONNECTIONS",
+            "trail_full_scene": false,
+            "trail_length_mode": "TIME",
+            "trail_length": 5,
+            "trail_frame_sampling": 1,
+            "trail_spline_type": "LINEAR",
+            "trail_thickness_mode": "VALUE",
+            "trail_thickness_value": 0.018,
+            "trail_color": [
+              0.06,
+              0.28,
+              1,
+              1
+            ]
+          },
+          {
+            "obj": {
+              "object": "shear-star_4"
+            },
+            "trail_algorithm": "NO_CONNECTIONS",
+            "trail_full_scene": false,
+            "trail_length_mode": "TIME",
+            "trail_length": 5,
+            "trail_frame_sampling": 1,
+            "trail_spline_type": "LINEAR",
+            "trail_thickness_mode": "VALUE",
+            "trail_thickness_value": 0.018,
+            "trail_color": [
+              0.06,
+              0.28,
+              1,
+              1
+            ]
+          },
+          {
+            "obj": {
+              "object": "shear-star_5"
+            },
+            "trail_algorithm": "NO_CONNECTIONS",
+            "trail_full_scene": false,
+            "trail_length_mode": "TIME",
+            "trail_length": 5,
+            "trail_frame_sampling": 1,
+            "trail_spline_type": "LINEAR",
+            "trail_thickness_mode": "VALUE",
+            "trail_thickness_value": 0.018,
+            "trail_color": [
+              0.06,
+              0.28,
+              1,
+              1
+            ]
+          },
+          {
+            "obj": {
+              "object": "shear-star_6"
+            },
+            "trail_algorithm": "NO_CONNECTIONS",
+            "trail_full_scene": false,
+            "trail_length_mode": "TIME",
+            "trail_length": 7,
+            "trail_frame_sampling": 1,
+            "trail_spline_type": "LINEAR",
+            "trail_thickness_mode": "VALUE",
+            "trail_thickness_value": 0.018,
+            "trail_color": [
+              0.06,
+              0.28,
+              1,
+              1
+            ]
+          },
+          {
+            "obj": {
+              "object": "shear-star_7"
+            },
+            "trail_algorithm": "NO_CONNECTIONS",
+            "trail_full_scene": false,
+            "trail_length_mode": "TIME",
+            "trail_length": 7,
+            "trail_frame_sampling": 1,
+            "trail_spline_type": "LINEAR",
+            "trail_thickness_mode": "VALUE",
+            "trail_thickness_value": 0.018,
+            "trail_color": [
+              0.06,
+              0.28,
+              1,
+              1
+            ]
+          },
+          {
+            "obj": {
+              "object": "shear-star_8"
+            },
+            "trail_algorithm": "NO_CONNECTIONS",
+            "trail_full_scene": false,
+            "trail_length_mode": "TIME",
+            "trail_length": 7,
+            "trail_frame_sampling": 1,
+            "trail_spline_type": "LINEAR",
+            "trail_thickness_mode": "VALUE",
+            "trail_thickness_value": 0.018,
+            "trail_color": [
+              0.06,
+              0.28,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "NX_QUESTION",
+      "name": "shear-star_field"
+    }
+  ]
+}

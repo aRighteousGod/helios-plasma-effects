@@ -1,0 +1,8 @@
+{
+  "dialogue_turn_limit": 2,
+  "applied_to_scene": false,
+  "generic_only": true,
+  "saved_preferences_changed": false,
+  "input_sha256": "aebc09d8f587db25e7fdb2d1bc52cc61008eb67eeece5aef6eca45deb1621691",
+  "context_disclosure": "Native Quill context handling follows its user-accepted consent; this adapter does not promise zero scene metadata."
+}

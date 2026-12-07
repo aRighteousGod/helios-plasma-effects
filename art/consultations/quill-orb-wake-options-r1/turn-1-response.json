@@ -1,0 +1,70 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  // Each immortal particle is an orb centre. Its finite-lived motes use the same emitter and never shed more motes.\n  if (particle.life > 0.0) return;\n\n  // Stagger releases so the family does not pulse in unison. Emit at most one small packet per orb per step.\n  int orbId = particle.id;\n  float period = max(releasePeriod, 0.001);\n  float clock = particle.age + period * math.random(orbId);\n  float beat = floor(clock / period);\n  if (!particle.born && beat == floor((clock - doc.delta) / period)) return;\n\n  int style = wakeStyle < 0 ? (orbId % 6 + 6) % 6 : clamp(wakeStyle, 0, 5);\n  float radius = max(faceRadius, 0.001);\n  float speed = max(wakeSpeed, 0.0);\n  vec3 normal = dot(viewAxis, viewAxis) > 0.000001 ? normalize(viewAxis) : vec3(0.0, 0.0, 1.0);\n  vec3 orbVelocity = particle.velocity;\n  vec3 acrossFace = orbVelocity - normal * dot(orbVelocity, normal);\n  vec3 back;\n  if (dot(acrossFace, acrossFace) > 0.000001) {\n    back = -normalize(acrossFace);\n  } else {\n    // A stationary spinner gets a stable release edge, so its wake cannot sweep across the face.\n    vec3 ref = abs(normal.z) < 0.9 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);\n    vec3 u = normalize(cross(ref, normal));\n    float angle = 6.2831853 * math.random(orbId + 31);\n    back = cos(angle) * u + sin(angle) * cross(normal, u);\n  }\n  vec3 side = cross(normal, back);\n  // All offsets start beyond the trailing silhouette. Sideways strokes can curl or fork without covering the rotating face.\n  vec3 rim = particle.position + back * (1.18 * radius);\n  vec3 tint = particle.color;\n  int source = particle.emitter;\n  int count = 1;\n  if (style == 1 || style == 2) count = 5;\n  if (style == 3 || style == 4) count = 2;\n  if (style == 5) count = 3;\n\n  for (int i = 0; i < count; ++i) {\n    float t = float(i) / float(max(count - 1, 1));\n    float lane = 2.0 * t - 1.0;\n    float outOffset = 0.0;\n    float sideOffset = 0.0;\n    float outRate = 1.0;\n    float sideRate = 0.0;\n    float size = 0.11;\n    if (style == 1) {\n      // Open crescent: five samples bow outward. Smaller tips leave the opening legible.\n      outOffset = 0.32 * (1.0 - lane * lane);\n      sideOffset = 0.48 * lane;\n      size = 0.13 - 0.06 * abs(lane);\n    } else if (style == 2) {\n      // Tangential hook: a one-sided stroke leaves the rim sideways and turns outward at its fine tip.\n      outOffset = 0.52 * t * t;\n      sideOffset = 0.72 * t - 0.50 * t * t;\n      size = 0.12 - 0.055 * t;\n    } else if (style == 3) {\n      // Splitting fragments: two unequal motes launch together and resolve into a pair downstream.\n      sideRate = 0.32 * lane;\n      outRate = 0.90 + 0.20 * t;\n      size = 0.13 - 0.05 * t;\n    } else if (style == 4) {\n      // Paired currents: two parallel lanes keep their gap while successive releases draw a gentle wave.\n      sideOffset = 0.28 * lane + 0.14 * sin(beat * 0.65);\n      size = 0.085;\n    } else if (style == 5) {\n      // Branching motes: a larger central bead carries the stem. Slower flecks peel away on both sides.\n      sideRate = 0.48 * lane;\n      outRate = 1.0 - 0.30 * abs(lane);\n      size = 0.12 - 0.055 * abs(lane);\n    }\n    // Style 0 uses the defaults: one round bead per release. Speed times release period sets the spacing.\n    vec3 pos = rim + radius * (back * outOffset + side * sideOffset);\n    vec3 vel = orbVelocity + speed * (back * outRate + side * sideRate);\n    emitter[source].create(pos, vel, tint, radius * size, max(wakeLife, 0.001), 0, 0);\n  }\n}",
+            "name": "Shed From the Rim",
+            "params": [
+              {
+                "default": -1,
+                "label": "Style (-1 Auto, 0\u20135 Manual)",
+                "name": "wakeStyle",
+                "type": "INT"
+              },
+              {
+                "default": 0.25,
+                "label": "Visible Orb Radius",
+                "name": "faceRadius",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.12,
+                "label": "Seconds Between Releases",
+                "name": "releasePeriod",
+                "type": "FLOAT"
+              },
+              {
+                "default": 1.2,
+                "label": "Outward Speed",
+                "name": "wakeSpeed",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.85,
+                "label": "Wake Lifetime (Seconds)",
+                "name": "wakeLife",
+                "type": "FLOAT"
+              },
+              {
+                "default": [
+                  0.0,
+                  0.0,
+                  1.0
+                ],
+                "label": "Face Normal Toward Viewer",
+                "name": "viewAxis",
+                "type": "VEC"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Orb Wakes",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Orb Wakes\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Shed From the Rim\",\n          \"params\": [\n            {\n              \"name\": \"wakeStyle\",\n              \"type\": \"INT\",\n              \"default\": -1,\n              \"label\": \"Style (-1 Auto, 0\u20135 Manual)\"\n            },\n            {\n              \"name\": \"faceRadius\",\n              \"type\": \"FLOAT\",\n              \"default\": 0.25,\n              \"label\": \"Visible Orb Radius\"\n            },\n            {\n              \"name\": \"releasePeriod\",\n              \"type\": \"FLOAT\",\n              \"default\": 0.12,\n              \"label\": \"Seconds Between Releases\"\n            },\n            {\n              \"name\": \"wakeSpeed\",\n              \"type\": \"FLOAT\",\n              \"default\": 1.2,\n              \"label\": \"Outward Speed\"\n            },\n            {\n              \"name\": \"wakeLife\",\n              \"type\": \"FLOAT\",\n              \"default\": 0.85,\n              \"label\": \"Wake Lifetime (Seconds)\"\n            },\n            {\n              \"name\": \"viewAxis\",\n              \"type\": \"VEC\",\n              \"default\": [0.0, 0.0, 1.0],\n              \"label\": \"Face Normal Toward Viewer\"\n            }\n          ],\n          \"glsl\": \"void main() {\\n  // Each immortal particle is an orb centre. Its finite-lived motes use the same emitter and never shed more motes.\\n  if (particle.life > 0.0) return;\\n\\n  // Stagger releases so the family does not pulse in unison. Emit at most one small packet per orb per step.\\n  int orbId = particle.id;\\n  float period = max(releasePeriod, 0.001);\\n  float clock = particle.age + period * math.random(orbId);\\n  float beat = floor(clock / period);\\n  if (!particle.born && beat == floor((clock - doc.delta) / period)) return;\\n\\n  int style = wakeStyle < 0 ? (orbId % 6 + 6) % 6 : clamp(wakeStyle, 0, 5);\\n  float radius = max(faceRadius, 0.001);\\n  float speed = max(wakeSpeed, 0.0);\\n  vec3 normal = dot(viewAxis, viewAxis) > 0.000001 ? normalize(viewAxis) : vec3(0.0, 0.0, 1.0);\\n  vec3 orbVelocity = particle.velocity;\\n  vec3 acrossFace = orbVelocity - normal * dot(orbVelocity, normal);\\n  vec3 back;\\n  if (dot(acrossFace, acrossFace) > 0.000001) {\\n    back = -normalize(acrossFace);\\n  } else {\\n    // A stationary spinner gets a stable release edge, so its wake cannot sweep across the face.\\n    vec3 ref = abs(normal.z) < 0.9 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);\\n    vec3 u = normalize(cross(ref, normal));\\n    float angle = 6.2831853 * math.random(orbId + 31);\\n    back = cos(angle) * u + sin(angle) * cross(normal, u);\\n  }\\n  vec3 side = cross(normal, back);\\n  // All offsets start beyond the trailing silhouette. Sideways strokes can curl or fork without covering the rotating face.\\n  vec3 rim = particle.position + back * (1.18 * radius);\\n  vec3 tint = particle.color;\\n  int source = particle.emitter;\\n  int count = 1;\\n  if (style == 1 || style == 2) count = 5;\\n  if (style == 3 || style == 4) count = 2;\\n  if (style == 5) count = 3;\\n\\n  for (int i = 0; i < count; ++i) {\\n    float t = float(i) / float(max(count - 1, 1));\\n    float lane = 2.0 * t - 1.0;\\n    float outOffset = 0.0;\\n    float sideOffset = 0.0;\\n    float outRate = 1.0;\\n    float sideRate = 0.0;\\n    float size = 0.11;\\n    if (style == 1) {\\n      // Open crescent: five samples bow outward. Smaller tips leave the opening legible.\\n      outOffset = 0.32 * (1.0 - lane * lane);\\n      sideOffset = 0.48 * lane;\\n      size = 0.13 - 0.06 * abs(lane);\\n    } else if (style == 2) {\\n      // Tangential hook: a one-sided stroke leaves the rim sideways and turns outward at its fine tip.\\n      outOffset = 0.52 * t * t;\\n      sideOffset = 0.72 * t - 0.50 * t * t;\\n      size = 0.12 - 0.055 * t;\\n    } else if (style == 3) {\\n      // Splitting fragments: two unequal motes launch together and resolve into a pair downstream.\\n      sideRate = 0.32 * lane;\\n      outRate = 0.90 + 0.20 * t;\\n      size = 0.13 - 0.05 * t;\\n    } else if (style == 4) {\\n      // Paired currents: two parallel lanes keep their gap while successive releases draw a gentle wave.\\n      sideOffset = 0.28 * lane + 0.14 * sin(beat * 0.65);\\n      size = 0.085;\\n    } else if (style == 5) {\\n      // Branching motes: a larger central bead carries the stem. Slower flecks peel away on both sides.\\n      sideRate = 0.48 * lane;\\n      outRate = 1.0 - 0.30 * abs(lane);\\n      size = 0.12 - 0.055 * abs(lane);\\n    }\\n    // Style 0 uses the defaults: one round bead per release. Speed times release period sets the spacing.\\n    vec3 pos = rim + radius * (back * outOffset + side * sideOffset);\\n    vec3 vel = orbVelocity + speed * (back * outRate + side * sideRate);\\n    emitter[source].create(pos, vel, tint, radius * size, max(wakeLife, 0.001), 0, 0);\\n  }\\n}\"\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 1,
+  "elapsed_seconds": 65.35846018791199,
+  "applied_to_scene": false
+}

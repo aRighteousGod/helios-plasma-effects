@@ -1,0 +1,212 @@
+{
+  "prompt": "Review your own proposed graph. How can the rain drain asymmetrically and the crescent shed broken arcs, while both disappear naturally before their loops repeat?",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "glsl": "void main() {\n  float rise = max(riseTime, 0.001);\n  float height = max(archHeight, 0.0);\n  float dt = max(doc.delta, 0.0);\n  if (particle.born) {\n    float lane = float(uint(particle.id) % 3u);\n    float band = 0.50 + 0.25 * lane;\n    float grain = clamp(particle.random, 0.0, 1.0);\n    float spread = 0.96 + 0.08 * grain;\n    float reach = max(archWidth, 0.0) * band * spread;\n    vec3 foot = particle.position;\n    particle.position = foot - vec3(0.5 * reach, 0.0, 0.0);\n    particle.velocity = vec3(reach / (2.0 * rise), 2.0 * height * band / rise, 0.0);\n    float flight = 2.0 * rise * band;\n    particle.life = particle.life > 0.0 ? min(particle.life, flight) : flight;\n    particle.color = mix(vec3(1.0, 0.39, 0.025), vec3(1.0, 0.80, 0.20), grain);\n  }\n  vec3 v = particle.velocity;\n  float gravity = 2.0 * height / (rise * rise);\n  float fallingTime = dt;\n  if (v.y > 0.0) {\n    fallingTime = max(0.0, dt - v.y / max(gravity, 0.000001));\n  }\n  v.y -= gravity * dt;\n  if (fallingTime > 0.0) {\n    v.x *= exp(-4.0 * fallingTime / rise);\n  }\n  particle.velocity = v;\n}",
+                "name": "Launch Three Arches Into Rain",
+                "params": [
+                  {
+                    "default": 1.6,
+                    "label": "Arch Width",
+                    "name": "archWidth",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.9,
+                    "label": "Outer Arch Height",
+                    "name": "archHeight",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.32,
+                    "label": "Outer Rise Time (s)",
+                    "name": "riseTime",
+                    "type": "FLOAT"
+                  }
+                ],
+                "type": "SCRIPT"
+              }
+            ],
+            "name": "Gold impact particles",
+            "settings": {
+              "condition": "IF",
+              "if_include": "WITHIN",
+              "if_param": "PARTICLE",
+              "if_particle": "GROUP",
+              "if_than_int": 0,
+              "if_than_int_top": 0,
+              "operator": "NONE"
+            },
+            "type": "QUESTION"
+          }
+        ],
+        "name": "Gold Coronal Rain \u00b7 Group 0 \u00b7 XY",
+        "settings": {},
+        "type": "FOLDER"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "glsl": "void main() {\n  float duration = max(flashTime, 0.001);\n  if (particle.born) {\n    float radius = max(crescentRadius, 0.0);\n    float u = 2.0 * clamp(particle.random, 0.0, 1.0) - 1.0;\n    float angle = 2.20 * u;\n    float taper = 1.0 - u * u;\n    float depth = math.random(particle.id);\n    float r = radius * (1.0 - clamp(crescentWidth, 0.0, 0.5) * taper * depth);\n    vec3 center = particle.position;\n    particle.position = center + vec3(cos(angle), sin(angle), 0.0) * r;\n    particle.velocity = vec3(0.0);\n    particle.life = particle.life > 0.0 ? min(particle.life, duration) : duration;\n  }\n  float t = clamp(particle.age / duration, 0.0, 1.0);\n  float glow = 1.0 - smoothstep(0.12, 1.0, t);\n  vec3 rose = mix(vec3(0.72, 0.025, 0.15), vec3(1.0, 0.44, 0.64), glow);\n  particle.color = rose * glow;\n}",
+                "name": "Flash a Tapered Crescent",
+                "params": [
+                  {
+                    "default": 0.8,
+                    "label": "Outer Radius",
+                    "name": "crescentRadius",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.28,
+                    "label": "Middle Thickness (fraction of radius)",
+                    "name": "crescentWidth",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.18,
+                    "label": "Flash Duration (s)",
+                    "name": "flashTime",
+                    "type": "FLOAT"
+                  }
+                ],
+                "type": "SCRIPT"
+              }
+            ],
+            "name": "Rose impact particles",
+            "settings": {
+              "condition": "IF",
+              "if_include": "WITHIN",
+              "if_param": "PARTICLE",
+              "if_particle": "GROUP",
+              "if_than_int": 1,
+              "if_than_int_top": 1,
+              "operator": "NONE"
+            },
+            "type": "QUESTION"
+          }
+        ],
+        "name": "Rose Occultation \u00b7 Group 1 \u00b7 XY",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "conversation": [
+    {
+      "prompt": "Consider two distinct animated impacts. One flings gold magnetic arches into a shower of coronal rain; the other makes a rose crescent flash around an occulted center. How can their particle structures stay distinct in a small sprite? Suggest a generic nxQuestion graph.",
+      "graph": {
+        "iterations": 1,
+        "nodes": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "glsl": "void main() {\n  float rise = max(riseTime, 0.001);\n  float height = max(archHeight, 0.0);\n  float dt = max(doc.delta, 0.0);\n  if (particle.born) {\n    float lane = float(uint(particle.id) % 3u);\n    float band = 0.50 + 0.25 * lane;\n    float grain = clamp(particle.random, 0.0, 1.0);\n    float spread = 0.96 + 0.08 * grain;\n    float reach = max(archWidth, 0.0) * band * spread;\n    vec3 foot = particle.position;\n    particle.position = foot - vec3(0.5 * reach, 0.0, 0.0);\n    particle.velocity = vec3(reach / (2.0 * rise), 2.0 * height * band / rise, 0.0);\n    float flight = 2.0 * rise * band;\n    particle.life = particle.life > 0.0 ? min(particle.life, flight) : flight;\n    particle.color = mix(vec3(1.0, 0.39, 0.025), vec3(1.0, 0.80, 0.20), grain);\n  }\n  vec3 v = particle.velocity;\n  float gravity = 2.0 * height / (rise * rise);\n  float fallingTime = dt;\n  if (v.y > 0.0) {\n    fallingTime = max(0.0, dt - v.y / max(gravity, 0.000001));\n  }\n  v.y -= gravity * dt;\n  if (fallingTime > 0.0) {\n    v.x *= exp(-4.0 * fallingTime / rise);\n  }\n  particle.velocity = v;\n}",
+                    "name": "Launch Three Arches Into Rain",
+                    "params": [
+                      {
+                        "default": 1.6,
+                        "label": "Arch Width",
+                        "name": "archWidth",
+                        "type": "FLOAT"
+                      },
+                      {
+                        "default": 0.9,
+                        "label": "Outer Arch Height",
+                        "name": "archHeight",
+                        "type": "FLOAT"
+                      },
+                      {
+                        "default": 0.32,
+                        "label": "Outer Rise Time (s)",
+                        "name": "riseTime",
+                        "type": "FLOAT"
+                      }
+                    ],
+                    "type": "SCRIPT"
+                  }
+                ],
+                "name": "Gold impact particles",
+                "settings": {
+                  "condition": "IF",
+                  "if_include": "WITHIN",
+                  "if_param": "PARTICLE",
+                  "if_particle": "GROUP",
+                  "if_than_int": 0,
+                  "if_than_int_top": 0,
+                  "operator": "NONE"
+                },
+                "type": "QUESTION"
+              }
+            ],
+            "name": "Gold Coronal Rain \u00b7 Group 0 \u00b7 XY",
+            "settings": {},
+            "type": "FOLDER"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "glsl": "void main() {\n  float duration = max(flashTime, 0.001);\n  if (particle.born) {\n    float radius = max(crescentRadius, 0.0);\n    float u = 2.0 * clamp(particle.random, 0.0, 1.0) - 1.0;\n    float angle = 2.20 * u;\n    float taper = 1.0 - u * u;\n    float depth = math.random(particle.id);\n    float r = radius * (1.0 - clamp(crescentWidth, 0.0, 0.5) * taper * depth);\n    vec3 center = particle.position;\n    particle.position = center + vec3(cos(angle), sin(angle), 0.0) * r;\n    particle.velocity = vec3(0.0);\n    particle.life = particle.life > 0.0 ? min(particle.life, duration) : duration;\n  }\n  float t = clamp(particle.age / duration, 0.0, 1.0);\n  float glow = 1.0 - smoothstep(0.12, 1.0, t);\n  vec3 rose = mix(vec3(0.72, 0.025, 0.15), vec3(1.0, 0.44, 0.64), glow);\n  particle.color = rose * glow;\n}",
+                    "name": "Flash a Tapered Crescent",
+                    "params": [
+                      {
+                        "default": 0.8,
+                        "label": "Outer Radius",
+                        "name": "crescentRadius",
+                        "type": "FLOAT"
+                      },
+                      {
+                        "default": 0.28,
+                        "label": "Middle Thickness (fraction of radius)",
+                        "name": "crescentWidth",
+                        "type": "FLOAT"
+                      },
+                      {
+                        "default": 0.18,
+                        "label": "Flash Duration (s)",
+                        "name": "flashTime",
+                        "type": "FLOAT"
+                      }
+                    ],
+                    "type": "SCRIPT"
+                  }
+                ],
+                "name": "Rose impact particles",
+                "settings": {
+                  "condition": "IF",
+                  "if_include": "WITHIN",
+                  "if_param": "PARTICLE",
+                  "if_particle": "GROUP",
+                  "if_than_int": 1,
+                  "if_than_int_top": 1,
+                  "operator": "NONE"
+                },
+                "type": "QUESTION"
+              }
+            ],
+            "name": "Rose Occultation \u00b7 Group 1 \u00b7 XY",
+            "settings": {},
+            "type": "FOLDER"
+          }
+        ]
+      }
+    }
+  ],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796498405.6658468
+}

@@ -1,0 +1,164 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "exposed": true,
+            "name": "loopSeconds",
+            "type": "VAR",
+            "value": 1.0,
+            "var_type": "FLOAT"
+          },
+          {
+            "exposed": true,
+            "name": "fadeSeconds",
+            "type": "VAR",
+            "value": 0.12,
+            "var_type": "FLOAT"
+          }
+        ],
+        "name": "Impact Loop Timing",
+        "settings": {},
+        "type": "FOLDER"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "glsl": "void main() {\n  float rise = max(riseTime, 0.001);\n  float height = max(archHeight, 0.0);\n  float dt = max(doc.delta, 0.0);\n  if (particle.born) {\n    float lane = float(uint(particle.id) % 3u);\n    float band = 0.50 + 0.25 * lane;\n    float grain = clamp(particle.random, 0.0, 1.0);\n    float reach = max(archWidth, 0.0) * band * (0.96 + 0.08 * grain);\n    float side = math.random(particle.id ^ 7919) < clamp(rightShare, 0.0, 1.0) ? 1.0 : -1.0;\n    vec3 foot = particle.position;\n    particle.position = foot - vec3(side * 0.5 * reach, 0.0, 0.0);\n    particle.velocity = vec3(side * reach / (2.0 * rise), 2.0 * height * band / rise, 0.0);\n    float flight = 2.0 * rise * band;\n    particle.life = particle.life > 0.0 ? min(particle.life, flight) : flight;\n    particle.color = mix(vec3(1.0, 0.39, 0.025), vec3(1.0, 0.80, 0.20), grain);\n  }\n  vec3 v = particle.velocity;\n  float gravity = 2.0 * height / (rise * rise);\n  float fallingTime = v.y > 0.0 ? max(0.0, dt - v.y / max(gravity, 0.000001)) : dt;\n  v.y -= gravity * dt;\n  if (fallingTime > 0.0) {\n    float drag = v.x >= 0.0 ? 1.25 : 5.0;\n    v.x *= exp(-drag * fallingTime / rise);\n  }\n  particle.velocity = v;\n}",
+                "name": "Launch Three Arches Into Rain",
+                "params": [
+                  {
+                    "default": 1.6,
+                    "label": "Arch Width",
+                    "name": "archWidth",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.9,
+                    "label": "Outer Arch Height",
+                    "name": "archHeight",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.32,
+                    "label": "Outer Rise Time (s)",
+                    "name": "riseTime",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.82,
+                    "label": "Fraction Draining Right",
+                    "name": "rightShare",
+                    "type": "FLOAT"
+                  }
+                ],
+                "type": "SCRIPT"
+              }
+            ],
+            "name": "Gold impact particles",
+            "settings": {
+              "condition": "IF",
+              "if_include": "WITHIN",
+              "if_param": "PARTICLE",
+              "if_particle": "GROUP",
+              "if_than_int": 0,
+              "if_than_int_top": 0,
+              "operator": "NONE"
+            },
+            "type": "QUESTION"
+          }
+        ],
+        "name": "Gold Coronal Rain \u00b7 Group 0 \u00b7 XY",
+        "settings": {},
+        "type": "FOLDER"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "glsl": "void main() {\n  float duration = max(flashTime, 0.001);\n  float radius = max(crescentRadius, 0.0);\n  float along = math.random(particle.id ^ 3571);\n  float u = 2.0 * along - 1.0;\n  float sector = min(floor(3.0 * along), 2.0);\n  float localArc = 3.0 * along - sector;\n  bool seam = (sector > 0.0 && localArc < 0.12) || (sector < 2.0 && localArc > 0.88);\n  if (particle.born) {\n    float angle = 2.20 * u;\n    float taper = 1.0 - u * u;\n    float depth = math.random(particle.id);\n    float r = radius * (1.0 - clamp(crescentWidth, 0.0, 0.5) * taper * depth);\n    vec3 center = particle.position;\n    particle.position = center + vec3(cos(angle), sin(angle), 0.0) * r;\n    particle.velocity = vec3(0.0);\n    float visibleTime = seam ? 0.45 * duration : duration;\n    particle.life = particle.life > 0.0 ? min(particle.life, visibleTime) : visibleTime;\n  }\n  float t = clamp(particle.age / duration, 0.0, 1.0);\n  if (!seam) {\n    float release = smoothstep(0.12, 0.45, t);\n    float previous = smoothstep(0.12, 0.45, (particle.age - max(doc.delta, 0.0)) / duration);\n    if (release > previous) {\n      float heading = (sector - 1.0) * 1.466667;\n      vec3 outward = vec3(cos(heading), sin(heading), 0.0);\n      particle.velocity += outward * ((release - previous) * radius * max(shedSpeed, 0.0) / duration);\n    }\n  }\n  float glow = 1.0 - smoothstep(0.12, seam ? 0.45 : 1.0, t);\n  vec3 rose = mix(vec3(0.72, 0.025, 0.15), vec3(1.0, 0.44, 0.64), glow);\n  particle.color = rose * glow;\n}",
+                "name": "Flash a Tapered Crescent",
+                "params": [
+                  {
+                    "default": 0.8,
+                    "label": "Outer Radius",
+                    "name": "crescentRadius",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.28,
+                    "label": "Middle Thickness (fraction of radius)",
+                    "name": "crescentWidth",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.18,
+                    "label": "Flash Duration (s)",
+                    "name": "flashTime",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.65,
+                    "label": "Fragment Speed (radii per flash)",
+                    "name": "shedSpeed",
+                    "type": "FLOAT"
+                  }
+                ],
+                "type": "SCRIPT"
+              }
+            ],
+            "name": "Rose impact particles",
+            "settings": {
+              "condition": "IF",
+              "if_include": "WITHIN",
+              "if_param": "PARTICLE",
+              "if_particle": "GROUP",
+              "if_than_int": 1,
+              "if_than_int_top": 1,
+              "operator": "NONE"
+            },
+            "type": "QUESTION"
+          }
+        ],
+        "name": "Rose Occultation \u00b7 Group 1 \u00b7 XY",
+        "settings": {},
+        "type": "FOLDER"
+      },
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  float dt = max(doc.delta, 0.0);\n  if (particle.born) {\n    float period = max(loopSeconds, 0.001);\n    float phase = mod(doc.time, period);\n    float timeLeft = period - phase - dt;\n    if (timeLeft <= 0.0) {\n      particle.scale = vec3(0.0);\n      particle.life = 0.0001;\n    } else {\n      particle.life = min(particle.life, particle.age + timeLeft);\n    }\n  }\n  float remaining = max(particle.life - particle.age, 0.0);\n  float fade = min(max(fadeSeconds, 0.001), 0.65 * max(particle.life, 0.001));\n  if (remaining < fade) {\n    float sizeNow = smoothstep(0.0, fade, remaining);\n    float sizeBefore = particle.born ? 1.0 : smoothstep(0.0, fade, remaining + dt);\n    particle.scale *= sizeNow / max(sizeBefore, 0.000001);\n  }\n}",
+            "name": "Taper to a Quiet Final Frame",
+            "params": [],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Fade Both Impacts Before the Loop Repeats",
+        "settings": {
+          "condition": "IF",
+          "if_include": "WITHIN",
+          "if_param": "PARTICLE",
+          "if_particle": "GROUP",
+          "if_than_int": 0,
+          "if_than_int_top": 1,
+          "operator": "NONE"
+        },
+        "type": "QUESTION"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Impact Loop Timing\",\n      \"settings\": {},\n      \"children\": [\n        {\"type\": \"VAR\", \"name\": \"loopSeconds\", \"var_type\": \"FLOAT\", \"value\": 1.0, \"exposed\": true},\n        {\"type\": \"VAR\", \"name\": \"fadeSeconds\", \"var_type\": \"FLOAT\", \"value\": 0.12, \"exposed\": true}\n      ]\n    },\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Gold Coronal Rain \u00b7 Group 0 \u00b7 XY\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"QUESTION\",\n          \"name\": \"Gold impact particles\",\n          \"settings\": {\n            \"condition\": \"IF\",\n            \"operator\": \"NONE\",\n            \"if_param\": \"PARTICLE\",\n            \"if_particle\": \"GROUP\",\n            \"if_include\": \"WITHIN\",\n            \"if_than_int\": 0,\n            \"if_than_int_top\": 0\n          },\n          \"children\": [\n            {\n              \"type\": \"SCRIPT\",\n              \"name\": \"Launch Three Arches Into Rain\",\n              \"glsl\": \"void main() {\\n  float rise = max(riseTime, 0.001);\\n  float height = max(archHeight, 0.0);\\n  float dt = max(doc.delta, 0.0);\\n  if (particle.born) {\\n    float lane = float(uint(particle.id) % 3u);\\n    float band = 0.50 + 0.25 * lane;\\n    float grain = clamp(particle.random, 0.0, 1.0);\\n    float reach = max(archWidth, 0.0) * band * (0.96 + 0.08 * grain);\\n    float side = math.random(particle.id ^ 7919) < clamp(rightShare, 0.0, 1.0) ? 1.0 : -1.0;\\n    vec3 foot = particle.position;\\n    particle.position = foot - vec3(side * 0.5 * reach, 0.0, 0.0);\\n    particle.velocity = vec3(side * reach / (2.0 * rise), 2.0 * height * band / rise, 0.0);\\n    float flight = 2.0 * rise * band;\\n    particle.life = particle.life > 0.0 ? min(particle.life, flight) : flight;\\n    particle.color = mix(vec3(1.0, 0.39, 0.025), vec3(1.0, 0.80, 0.20), grain);\\n  }\\n  vec3 v = particle.velocity;\\n  float gravity = 2.0 * height / (rise * rise);\\n  float fallingTime = v.y > 0.0 ? max(0.0, dt - v.y / max(gravity, 0.000001)) : dt;\\n  v.y -= gravity * dt;\\n  if (fallingTime > 0.0) {\\n    float drag = v.x >= 0.0 ? 1.25 : 5.0;\\n    v.x *= exp(-drag * fallingTime / rise);\\n  }\\n  particle.velocity = v;\\n}\",\n              \"params\": [\n                {\"name\": \"archWidth\", \"type\": \"FLOAT\", \"default\": 1.6, \"label\": \"Arch Width\"},\n                {\"name\": \"archHeight\", \"type\": \"FLOAT\", \"default\": 0.9, \"label\": \"Outer Arch Height\"},\n                {\"name\": \"riseTime\", \"type\": \"FLOAT\", \"default\": 0.32, \"label\": \"Outer Rise Time (s)\"},\n                {\"name\": \"rightShare\", \"type\": \"FLOAT\", \"default\": 0.82, \"label\": \"Fraction Draining Right\"}\n              ]\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Rose Occultation \u00b7 Group 1 \u00b7 XY\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"QUESTION\",\n          \"name\": \"Rose impact particles\",\n          \"settings\": {\n            \"condition\": \"IF\",\n            \"operator\": \"NONE\",\n            \"if_param\": \"PARTICLE\",\n            \"if_particle\": \"GROUP\",\n            \"if_include\": \"WITHIN\",\n            \"if_than_int\": 1,\n            \"if_than_int_top\": 1\n          },\n          \"children\": [\n            {\n              \"type\": \"SCRIPT\",\n              \"name\": \"Flash a Tapered Crescent\",\n              \"glsl\": \"void main() {\\n  float duration = max(flashTime, 0.001);\\n  float radius = max(crescentRadius, 0.0);\\n  float along = math.random(particle.id ^ 3571);\\n  float u = 2.0 * along - 1.0;\\n  float sector = min(floor(3.0 * along), 2.0);\\n  float localArc = 3.0 * along - sector;\\n  bool seam = (sector > 0.0 && localArc < 0.12) || (sector < 2.0 && localArc > 0.88);\\n  if (particle.born) {\\n    float angle = 2.20 * u;\\n    float taper = 1.0 - u * u;\\n    float depth = math.random(particle.id);\\n    float r = radius * (1.0 - clamp(crescentWidth, 0.0, 0.5) * taper * depth);\\n    vec3 center = particle.position;\\n    particle.position = center + vec3(cos(angle), sin(angle), 0.0) * r;\\n    particle.velocity = vec3(0.0);\\n    float visibleTime = seam ? 0.45 * duration : duration;\\n    particle.life = particle.life > 0.0 ? min(particle.life, visibleTime) : visibleTime;\\n  }\\n  float t = clamp(particle.age / duration, 0.0, 1.0);\\n  if (!seam) {\\n    float release = smoothstep(0.12, 0.45, t);\\n    float previous = smoothstep(0.12, 0.45, (particle.age - max(doc.delta, 0.0)) / duration);\\n    if (release > previous) {\\n      float heading = (sector - 1.0) * 1.466667;\\n      vec3 outward = vec3(cos(heading), sin(heading), 0.0);\\n      particle.velocity += outward * ((release - previous) * radius * max(shedSpeed, 0.0) / duration);\\n    }\\n  }\\n  float glow = 1.0 - smoothstep(0.12, seam ? 0.45 : 1.0, t);\\n  vec3 rose = mix(vec3(0.72, 0.025, 0.15), vec3(1.0, 0.44, 0.64), glow);\\n  particle.color = rose * glow;\\n}\",\n              \"params\": [\n                {\"name\": \"crescentRadius\", \"type\": \"FLOAT\", \"default\": 0.8, \"label\": \"Outer Radius\"},\n                {\"name\": \"crescentWidth\", \"type\": \"FLOAT\", \"default\": 0.28, \"label\": \"Middle Thickness (fraction of radius)\"},\n                {\"name\": \"flashTime\", \"type\": \"FLOAT\", \"default\": 0.18, \"label\": \"Flash Duration (s)\"},\n                {\"name\": \"shedSpeed\", \"type\": \"FLOAT\", \"default\": 0.65, \"label\": \"Fragment Speed (radii per flash)\"}\n              ]\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"type\": \"QUESTION\",\n      \"name\": \"Fade Both Impacts Before the Loop Repeats\",\n      \"settings\": {\n        \"condition\": \"IF\",\n        \"operator\": \"NONE\",\n        \"if_param\": \"PARTICLE\",\n        \"if_particle\": \"GROUP\",\n        \"if_include\": \"WITHIN\",\n        \"if_than_int\": 0,\n        \"if_than_int_top\": 1\n      },\n      \"children\": [\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Taper to a Quiet Final Frame\",\n          \"glsl\": \"void main() {\\n  float dt = max(doc.delta, 0.0);\\n  if (particle.born) {\\n    float period = max(loopSeconds, 0.001);\\n    float phase = mod(doc.time, period);\\n    float timeLeft = period - phase - dt;\\n    if (timeLeft <= 0.0) {\\n      particle.scale = vec3(0.0);\\n      particle.life = 0.0001;\\n    } else {\\n      particle.life = min(particle.life, particle.age + timeLeft);\\n    }\\n  }\\n  float remaining = max(particle.life - particle.age, 0.0);\\n  float fade = min(max(fadeSeconds, 0.001), 0.65 * max(particle.life, 0.001));\\n  if (remaining < fade) {\\n    float sizeNow = smoothstep(0.0, fade, remaining);\\n    float sizeBefore = particle.born ? 1.0 : smoothstep(0.0, fade, remaining + dt);\\n    particle.scale *= sizeNow / max(sizeBefore, 0.000001);\\n  }\\n}\",\n          \"params\": []\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 2,
+  "elapsed_seconds": 66.15461659431458,
+  "applied_to_scene": false
+}

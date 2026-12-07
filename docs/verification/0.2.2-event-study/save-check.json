@@ -1,0 +1,53 @@
+{
+  "ref-on-ref": {
+    "particles_after_reload": 4753,
+    "first": {
+      "ticking": true,
+      "trigger": true,
+      "started": 6,
+      "actors": 6,
+      "births": 2395
+    },
+    "idle": {
+      "ticking": false,
+      "trigger": true,
+      "started": 6,
+      "actors": 0,
+      "births": 0
+    }
+  },
+  "ref-on-event": {
+    "particles_after_reload": 4753,
+    "first": {
+      "ticking": false,
+      "trigger": true,
+      "started": 6,
+      "actors": 6,
+      "births": 2395
+    },
+    "idle": {
+      "ticking": false,
+      "trigger": true,
+      "started": 6,
+      "actors": 0,
+      "births": 0
+    }
+  },
+  "event-on-event": {
+    "particles_after_reload": 4753,
+    "first": {
+      "ticking": false,
+      "trigger": true,
+      "started": 6,
+      "actors": 6,
+      "births": 2159
+    },
+    "idle": {
+      "ticking": false,
+      "trigger": true,
+      "started": 6,
+      "actors": 0,
+      "births": 0
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "prompt": "What is a good particle approach to a periodic Y-shaped molten fissure that opens in two phases, vents a brief fan of droplets from the junction and then draws closed? Suggest a compact nxQuestion graph and explain its timing in the comments.",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "type": "SCRIPT",
+        "name": "Generic particle consultation",
+        "glsl": "particle.velocity *= 1.0;\n"
+      }
+    ]
+  },
+  "conversation": [],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796485152.433219
+}

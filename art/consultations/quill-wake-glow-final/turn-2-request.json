@@ -1,0 +1,112 @@
+{
+  "prompt": "Concentrate on the moment a detached cluster cools. Revise to keep the hot portions legible, the edges dark, and the last pose transparent; explain the age response in comments.",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  // Apply to wake particles born at the orb centre. The rim spins in XY about world Z.\n  // The particle material should read color as emission RGB and smoke as opacity.\n  // Temperature stores the cluster tag. Keep the orb's own material and particles separate.\n  float radius = max(rimRadius, 0.0);\n  if (particle.born) {\n    float interval = max(clusterInterval, 0.25);\n    float cycle = floor(doc.time / interval);\n    float phase = fract(doc.time / interval);\n    float burstStart = 0.15 + 0.55 * math.random(int(cycle));\n    float burstWidth = min(0.12 / interval, 0.20);\n    // Nearby births share one short burst. Reserve some births for the unbroken thread.\n    bool knot = phase >= burstStart && phase < burstStart + burstWidth && particle.random < 0.65;\n    particle.temperature = knot ? 1.0 : 0.0;\n    float jitter = 2.0 * particle.random - 1.0;\n    // The thread follows the turning rim. A cluster shares one release angle, so fast spin cannot smear it into a second arc.\n    float releaseTime = knot ? (cycle + burstStart) * interval : doc.time;\n    float angle = 6.2831853 * spinRate * releaseTime;\n    if (knot) angle += 0.07 * jitter;\n    vec3 rim = vec3(cos(angle), sin(angle), 0.0);\n    vec3 tangent = vec3(-rim.y, rim.x, 0.0) * sign(spinRate);\n    // Place each birth just outside the silhouette. Low world-space drift leaves a thread behind the moving orb.\n    particle.position = particle.position + 1.02 * radius * rim;\n    particle.velocity = knot ? radius * ((0.65 + 0.20 * jitter) * rim + 0.24 * tangent + vec3(0.0, 0.0, 0.18 * jitter)) : radius * 0.08 * tangent;\n    particle.life = knot ? 0.48 : 0.80;\n  }\n  bool isKnot = particle.temperature > 0.5;\n  float duration = isKnot ? 0.48 : 0.80;\n  float t = clamp(particle.age / duration, 0.0, 1.0);\n  float tail = 1.0 - smoothstep(0.12, 1.0, t);\n  // Coverage tapers to zero while the visible tail keeps its hue. Raising emission never widens the wake.\n  particle.smoke = clamp(wakeCoverage, 0.0, 1.0) * tail * (isKnot ? 0.55 : 1.0);\n  particle.scale = vec3((isKnot ? 0.70 : 0.38) * mix(0.45, 1.0, tail));\n  // Keep the thread cool and narrow. Dimmer individual flecks leave room for overlap at night without masking the orb.\n  vec3 tint = isKnot ? vec3(0.10, 0.33, 0.46) : vec3(0.16, 0.58, 0.72);\n  particle.color = tint * max(glowLevel, 0.0);\n}",
+            "name": "Thread and Rim Clusters",
+            "params": [
+              {
+                "default": 0.5,
+                "label": "Orb Rim Radius",
+                "name": "rimRadius",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.7,
+                "label": "Spin (Turns per Second)",
+                "name": "spinRate",
+                "type": "FLOAT"
+              },
+              {
+                "default": 1.4,
+                "label": "Mean Cluster Interval (s)",
+                "name": "clusterInterval",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.8,
+                "label": "Emission Strength",
+                "name": "glowLevel",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.65,
+                "label": "Coverage",
+                "name": "wakeCoverage",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Orb Wake",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "conversation": [
+    {
+      "prompt": "How would you art direct an emissive thread behind a spinning orb together with occasional clusters shed from its rim? Propose a compact nxQuestion graph. Focus on separate emission and coverage and keeping the orb readable at night. Give rationale as comments.",
+      "graph": {
+        "iterations": 1,
+        "nodes": [
+          {
+            "children": [
+              {
+                "glsl": "void main() {\n  // Apply to wake particles born at the orb centre. The rim spins in XY about world Z.\n  // The particle material should read color as emission RGB and smoke as opacity.\n  // Temperature stores the cluster tag. Keep the orb's own material and particles separate.\n  float radius = max(rimRadius, 0.0);\n  if (particle.born) {\n    float interval = max(clusterInterval, 0.25);\n    float cycle = floor(doc.time / interval);\n    float phase = fract(doc.time / interval);\n    float burstStart = 0.15 + 0.55 * math.random(int(cycle));\n    float burstWidth = min(0.12 / interval, 0.20);\n    // Nearby births share one short burst. Reserve some births for the unbroken thread.\n    bool knot = phase >= burstStart && phase < burstStart + burstWidth && particle.random < 0.65;\n    particle.temperature = knot ? 1.0 : 0.0;\n    float jitter = 2.0 * particle.random - 1.0;\n    // The thread follows the turning rim. A cluster shares one release angle, so fast spin cannot smear it into a second arc.\n    float releaseTime = knot ? (cycle + burstStart) * interval : doc.time;\n    float angle = 6.2831853 * spinRate * releaseTime;\n    if (knot) angle += 0.07 * jitter;\n    vec3 rim = vec3(cos(angle), sin(angle), 0.0);\n    vec3 tangent = vec3(-rim.y, rim.x, 0.0) * sign(spinRate);\n    // Place each birth just outside the silhouette. Low world-space drift leaves a thread behind the moving orb.\n    particle.position = particle.position + 1.02 * radius * rim;\n    particle.velocity = knot ? radius * ((0.65 + 0.20 * jitter) * rim + 0.24 * tangent + vec3(0.0, 0.0, 0.18 * jitter)) : radius * 0.08 * tangent;\n    particle.life = knot ? 0.48 : 0.80;\n  }\n  bool isKnot = particle.temperature > 0.5;\n  float duration = isKnot ? 0.48 : 0.80;\n  float t = clamp(particle.age / duration, 0.0, 1.0);\n  float tail = 1.0 - smoothstep(0.12, 1.0, t);\n  // Coverage tapers to zero while the visible tail keeps its hue. Raising emission never widens the wake.\n  particle.smoke = clamp(wakeCoverage, 0.0, 1.0) * tail * (isKnot ? 0.55 : 1.0);\n  particle.scale = vec3((isKnot ? 0.70 : 0.38) * mix(0.45, 1.0, tail));\n  // Keep the thread cool and narrow. Dimmer individual flecks leave room for overlap at night without masking the orb.\n  vec3 tint = isKnot ? vec3(0.10, 0.33, 0.46) : vec3(0.16, 0.58, 0.72);\n  particle.color = tint * max(glowLevel, 0.0);\n}",
+                "name": "Thread and Rim Clusters",
+                "params": [
+                  {
+                    "default": 0.5,
+                    "label": "Orb Rim Radius",
+                    "name": "rimRadius",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.7,
+                    "label": "Spin (Turns per Second)",
+                    "name": "spinRate",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 1.4,
+                    "label": "Mean Cluster Interval (s)",
+                    "name": "clusterInterval",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.8,
+                    "label": "Emission Strength",
+                    "name": "glowLevel",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.65,
+                    "label": "Coverage",
+                    "name": "wakeCoverage",
+                    "type": "FLOAT"
+                  }
+                ],
+                "type": "SCRIPT"
+              }
+            ],
+            "name": "Orb Wake",
+            "settings": {},
+            "type": "FOLDER"
+          }
+        ]
+      }
+    }
+  ],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796589211.3397782
+}

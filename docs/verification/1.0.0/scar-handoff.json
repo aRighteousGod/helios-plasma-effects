@@ -1,0 +1,1273 @@
+{
+  "pack_sha256": "8a5cebeb2021eb6cb88ee373106fd93b397fe8571f6c9efd5850db8e73362ce9",
+  "engine": "2.1.25",
+  "families": [
+    "captive-sun",
+    "eclipse-engine",
+    "shear-star",
+    "fractured-helios",
+    "cobalt-undertow",
+    "viridian-thorn"
+  ],
+  "scale_cases": [
+    0.5,
+    1,
+    2
+  ],
+  "routes": [
+    "direct creation",
+    "projectile impact"
+  ],
+  "checked_native_ticks": [
+    476,
+    477,
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484
+  ],
+  "fixed_camera": {
+    "api1direct/captive-sun": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9946,
+        0.9948,
+        0.9948,
+        0.9948,
+        0.9948,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.39,
+        0.0,
+        0.0,
+        0.0,
+        3.759,
+        0.0
+      ],
+      "hot_to_cold_rmse": 3.792,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -179.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api1direct/eclipse-engine": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9797,
+        0.98,
+        0.98,
+        0.98,
+        0.98,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.577,
+        0.0,
+        0.0,
+        0.0,
+        5.381,
+        0.0
+      ],
+      "hot_to_cold_rmse": 5.416,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -107.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api1direct/shear-star": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.982,
+        0.9822,
+        0.9822,
+        0.9822,
+        0.9822,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.426,
+        0.0,
+        0.0,
+        0.0,
+        4.633,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.654,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -35.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api1direct/fractured-helios": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9816,
+        0.9821,
+        0.9821,
+        0.9821,
+        0.9821,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.6,
+        0.0,
+        0.0,
+        0.0,
+        4.827,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.892,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 36.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api1direct/cobalt-undertow": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9811,
+        0.9815,
+        0.9815,
+        0.9815,
+        0.9815,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.558,
+        0.0,
+        0.0,
+        0.0,
+        4.451,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.516,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 108.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api1direct/viridian-thorn": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9891,
+        0.9895,
+        0.9895,
+        0.9895,
+        0.9895,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.392,
+        0.0,
+        0.0,
+        0.0,
+        4.054,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.077,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 180.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api1shot/captive-sun": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9946,
+        0.9948,
+        0.9948,
+        0.9948,
+        0.9948,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.39,
+        0.0,
+        0.0,
+        0.0,
+        3.759,
+        0.0
+      ],
+      "hot_to_cold_rmse": 3.792,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -179.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api1shot/eclipse-engine": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9797,
+        0.98,
+        0.98,
+        0.98,
+        0.98,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.577,
+        0.0,
+        0.0,
+        0.0,
+        5.381,
+        0.0
+      ],
+      "hot_to_cold_rmse": 5.416,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -107.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api1shot/shear-star": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.982,
+        0.9822,
+        0.9822,
+        0.9822,
+        0.9822,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.426,
+        0.0,
+        0.0,
+        0.0,
+        4.633,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.654,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -35.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api1shot/fractured-helios": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9816,
+        0.9821,
+        0.9821,
+        0.9821,
+        0.9821,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.6,
+        0.0,
+        0.0,
+        0.0,
+        4.827,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.892,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 36.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api1shot/cobalt-undertow": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9811,
+        0.9815,
+        0.9815,
+        0.9815,
+        0.9815,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.558,
+        0.0,
+        0.0,
+        0.0,
+        4.451,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.516,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 108.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api1shot/viridian-thorn": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9891,
+        0.9895,
+        0.9895,
+        0.9895,
+        0.9895,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.392,
+        0.0,
+        0.0,
+        0.0,
+        4.054,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.077,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 180.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api2direct/captive-sun": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9955,
+        0.9956,
+        0.9956,
+        0.9956,
+        0.9956,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.391,
+        0.0,
+        0.0,
+        0.0,
+        3.688,
+        0.0
+      ],
+      "hot_to_cold_rmse": 3.723,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -179.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api2direct/eclipse-engine": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9811,
+        0.9814,
+        0.9814,
+        0.9814,
+        0.9814,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.569,
+        0.0,
+        0.0,
+        0.0,
+        5.228,
+        0.0
+      ],
+      "hot_to_cold_rmse": 5.266,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -107.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api2direct/shear-star": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9826,
+        0.9828,
+        0.9828,
+        0.9828,
+        0.9828,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.416,
+        0.0,
+        0.0,
+        0.0,
+        4.603,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.625,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -35.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api2direct/fractured-helios": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9803,
+        0.9808,
+        0.9808,
+        0.9808,
+        0.9808,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.589,
+        0.0,
+        0.0,
+        0.0,
+        4.903,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.972,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 36.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api2direct/cobalt-undertow": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.982,
+        0.9821,
+        0.9821,
+        0.9821,
+        0.9821,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.551,
+        0.0,
+        0.0,
+        0.0,
+        4.437,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.501,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 108.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api2direct/viridian-thorn": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9885,
+        0.989,
+        0.989,
+        0.989,
+        0.989,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.386,
+        0.0,
+        0.0,
+        0.0,
+        4.122,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.147,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 180.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api2shot/captive-sun": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9955,
+        0.9956,
+        0.9956,
+        0.9956,
+        0.9956,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.391,
+        0.0,
+        0.0,
+        0.0,
+        3.688,
+        0.0
+      ],
+      "hot_to_cold_rmse": 3.723,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -179.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api2shot/eclipse-engine": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9811,
+        0.9814,
+        0.9814,
+        0.9814,
+        0.9814,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.569,
+        0.0,
+        0.0,
+        0.0,
+        5.228,
+        0.0
+      ],
+      "hot_to_cold_rmse": 5.266,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -107.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api2shot/shear-star": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9826,
+        0.9828,
+        0.9828,
+        0.9828,
+        0.9828,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.416,
+        0.0,
+        0.0,
+        0.0,
+        4.603,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.625,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -35.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api2shot/fractured-helios": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9803,
+        0.9808,
+        0.9808,
+        0.9808,
+        0.9808,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.589,
+        0.0,
+        0.0,
+        0.0,
+        4.903,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.972,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 36.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api2shot/cobalt-undertow": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.982,
+        0.9821,
+        0.9821,
+        0.9821,
+        0.9821,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.551,
+        0.0,
+        0.0,
+        0.0,
+        4.437,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.501,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 108.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api2shot/viridian-thorn": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9885,
+        0.989,
+        0.989,
+        0.989,
+        0.989,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.386,
+        0.0,
+        0.0,
+        0.0,
+        4.122,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.147,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 180.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api3direct/captive-sun": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9939,
+        0.9941,
+        0.9941,
+        0.9941,
+        0.9941,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.398,
+        0.0,
+        0.0,
+        0.0,
+        3.807,
+        0.0
+      ],
+      "hot_to_cold_rmse": 3.838,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -179.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api3direct/eclipse-engine": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9784,
+        0.9787,
+        0.9787,
+        0.9787,
+        0.9787,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.583,
+        0.0,
+        0.0,
+        0.0,
+        5.24,
+        0.0
+      ],
+      "hot_to_cold_rmse": 5.279,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -107.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api3direct/shear-star": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9814,
+        0.9816,
+        0.9816,
+        0.9816,
+        0.9816,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.438,
+        0.0,
+        0.0,
+        0.0,
+        4.657,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.68,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -35.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api3direct/fractured-helios": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9808,
+        0.9813,
+        0.9813,
+        0.9813,
+        0.9813,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.601,
+        0.0,
+        0.0,
+        0.0,
+        4.922,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.988,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 36.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api3direct/cobalt-undertow": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9811,
+        0.9818,
+        0.9818,
+        0.9818,
+        0.9818,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.566,
+        0.0,
+        0.0,
+        0.0,
+        4.386,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.459,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 108.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api3direct/viridian-thorn": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9864,
+        0.987,
+        0.987,
+        0.987,
+        0.987,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.401,
+        0.0,
+        0.0,
+        0.0,
+        4.111,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.141,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 180.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api3shot/captive-sun": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9939,
+        0.9941,
+        0.9941,
+        0.9941,
+        0.9941,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.398,
+        0.0,
+        0.0,
+        0.0,
+        3.807,
+        0.0
+      ],
+      "hot_to_cold_rmse": 3.838,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -179.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api3shot/eclipse-engine": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9784,
+        0.9787,
+        0.9787,
+        0.9787,
+        0.9787,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.583,
+        0.0,
+        0.0,
+        0.0,
+        5.24,
+        0.0
+      ],
+      "hot_to_cold_rmse": 5.279,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -107.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api3shot/shear-star": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9814,
+        0.9816,
+        0.9816,
+        0.9816,
+        0.9816,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.438,
+        0.0,
+        0.0,
+        0.0,
+        4.657,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.68,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": -35.6875,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api3shot/fractured-helios": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9808,
+        0.9813,
+        0.9813,
+        0.9813,
+        0.9813,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.601,
+        0.0,
+        0.0,
+        0.0,
+        4.922,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.988,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 36.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api3shot/cobalt-undertow": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9811,
+        0.9818,
+        0.9818,
+        0.9818,
+        0.9818,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.566,
+        0.0,
+        0.0,
+        0.0,
+        4.386,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.459,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 108.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    },
+    "api3shot/viridian-thorn": {
+      "translation_px": [
+        0,
+        0
+      ],
+      "strength": [
+        0.9864,
+        0.987,
+        0.987,
+        0.987,
+        0.987,
+        1.0,
+        1.0
+      ],
+      "changes": [
+        0.401,
+        0.0,
+        0.0,
+        0.0,
+        4.111,
+        0.0
+      ],
+      "hot_to_cold_rmse": 4.141,
+      "first_settled_entity_tick": 482,
+      "world_position": {
+        "x": 180.3125,
+        "y": -0.40625
+      },
+      "one_visible_entity_each_tick": true
+    }
+  },
+  "film": {
+    "captive-sun": {
+      "previous_transient_luma": 13.311,
+      "corrected_transient_luma": 0.022,
+      "sampled_pixels": 45221
+    },
+    "eclipse-engine": {
+      "previous_transient_luma": 3.472,
+      "corrected_transient_luma": 0.014,
+      "sampled_pixels": 41881
+    },
+    "shear-star": {
+      "previous_transient_luma": 11.693,
+      "corrected_transient_luma": 0.012,
+      "sampled_pixels": 49622
+    },
+    "fractured-helios": {
+      "previous_transient_luma": 4.217,
+      "corrected_transient_luma": 0.039,
+      "sampled_pixels": 20677
+    },
+    "cobalt-undertow": {
+      "previous_transient_luma": 5.509,
+      "corrected_transient_luma": 0.036,
+      "sampled_pixels": 61562
+    },
+    "viridian-thorn": {
+      "previous_transient_luma": 8.541,
+      "corrected_transient_luma": 0.019,
+      "sampled_pixels": 45573
+    },
+    "volley": {
+      "previous_transient_luma": 3.59,
+      "corrected_transient_luma": 0.358,
+      "sampled_pixels": 34103
+    }
+  },
+  "film_inputs": {
+    "pack": "8a5cebeb2021eb6cb88ee373106fd93b397fe8571f6c9efd5850db8e73362ce9",
+    "camera": "df5d1e1b834b6bc70dfa3f25b81630433bade5dc48d4143b113cf45f103300c5",
+    "control": "6b9c91d79306d5d116d0e736a271437d7a0bdf96c52ec68097869ba4143a5553",
+    "prototypes": "7e239593598989c92c840971376ac8d13915add8674bbe8707a4d425b8f47240"
+  },
+  "encoded_master": {
+    "captive-sun": {
+      "original_luma": 12.945,
+      "current_luma": 0.295,
+      "from_video_frame": 416
+    },
+    "eclipse-engine": {
+      "original_luma": 3.341,
+      "current_luma": 0.309,
+      "from_video_frame": 782
+    },
+    "shear-star": {
+      "original_luma": 10.891,
+      "current_luma": 0.407,
+      "from_video_frame": 1148
+    },
+    "fractured-helios": {
+      "original_luma": 4.035,
+      "current_luma": 0.046,
+      "from_video_frame": 1514
+    },
+    "cobalt-undertow": {
+      "original_luma": 4.532,
+      "current_luma": 0.33,
+      "from_video_frame": 1880
+    },
+    "viridian-thorn": {
+      "original_luma": 7.285,
+      "current_luma": 0.4,
+      "from_video_frame": 2246
+    }
+  },
+  "night_range": {
+    "checked_ticks": [
+      479,
+      480,
+      481,
+      482,
+      483
+    ],
+    "pixels_per_tile": 32,
+    "families": {
+      "captive-sun": {
+        "dx_px": 0,
+        "dy_px": 0,
+        "correlation": 0.966,
+        "relative_strength": [
+          0.9881,
+          0.9882,
+          0.9954,
+          1.0,
+          1.0
+        ]
+      },
+      "eclipse-engine": {
+        "dx_px": 0,
+        "dy_px": 0,
+        "correlation": 0.9824,
+        "relative_strength": [
+          0.9947,
+          0.9945,
+          1.0003,
+          1.0001,
+          1.0
+        ]
+      },
+      "shear-star": {
+        "dx_px": 0,
+        "dy_px": 0,
+        "correlation": 0.9889,
+        "relative_strength": [
+          0.9931,
+          0.9933,
+          0.9999,
+          1.0001,
+          1.0
+        ]
+      },
+      "fractured-helios": {
+        "dx_px": 0,
+        "dy_px": 0,
+        "correlation": 0.9815,
+        "relative_strength": [
+          0.9923,
+          0.9926,
+          0.9993,
+          0.9998,
+          1.0
+        ]
+      },
+      "cobalt-undertow": {
+        "dx_px": 0,
+        "dy_px": 0,
+        "correlation": 0.9909,
+        "relative_strength": [
+          0.9936,
+          0.9936,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "viridian-thorn": {
+        "dx_px": 0,
+        "dy_px": 0,
+        "correlation": 0.9804,
+        "relative_strength": [
+          0.9915,
+          0.9916,
+          0.9967,
+          0.9998,
+          1.0
+        ]
+      }
+    }
+  }
+}

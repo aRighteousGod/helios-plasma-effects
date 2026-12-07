@@ -1,0 +1,54 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  // A stable lane per particle keeps the fork coherent. Open each fan only after its branch has separated from the feeder.\n  float lane = 2.0 * math.random(particle.id) - 1.0;\n  float side = lane < 0.0 ? -1.0 : 1.0;\n  float ray = 2.0 * abs(lane) - 1.0;\n  float phase = particle.age / max(feedTime, 0.001);\n  float fork = smoothstep(1.0, 1.5, phase);\n  float fan = smoothstep(1.5, 2.0, phase);\n  float slope = side * (0.65 * fork + clamp(fanSpread, 0.0, 0.6) * ray * fan);\n\n  // The outer rays run ahead and thin sooner. Their shorter cooling time arrests the tips while the thicker middle still flows.\n  float rim = ray * ray;\n  float fanAge = max(particle.age - 1.5 * max(feedTime, 0.001), 0.0);\n  float setTime = max(coolingTime, 0.001) * mix(1.0, 0.7, rim);\n  float cooled = clamp(fanAge / setTime, 0.0, 1.0);\n  float mobility = 1.0 - smoothstep(0.8, 1.0, cooled);\n  float forward = max(flowSpeed, 0.0) * (1.0 + 0.7 * rim * fan);\n  particle.velocity = vec3(slope, 1.0, 0.0) * (forward * mobility);\n  float thickness = mix(1.0, mix(0.55, 0.16, rim), smoothstep(0.0, 0.8, cooled));\n  particle.scale = vec3(1.0, 1.0, thickness);\n}",
+            "name": "Feed, Fan and Set",
+            "params": [
+              {
+                "default": 2.0,
+                "label": "Feed Speed (+Y)",
+                "name": "flowSpeed",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.8,
+                "label": "Time to Fork (s)",
+                "name": "feedTime",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.45,
+                "label": "Fan Spread",
+                "name": "fanSpread",
+                "type": "FLOAT"
+              },
+              {
+                "default": 2.4,
+                "label": "Core Setting Time (s)",
+                "name": "coolingTime",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Branching Melt",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Branching Melt\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Feed, Fan and Set\",\n          \"glsl\": \"void main() {\\n  // A stable lane per particle keeps the fork coherent. Open each fan only after its branch has separated from the feeder.\\n  float lane = 2.0 * math.random(particle.id) - 1.0;\\n  float side = lane < 0.0 ? -1.0 : 1.0;\\n  float ray = 2.0 * abs(lane) - 1.0;\\n  float phase = particle.age / max(feedTime, 0.001);\\n  float fork = smoothstep(1.0, 1.5, phase);\\n  float fan = smoothstep(1.5, 2.0, phase);\\n  float slope = side * (0.65 * fork + clamp(fanSpread, 0.0, 0.6) * ray * fan);\\n\\n  // The outer rays run ahead and thin sooner. Their shorter cooling time arrests the tips while the thicker middle still flows.\\n  float rim = ray * ray;\\n  float fanAge = max(particle.age - 1.5 * max(feedTime, 0.001), 0.0);\\n  float setTime = max(coolingTime, 0.001) * mix(1.0, 0.7, rim);\\n  float cooled = clamp(fanAge / setTime, 0.0, 1.0);\\n  float mobility = 1.0 - smoothstep(0.8, 1.0, cooled);\\n  float forward = max(flowSpeed, 0.0) * (1.0 + 0.7 * rim * fan);\\n  particle.velocity = vec3(slope, 1.0, 0.0) * (forward * mobility);\\n  float thickness = mix(1.0, mix(0.55, 0.16, rim), smoothstep(0.0, 0.8, cooled));\\n  particle.scale = vec3(1.0, 1.0, thickness);\\n}\",\n          \"params\": [\n            {\"name\": \"flowSpeed\", \"type\": \"FLOAT\", \"default\": 2.0, \"label\": \"Feed Speed (+Y)\"},\n            {\"name\": \"feedTime\", \"type\": \"FLOAT\", \"default\": 0.8, \"label\": \"Time to Fork (s)\"},\n            {\"name\": \"fanSpread\", \"type\": \"FLOAT\", \"default\": 0.45, \"label\": \"Fan Spread\"},\n            {\"name\": \"coolingTime\", \"type\": \"FLOAT\", \"default\": 2.4, \"label\": \"Core Setting Time (s)\"}\n          ]\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 1,
+  "elapsed_seconds": 50.2706880569458,
+  "applied_to_scene": false
+}

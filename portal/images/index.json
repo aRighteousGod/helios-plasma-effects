@@ -1,0 +1,595 @@
+{
+  "source": "D:\\ESIR\\renders\\helios-youtube-hq64-r1\\master\\HELIOS - Plasma Effects for Factorio - 4K60.mp4",
+  "source_sha256": "ece3516890fb29ca41d6c7e90df0883d7015cf128b3c732f43232343da625ee9",
+  "source_canvas": [
+    3840,
+    2160
+  ],
+  "source_fps": 60,
+  "crop": [
+    2700,
+    2160,
+    570,
+    0
+  ],
+  "max_bytes_exclusive": 10000000,
+  "playback": "Real time, once through the settled scar",
+  "films": [
+    {
+      "family": "captive-sun",
+      "title": "The Captive Sun",
+      "explosion": "Coronal Rain",
+      "file": "captive-sun.webp",
+      "bytes": 9997202,
+      "sha256": "28182fb8512ee100a0ca133111c32df0c422acc77ecc6dd7b5bb22c719139e9b",
+      "dimensions": [
+        1320,
+        1056
+      ],
+      "frames": 257,
+      "duration_ms": 10900,
+      "source_range_frames": [
+        287,
+        941
+      ],
+      "quality": {
+        "flight": 75,
+        "arrival": 88,
+        "blast": 82,
+        "particles": 80,
+        "scar": 80
+      },
+      "settled_still_quality": 80,
+      "cut_ms": {
+        "flight": 0,
+        "arrival": 2300,
+        "blast": 2567,
+        "particles": 3634,
+        "scar": 4934
+      },
+      "checked": {
+        "launch": {
+          "frame": 287,
+          "source_time_seconds": 4.783,
+          "mae": 1.992,
+          "psnr_db": 39.03
+        },
+        "flight": {
+          "frame": 355,
+          "source_time_seconds": 5.917,
+          "mae": 1.83,
+          "psnr_db": 40.28,
+          "orb_color_retained": 0.999
+        },
+        "arrival": {
+          "frame": 440,
+          "source_time_seconds": 7.333,
+          "mae": 1.655,
+          "psnr_db": 41.45
+        },
+        "blast": {
+          "frame": 473,
+          "source_time_seconds": 7.883,
+          "mae": 2.229,
+          "psnr_db": 38.43
+        },
+        "particles": {
+          "frame": 543,
+          "source_time_seconds": 9.05,
+          "mae": 2.968,
+          "psnr_db": 35.56
+        },
+        "cooling": {
+          "frame": 628,
+          "source_time_seconds": 10.467,
+          "mae": 2.53,
+          "psnr_db": 36.87
+        },
+        "before_handoff": {
+          "frame": 919,
+          "source_time_seconds": 15.317,
+          "mae": 3.013,
+          "psnr_db": 34.64
+        },
+        "handoff": {
+          "frame": 921,
+          "source_time_seconds": 15.35,
+          "mae": 3.013,
+          "psnr_db": 34.64
+        },
+        "after_handoff": {
+          "frame": 923,
+          "source_time_seconds": 15.383,
+          "mae": 3.006,
+          "psnr_db": 34.66
+        },
+        "settled": {
+          "frame": 937,
+          "source_time_seconds": 15.617,
+          "mae": 2.067,
+          "psnr_db": 39.47
+        }
+      }
+    },
+    {
+      "family": "eclipse-engine",
+      "title": "The Eclipse Engine",
+      "explosion": "Occultation",
+      "file": "eclipse-engine.webp",
+      "bytes": 9993904,
+      "sha256": "e5f6b752782d0216c897d6889bcad010109efbe5a14d79619ddfc4a69c60af7c",
+      "dimensions": [
+        960,
+        768
+      ],
+      "frames": 258,
+      "duration_ms": 10900,
+      "source_range_frames": [
+        1084,
+        1738
+      ],
+      "quality": {
+        "flight": 73,
+        "arrival": 81,
+        "blast": 79,
+        "particles": 79,
+        "scar": 77
+      },
+      "settled_still_quality": 81,
+      "cut_ms": {
+        "flight": 0,
+        "arrival": 2300,
+        "blast": 2566,
+        "particles": 3633,
+        "scar": 4933
+      },
+      "checked": {
+        "launch": {
+          "frame": 1084,
+          "source_time_seconds": 18.067,
+          "mae": 3.075,
+          "psnr_db": 35.74
+        },
+        "flight": {
+          "frame": 1152,
+          "source_time_seconds": 19.2,
+          "mae": 3.32,
+          "psnr_db": 35.35,
+          "orb_color_retained": 0.962
+        },
+        "arrival": {
+          "frame": 1237,
+          "source_time_seconds": 20.617,
+          "mae": 3.617,
+          "psnr_db": 34.74
+        },
+        "blast": {
+          "frame": 1270,
+          "source_time_seconds": 21.167,
+          "mae": 4.059,
+          "psnr_db": 33.62
+        },
+        "particles": {
+          "frame": 1340,
+          "source_time_seconds": 22.333,
+          "mae": 4.114,
+          "psnr_db": 33.19
+        },
+        "cooling": {
+          "frame": 1425,
+          "source_time_seconds": 23.75,
+          "mae": 4.206,
+          "psnr_db": 33.38
+        },
+        "before_handoff": {
+          "frame": 1716,
+          "source_time_seconds": 28.6,
+          "mae": 4.2,
+          "psnr_db": 33.42
+        },
+        "handoff": {
+          "frame": 1718,
+          "source_time_seconds": 28.633,
+          "mae": 4.192,
+          "psnr_db": 33.43
+        },
+        "after_handoff": {
+          "frame": 1720,
+          "source_time_seconds": 28.667,
+          "mae": 4.195,
+          "psnr_db": 33.43
+        },
+        "settled": {
+          "frame": 1734,
+          "source_time_seconds": 28.9,
+          "mae": 3.453,
+          "psnr_db": 35.07
+        }
+      }
+    },
+    {
+      "family": "shear-star",
+      "title": "The Shear Star",
+      "explosion": "The Breaking Wheel",
+      "file": "shear-star.webp",
+      "bytes": 9996882,
+      "sha256": "ffc4d2a4fee1a14cf8f380d32e0083a1960df0375e2c8484821f5edea11c2aa2",
+      "dimensions": [
+        880,
+        704
+      ],
+      "frames": 257,
+      "duration_ms": 10900,
+      "source_range_frames": [
+        1881,
+        2535
+      ],
+      "quality": {
+        "flight": 71,
+        "arrival": 88,
+        "blast": 77,
+        "particles": 77,
+        "scar": 75
+      },
+      "settled_still_quality": 85,
+      "cut_ms": {
+        "flight": 0,
+        "arrival": 2300,
+        "blast": 2567,
+        "particles": 3633,
+        "scar": 4933
+      },
+      "checked": {
+        "launch": {
+          "frame": 1881,
+          "source_time_seconds": 31.35,
+          "mae": 3.188,
+          "psnr_db": 35.51
+        },
+        "flight": {
+          "frame": 1949,
+          "source_time_seconds": 32.483,
+          "mae": 3.202,
+          "psnr_db": 35.72,
+          "orb_color_retained": 0.981
+        },
+        "arrival": {
+          "frame": 2034,
+          "source_time_seconds": 33.9,
+          "mae": 2.113,
+          "psnr_db": 39.35
+        },
+        "blast": {
+          "frame": 2067,
+          "source_time_seconds": 34.45,
+          "mae": 4.259,
+          "psnr_db": 32.78
+        },
+        "particles": {
+          "frame": 2137,
+          "source_time_seconds": 35.617,
+          "mae": 4.788,
+          "psnr_db": 31.67
+        },
+        "cooling": {
+          "frame": 2222,
+          "source_time_seconds": 37.033,
+          "mae": 3.994,
+          "psnr_db": 33.7
+        },
+        "before_handoff": {
+          "frame": 2513,
+          "source_time_seconds": 41.883,
+          "mae": 4.097,
+          "psnr_db": 33.45
+        },
+        "handoff": {
+          "frame": 2515,
+          "source_time_seconds": 41.917,
+          "mae": 4.086,
+          "psnr_db": 33.48
+        },
+        "after_handoff": {
+          "frame": 2517,
+          "source_time_seconds": 41.95,
+          "mae": 4.092,
+          "psnr_db": 33.46
+        },
+        "settled": {
+          "frame": 2531,
+          "source_time_seconds": 42.183,
+          "mae": 2.518,
+          "psnr_db": 37.95
+        }
+      }
+    },
+    {
+      "family": "fractured-helios",
+      "title": "The Fractured Helios",
+      "explosion": "Threefold Rupture",
+      "file": "fractured-helios.webp",
+      "bytes": 9996006,
+      "sha256": "9f8dfa20b10d33288c901a249a4abf0146ceab650d7ce30853976f126d9b53e3",
+      "dimensions": [
+        1500,
+        1200
+      ],
+      "frames": 257,
+      "duration_ms": 10900,
+      "source_range_frames": [
+        2678,
+        3332
+      ],
+      "quality": {
+        "flight": 78,
+        "arrival": 88,
+        "blast": 85,
+        "particles": 85,
+        "scar": 83
+      },
+      "settled_still_quality": 89,
+      "cut_ms": {
+        "flight": 0,
+        "arrival": 2300,
+        "blast": 2567,
+        "particles": 3634,
+        "scar": 4934
+      },
+      "checked": {
+        "launch": {
+          "frame": 2678,
+          "source_time_seconds": 44.633,
+          "mae": 1.154,
+          "psnr_db": 42.44
+        },
+        "flight": {
+          "frame": 2746,
+          "source_time_seconds": 45.767,
+          "mae": 0.799,
+          "psnr_db": 46.04,
+          "orb_color_retained": 0.99
+        },
+        "arrival": {
+          "frame": 2831,
+          "source_time_seconds": 47.183,
+          "mae": 1.154,
+          "psnr_db": 43.52
+        },
+        "blast": {
+          "frame": 2864,
+          "source_time_seconds": 47.733,
+          "mae": 2.07,
+          "psnr_db": 38.23
+        },
+        "particles": {
+          "frame": 2934,
+          "source_time_seconds": 48.9,
+          "mae": 1.838,
+          "psnr_db": 39.2
+        },
+        "cooling": {
+          "frame": 3019,
+          "source_time_seconds": 50.317,
+          "mae": 1.735,
+          "psnr_db": 38.92
+        },
+        "before_handoff": {
+          "frame": 3310,
+          "source_time_seconds": 55.167,
+          "mae": 1.732,
+          "psnr_db": 39.07
+        },
+        "handoff": {
+          "frame": 3312,
+          "source_time_seconds": 55.2,
+          "mae": 1.725,
+          "psnr_db": 39.12
+        },
+        "after_handoff": {
+          "frame": 3314,
+          "source_time_seconds": 55.233,
+          "mae": 1.733,
+          "psnr_db": 39.05
+        },
+        "settled": {
+          "frame": 3328,
+          "source_time_seconds": 55.467,
+          "mae": 1.163,
+          "psnr_db": 43.64
+        }
+      }
+    },
+    {
+      "family": "cobalt-undertow",
+      "title": "Cobalt Undertow",
+      "explosion": "Tidal Rebound",
+      "file": "cobalt-undertow.webp",
+      "bytes": 9995298,
+      "sha256": "9d90e12adf38621c5623f30d8b30910582ee45275eaa68f39d271da967a8eabb",
+      "dimensions": [
+        920,
+        736
+      ],
+      "frames": 257,
+      "duration_ms": 10900,
+      "source_range_frames": [
+        3475,
+        4129
+      ],
+      "quality": {
+        "flight": 73,
+        "arrival": 88,
+        "blast": 79,
+        "particles": 79,
+        "scar": 78
+      },
+      "settled_still_quality": 78,
+      "cut_ms": {
+        "flight": 0,
+        "arrival": 2300,
+        "blast": 2566,
+        "particles": 3633,
+        "scar": 4933
+      },
+      "checked": {
+        "launch": {
+          "frame": 3475,
+          "source_time_seconds": 57.917,
+          "mae": 2.914,
+          "psnr_db": 36.28
+        },
+        "flight": {
+          "frame": 3543,
+          "source_time_seconds": 59.05,
+          "mae": 3.069,
+          "psnr_db": 36.01,
+          "orb_color_retained": 0.966
+        },
+        "arrival": {
+          "frame": 3628,
+          "source_time_seconds": 60.467,
+          "mae": 2.238,
+          "psnr_db": 38.67
+        },
+        "blast": {
+          "frame": 3661,
+          "source_time_seconds": 61.017,
+          "mae": 3.398,
+          "psnr_db": 34.75
+        },
+        "particles": {
+          "frame": 3731,
+          "source_time_seconds": 62.183,
+          "mae": 5.193,
+          "psnr_db": 30.61
+        },
+        "cooling": {
+          "frame": 3816,
+          "source_time_seconds": 63.6,
+          "mae": 3.948,
+          "psnr_db": 32.94
+        },
+        "before_handoff": {
+          "frame": 4107,
+          "source_time_seconds": 68.45,
+          "mae": 4.832,
+          "psnr_db": 30.93
+        },
+        "handoff": {
+          "frame": 4109,
+          "source_time_seconds": 68.483,
+          "mae": 4.826,
+          "psnr_db": 30.93
+        },
+        "after_handoff": {
+          "frame": 4111,
+          "source_time_seconds": 68.517,
+          "mae": 4.852,
+          "psnr_db": 30.89
+        },
+        "settled": {
+          "frame": 4125,
+          "source_time_seconds": 68.75,
+          "mae": 3.007,
+          "psnr_db": 36.17
+        }
+      }
+    },
+    {
+      "family": "viridian-thorn",
+      "title": "Viridian Thorn",
+      "explosion": "Auroral Bloom",
+      "file": "viridian-thorn.webp",
+      "bytes": 9998944,
+      "sha256": "ce2e40bfd21f49a7407c3965d370d25ecc7e9ecfb5bab052729e6d5b1a50d38e",
+      "dimensions": [
+        840,
+        672
+      ],
+      "frames": 257,
+      "duration_ms": 10900,
+      "source_range_frames": [
+        4272,
+        4926
+      ],
+      "quality": {
+        "flight": 63,
+        "arrival": 75,
+        "blast": 71,
+        "particles": 70,
+        "scar": 72
+      },
+      "settled_still_quality": 74,
+      "cut_ms": {
+        "flight": 0,
+        "arrival": 2300,
+        "blast": 2567,
+        "particles": 3633,
+        "scar": 4933
+      },
+      "checked": {
+        "launch": {
+          "frame": 4272,
+          "source_time_seconds": 71.2,
+          "mae": 4.598,
+          "psnr_db": 32.37
+        },
+        "flight": {
+          "frame": 4340,
+          "source_time_seconds": 72.333,
+          "mae": 4.785,
+          "psnr_db": 32.33,
+          "orb_color_retained": 0.971
+        },
+        "arrival": {
+          "frame": 4425,
+          "source_time_seconds": 73.75,
+          "mae": 5.169,
+          "psnr_db": 31.67
+        },
+        "blast": {
+          "frame": 4458,
+          "source_time_seconds": 74.3,
+          "mae": 5.814,
+          "psnr_db": 30.53
+        },
+        "particles": {
+          "frame": 4528,
+          "source_time_seconds": 75.467,
+          "mae": 6.011,
+          "psnr_db": 30.24
+        },
+        "cooling": {
+          "frame": 4613,
+          "source_time_seconds": 76.883,
+          "mae": 5.505,
+          "psnr_db": 31.1
+        },
+        "before_handoff": {
+          "frame": 4904,
+          "source_time_seconds": 81.733,
+          "mae": 5.712,
+          "psnr_db": 30.65
+        },
+        "handoff": {
+          "frame": 4906,
+          "source_time_seconds": 81.767,
+          "mae": 5.707,
+          "psnr_db": 30.66
+        },
+        "after_handoff": {
+          "frame": 4908,
+          "source_time_seconds": 81.8,
+          "mae": 5.707,
+          "psnr_db": 30.66
+        },
+        "settled": {
+          "frame": 4922,
+          "source_time_seconds": 82.033,
+          "mae": 5.068,
+          "psnr_db": 31.79
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "prompt": "Review a generic six-way top-down impact study on dark ochre soil. Thin violet and blue light lobes lose saturation against brown; unlit grit is difficult to read at wide zoom. Compare a falling shower, open crescent, broken wheel, tripartite fault, receding tide, and fan. How can the fixed light and native dust keep separate color/value and silhouette identities? Give an nxQuestion study with concise advice in comments.",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "type": "SCRIPT",
+        "name": "Generic particle consultation",
+        "glsl": "particle.velocity *= 1.0;\n"
+      }
+    ]
+  },
+  "conversation": [],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796606753.2707195
+}

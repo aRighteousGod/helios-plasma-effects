@@ -1,0 +1,70 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  float dt = max(doc.delta, 0.00001);\n  float radius = max(sheetRadius, 0.0001);\n  float duration = max(spreadTime, 0.0001);\n  float reach = sqrt(math.random(particle.id));\n  vec2 offset = particle.position.xy - sheetCenter.xy;\n  float r = length(offset);\n  vec2 dir;\n  if (r > 0.000001) {\n    dir = offset / r;\n  } else {\n    float angle = 6.2831853 * math.random(particle.id ^ 7919);\n    dir = vec2(cos(angle), sin(angle));\n  }\n\n  // Nearby rays share a contour, so the long side stays continuous across each rim fragment.\n  float contour = dir.x * (0.65 + 0.70 * dir.y);\n  float outer = radius * reach * (1.0 + clamp(rimAsymmetry, 0.0, 0.8) * contour);\n  float speed = 0.0;\n  float heat = 0.0;\n  if (particle.born || particle.age < duration) {\n    particle.smoke = 0.0;\n  }\n  if (particle.age < duration) {\n    speed = clamp((outer - r) / dt, -outer / duration, outer / duration);\n  } else {\n    // Reserve smoke for the deposit decision: 0 undecided, 1 rim, -1 pool. Rim particles stop exactly where the spread left them.\n    if (particle.smoke == 0.0) {\n      float arc = sin(8.0 * dir.x + 3.0 * dir.y) + 0.5 * sin(9.0 * dir.y - 2.0 * dir.x);\n      particle.smoke = (reach > 0.9 && arc > 0.0) ? 1.0 : -1.0;\n    }\n    if (particle.smoke < 0.0) {\n      float tau = max(retractTime, 0.0001);\n      float target = min(outer, clamp(poolRadius, 0.0, radius) * reach);\n      float late = smoothstep(0.65, 0.95, reach);\n      float pullAge = particle.age - duration - late * tau;\n      if (pullAge >= 0.0 && outer > target) {\n        float blend = 1.0 - exp(-dt / tau);\n        speed = (target - r) * blend / dt;\n        // The outer mobile sheet returns last. Its heat peaks near the pool and fades after settling.\n        float progress = clamp((outer - r) / max(outer - target, 0.00001), 0.0, 1.0);\n        heat = late * smoothstep(0.35, 0.90, progress) * (1.0 - smoothstep(3.0, 6.0, pullAge / tau));\n      }\n    }\n  }\n  particle.velocity = vec3(dir * speed, 0.0);\n  // Linear grayscale heat for the material's emission strength: black is cold, white is hottest.\n  particle.color = vec3(heat);\n}",
+            "name": "Spread, Deposit and Retract",
+            "params": [
+              {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "label": "Sheet Centre (XY)",
+                "name": "sheetCenter",
+                "type": "VEC"
+              },
+              {
+                "default": 1.0,
+                "label": "Sheet Radius",
+                "name": "sheetRadius",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.4,
+                "label": "Spread Time (s)",
+                "name": "spreadTime",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.3,
+                "label": "Rim Asymmetry",
+                "name": "rimAsymmetry",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.22,
+                "label": "Pool Radius",
+                "name": "poolRadius",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.3,
+                "label": "Retraction Time Constant (s)",
+                "name": "retractTime",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Sheet and Pool",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Sheet and Pool\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Spread, Deposit and Retract\",\n          \"glsl\": \"void main() {\\n  float dt = max(doc.delta, 0.00001);\\n  float radius = max(sheetRadius, 0.0001);\\n  float duration = max(spreadTime, 0.0001);\\n  float reach = sqrt(math.random(particle.id));\\n  vec2 offset = particle.position.xy - sheetCenter.xy;\\n  float r = length(offset);\\n  vec2 dir;\\n  if (r > 0.000001) {\\n    dir = offset / r;\\n  } else {\\n    float angle = 6.2831853 * math.random(particle.id ^ 7919);\\n    dir = vec2(cos(angle), sin(angle));\\n  }\\n\\n  // Nearby rays share a contour, so the long side stays continuous across each rim fragment.\\n  float contour = dir.x * (0.65 + 0.70 * dir.y);\\n  float outer = radius * reach * (1.0 + clamp(rimAsymmetry, 0.0, 0.8) * contour);\\n  float speed = 0.0;\\n  float heat = 0.0;\\n  if (particle.born || particle.age < duration) {\\n    particle.smoke = 0.0;\\n  }\\n  if (particle.age < duration) {\\n    speed = clamp((outer - r) / dt, -outer / duration, outer / duration);\\n  } else {\\n    // Reserve smoke for the deposit decision: 0 undecided, 1 rim, -1 pool. Rim particles stop exactly where the spread left them.\\n    if (particle.smoke == 0.0) {\\n      float arc = sin(8.0 * dir.x + 3.0 * dir.y) + 0.5 * sin(9.0 * dir.y - 2.0 * dir.x);\\n      particle.smoke = (reach > 0.9 && arc > 0.0) ? 1.0 : -1.0;\\n    }\\n    if (particle.smoke < 0.0) {\\n      float tau = max(retractTime, 0.0001);\\n      float target = min(outer, clamp(poolRadius, 0.0, radius) * reach);\\n      float late = smoothstep(0.65, 0.95, reach);\\n      float pullAge = particle.age - duration - late * tau;\\n      if (pullAge >= 0.0 && outer > target) {\\n        float blend = 1.0 - exp(-dt / tau);\\n        speed = (target - r) * blend / dt;\\n        // The outer mobile sheet returns last. Its heat peaks near the pool and fades after settling.\\n        float progress = clamp((outer - r) / max(outer - target, 0.00001), 0.0, 1.0);\\n        heat = late * smoothstep(0.35, 0.90, progress) * (1.0 - smoothstep(3.0, 6.0, pullAge / tau));\\n      }\\n    }\\n  }\\n  particle.velocity = vec3(dir * speed, 0.0);\\n  // Linear grayscale heat for the material's emission strength: black is cold, white is hottest.\\n  particle.color = vec3(heat);\\n}\",\n          \"params\": [\n            {\"name\": \"sheetCenter\", \"type\": \"VEC\", \"default\": [0.0, 0.0, 0.0], \"label\": \"Sheet Centre (XY)\"},\n            {\"name\": \"sheetRadius\", \"type\": \"FLOAT\", \"default\": 1.0, \"label\": \"Sheet Radius\"},\n            {\"name\": \"spreadTime\", \"type\": \"FLOAT\", \"default\": 0.4, \"label\": \"Spread Time (s)\"},\n            {\"name\": \"rimAsymmetry\", \"type\": \"FLOAT\", \"default\": 0.3, \"label\": \"Rim Asymmetry\"},\n            {\"name\": \"poolRadius\", \"type\": \"FLOAT\", \"default\": 0.22, \"label\": \"Pool Radius\"},\n            {\"name\": \"retractTime\", \"type\": \"FLOAT\", \"default\": 0.3, \"label\": \"Retraction Time Constant (s)\"}\n          ]\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 2,
+  "elapsed_seconds": 52.0598361492157,
+  "applied_to_scene": false
+}

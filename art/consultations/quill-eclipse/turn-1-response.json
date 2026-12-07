@@ -1,0 +1,52 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  // Use particles on a sphere. From Blender's front view (-Y), the filament\n  // enters at the left rim, crosses the shadowed face, then passes behind it.\n  vec3 p = particle.position - sphereCenter;\n  float omega = 6.2831853 / max(sweepPeriod, 0.1);\n  float phase = omega * doc.time;\n  vec2 heading = vec2(-cos(phase), -sin(phase));\n\n  // Let the surface particles orbit Z at a quarter of the filament speed.\n  // Each particle briefly catches the light as the faster filament overtakes it.\n  // Aim velocity along one orbital chord. The engine takes the position step.\n  float dt = doc.delta;\n  if (dt > 0.0) {\n    float stepAngle = 0.25 * omega * dt;\n    vec2 tangent = vec2(-p.y, p.x);\n    vec2 chord = (cos(stepAngle) - 1.0) * p.xy + sin(stepAngle) * tangent;\n    particle.velocity = vec3(chord / dt, 0.0);\n  }\n\n  // In top view the filament is a ray from the axis. On the sphere that\n  // selects a single pole-to-pole arc. A full line would make a second stripe.\n  float along = max(dot(p.xy, heading), 0.0);\n  float dist = length(p.xy - along * heading);\n  float w = max(coreWidth, 0.0001);\n  float ends = smoothstep(w, 4.0 * w, length(p.xy));\n  float core = ends * (1.0 - smoothstep(0.25 * w, w, dist));\n  float halo = ends * (1.0 - smoothstep(w, 3.0 * w, dist));\n\n  // Leave a dim ember rim around the dark face. The amber spill ends three\n  // widths from the arc, so each patch returns to its base color after passage.\n  float facing = clamp(-p.y / max(length(p), 0.0001), 0.0, 1.0);\n  float rim = 1.0 - facing;\n  vec3 base = mix(vec3(0.022, 0.004, 0.002), vec3(0.30, 0.041, 0.006), rim * rim);\n  vec3 lit = mix(base, vec3(0.95, 0.20, 0.015), 0.72 * halo);\n  particle.color = mix(lit, vec3(1.0, 0.91, 0.65), core);\n}",
+            "name": "Orbit and Surface Glow",
+            "params": [
+              {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "label": "Sphere Center",
+                "name": "sphereCenter",
+                "type": "VEC"
+              },
+              {
+                "default": 6.0,
+                "label": "Seconds per Sweep",
+                "name": "sweepPeriod",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.035,
+                "label": "Filament Half-Width",
+                "name": "coreWidth",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Sweeping Filament",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Sweeping Filament\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Orbit and Surface Glow\",\n          \"params\": [\n            {\"name\": \"sphereCenter\", \"type\": \"VEC\", \"default\": [0.0, 0.0, 0.0], \"label\": \"Sphere Center\"},\n            {\"name\": \"sweepPeriod\", \"type\": \"FLOAT\", \"default\": 6.0, \"label\": \"Seconds per Sweep\"},\n            {\"name\": \"coreWidth\", \"type\": \"FLOAT\", \"default\": 0.035, \"label\": \"Filament Half-Width\"}\n          ],\n          \"glsl\": \"void main() {\\n  // Use particles on a sphere. From Blender's front view (-Y), the filament\\n  // enters at the left rim, crosses the shadowed face, then passes behind it.\\n  vec3 p = particle.position - sphereCenter;\\n  float omega = 6.2831853 / max(sweepPeriod, 0.1);\\n  float phase = omega * doc.time;\\n  vec2 heading = vec2(-cos(phase), -sin(phase));\\n\\n  // Let the surface particles orbit Z at a quarter of the filament speed.\\n  // Each particle briefly catches the light as the faster filament overtakes it.\\n  // Aim velocity along one orbital chord. The engine takes the position step.\\n  float dt = doc.delta;\\n  if (dt > 0.0) {\\n    float stepAngle = 0.25 * omega * dt;\\n    vec2 tangent = vec2(-p.y, p.x);\\n    vec2 chord = (cos(stepAngle) - 1.0) * p.xy + sin(stepAngle) * tangent;\\n    particle.velocity = vec3(chord / dt, 0.0);\\n  }\\n\\n  // In top view the filament is a ray from the axis. On the sphere that\\n  // selects a single pole-to-pole arc. A full line would make a second stripe.\\n  float along = max(dot(p.xy, heading), 0.0);\\n  float dist = length(p.xy - along * heading);\\n  float w = max(coreWidth, 0.0001);\\n  float ends = smoothstep(w, 4.0 * w, length(p.xy));\\n  float core = ends * (1.0 - smoothstep(0.25 * w, w, dist));\\n  float halo = ends * (1.0 - smoothstep(w, 3.0 * w, dist));\\n\\n  // Leave a dim ember rim around the dark face. The amber spill ends three\\n  // widths from the arc, so each patch returns to its base color after passage.\\n  float facing = clamp(-p.y / max(length(p), 0.0001), 0.0, 1.0);\\n  float rim = 1.0 - facing;\\n  vec3 base = mix(vec3(0.022, 0.004, 0.002), vec3(0.30, 0.041, 0.006), rim * rim);\\n  vec3 lit = mix(base, vec3(0.95, 0.20, 0.015), 0.72 * halo);\\n  particle.color = mix(lit, vec3(1.0, 0.91, 0.65), core);\\n}\"\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 1,
+  "elapsed_seconds": 65.83010053634644,
+  "applied_to_scene": false
+}

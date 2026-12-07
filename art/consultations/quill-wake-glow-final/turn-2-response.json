@@ -1,0 +1,60 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  // Wake particles are born at the orb centre. The rim spins in XY about world Z.\n  // The particle material reads color as emission RGB and smoke as opacity.\n  float radius = max(rimRadius, 0.0);\n  if (particle.born) {\n    float interval = max(clusterInterval, 0.25);\n    float cycle = floor(doc.time / interval);\n    float phase = fract(doc.time / interval);\n    float burstStart = 0.15 + 0.55 * math.random(int(cycle));\n    float burstWidth = min(0.12 / interval, 0.20);\n    // Nearby births share one short burst. Reserve some births for the unbroken thread.\n    bool knot = phase >= burstStart && phase < burstStart + burstWidth && particle.random < 0.65;\n    float jitter = 2.0 * particle.random - 1.0;\n    // The same birth sample sets release angle and outward speed. Its two extremes form the edges of the fan.\n    // Cache distance from the middle of that range: temperature is 0 for thread, 1 for cluster centre, 2 for edge.\n    particle.temperature = knot ? 1.0 + abs(2.0 * particle.random / 0.65 - 1.0) : 0.0;\n    float releaseTime = knot ? (cycle + burstStart) * interval : doc.time;\n    float angle = 6.2831853 * spinRate * releaseTime;\n    if (knot) angle += 0.07 * jitter;\n    vec3 rim = vec3(cos(angle), sin(angle), 0.0);\n    vec3 tangent = vec3(-rim.y, rim.x, 0.0) * sign(spinRate);\n    particle.position = particle.position + 1.02 * radius * rim;\n    particle.velocity = knot ? radius * ((0.65 + 0.20 * jitter) * rim + 0.24 * tangent + vec3(0.0, 0.0, 0.18 * jitter)) : radius * 0.08 * tangent;\n    particle.life = knot ? 0.48 : 0.80;\n  }\n  bool isKnot = particle.temperature > 0.5;\n  float duration = isKnot ? 0.48 : 0.80;\n  float t = clamp(particle.age / duration, 0.0, 1.0);\n  float tail = 1.0 - smoothstep(0.12, 1.0, t);\n  float coverage = clamp(wakeCoverage, 0.0, 1.0);\n  float emission = max(glowLevel, 0.0);\n  particle.scale = vec3((isKnot ? 0.70 : 0.38) * mix(0.45, 1.0, tail));\n  if (isKnot) {\n    float edge = clamp(particle.temperature - 1.0, 0.0, 1.0);\n    // Hold the central flecks hot for the first quarter of their 0.48 s life. As they cool, the bright region contracts inward.\n    float heat = 1.0 - smoothstep(0.25, 0.85, t);\n    float coreWidth = mix(0.18, 0.70, heat);\n    float core = 1.0 - smoothstep(0.15 * coreWidth, coreWidth, edge);\n    vec3 ember = vec3(0.012, 0.020, 0.030);\n    vec3 hot = vec3(0.46, 0.62, 0.70);\n    particle.color = emission * mix(ember, hot, core * heat);\n    // Hold coverage through the first half so the hot centre reads against its dark fringe. Fade to zero by 90% and leave the last pose transparent.\n    particle.smoke = 0.55 * coverage * (1.0 - smoothstep(0.50, 0.90, t));\n  } else {\n    particle.color = vec3(0.16, 0.58, 0.72) * emission;\n    particle.smoke = coverage * tail;\n  }\n}",
+            "name": "Thread and Rim Clusters",
+            "params": [
+              {
+                "default": 0.5,
+                "label": "Orb Rim Radius",
+                "name": "rimRadius",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.7,
+                "label": "Spin (Turns per Second)",
+                "name": "spinRate",
+                "type": "FLOAT"
+              },
+              {
+                "default": 1.4,
+                "label": "Mean Cluster Interval (s)",
+                "name": "clusterInterval",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.8,
+                "label": "Emission Strength",
+                "name": "glowLevel",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.65,
+                "label": "Coverage",
+                "name": "wakeCoverage",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Orb Wake",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Orb Wake\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Thread and Rim Clusters\",\n          \"glsl\": \"void main() {\\n  // Wake particles are born at the orb centre. The rim spins in XY about world Z.\\n  // The particle material reads color as emission RGB and smoke as opacity.\\n  float radius = max(rimRadius, 0.0);\\n  if (particle.born) {\\n    float interval = max(clusterInterval, 0.25);\\n    float cycle = floor(doc.time / interval);\\n    float phase = fract(doc.time / interval);\\n    float burstStart = 0.15 + 0.55 * math.random(int(cycle));\\n    float burstWidth = min(0.12 / interval, 0.20);\\n    // Nearby births share one short burst. Reserve some births for the unbroken thread.\\n    bool knot = phase >= burstStart && phase < burstStart + burstWidth && particle.random < 0.65;\\n    float jitter = 2.0 * particle.random - 1.0;\\n    // The same birth sample sets release angle and outward speed. Its two extremes form the edges of the fan.\\n    // Cache distance from the middle of that range: temperature is 0 for thread, 1 for cluster centre, 2 for edge.\\n    particle.temperature = knot ? 1.0 + abs(2.0 * particle.random / 0.65 - 1.0) : 0.0;\\n    float releaseTime = knot ? (cycle + burstStart) * interval : doc.time;\\n    float angle = 6.2831853 * spinRate * releaseTime;\\n    if (knot) angle += 0.07 * jitter;\\n    vec3 rim = vec3(cos(angle), sin(angle), 0.0);\\n    vec3 tangent = vec3(-rim.y, rim.x, 0.0) * sign(spinRate);\\n    particle.position = particle.position + 1.02 * radius * rim;\\n    particle.velocity = knot ? radius * ((0.65 + 0.20 * jitter) * rim + 0.24 * tangent + vec3(0.0, 0.0, 0.18 * jitter)) : radius * 0.08 * tangent;\\n    particle.life = knot ? 0.48 : 0.80;\\n  }\\n  bool isKnot = particle.temperature > 0.5;\\n  float duration = isKnot ? 0.48 : 0.80;\\n  float t = clamp(particle.age / duration, 0.0, 1.0);\\n  float tail = 1.0 - smoothstep(0.12, 1.0, t);\\n  float coverage = clamp(wakeCoverage, 0.0, 1.0);\\n  float emission = max(glowLevel, 0.0);\\n  particle.scale = vec3((isKnot ? 0.70 : 0.38) * mix(0.45, 1.0, tail));\\n  if (isKnot) {\\n    float edge = clamp(particle.temperature - 1.0, 0.0, 1.0);\\n    // Hold the central flecks hot for the first quarter of their 0.48 s life. As they cool, the bright region contracts inward.\\n    float heat = 1.0 - smoothstep(0.25, 0.85, t);\\n    float coreWidth = mix(0.18, 0.70, heat);\\n    float core = 1.0 - smoothstep(0.15 * coreWidth, coreWidth, edge);\\n    vec3 ember = vec3(0.012, 0.020, 0.030);\\n    vec3 hot = vec3(0.46, 0.62, 0.70);\\n    particle.color = emission * mix(ember, hot, core * heat);\\n    // Hold coverage through the first half so the hot centre reads against its dark fringe. Fade to zero by 90% and leave the last pose transparent.\\n    particle.smoke = 0.55 * coverage * (1.0 - smoothstep(0.50, 0.90, t));\\n  } else {\\n    particle.color = vec3(0.16, 0.58, 0.72) * emission;\\n    particle.smoke = coverage * tail;\\n  }\\n}\",\n          \"params\": [\n            {\"name\":\"rimRadius\",\"type\":\"FLOAT\",\"default\":0.5,\"label\":\"Orb Rim Radius\"},\n            {\"name\":\"spinRate\",\"type\":\"FLOAT\",\"default\":0.7,\"label\":\"Spin (Turns per Second)\"},\n            {\"name\":\"clusterInterval\",\"type\":\"FLOAT\",\"default\":1.4,\"label\":\"Mean Cluster Interval (s)\"},\n            {\"name\":\"glowLevel\",\"type\":\"FLOAT\",\"default\":0.8,\"label\":\"Emission Strength\"},\n            {\"name\":\"wakeCoverage\",\"type\":\"FLOAT\",\"default\":0.65,\"label\":\"Coverage\"}\n          ]\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 2,
+  "elapsed_seconds": 32.054221630096436,
+  "applied_to_scene": false
+}

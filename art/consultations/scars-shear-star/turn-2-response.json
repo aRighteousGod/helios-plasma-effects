@@ -1,0 +1,66 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  // Reserve this birth color for chips. Smoke stores the role after their color starts changing:\n  // 0 = contact armed, 1 = contact latched, 0.5 = sliding or spent chip.\n  vec3 hotColor = vec3(1.0, 0.62, 0.26);\n  bool chipBirth = particle.born && particle.life > 0.0 && all(lessThan(abs(particle.color - hotColor), vec3(0.0021)));\n  if (chipBirth) particle.smoke = 0.5;\n  if (chipBirth || particle.smoke == 0.5) {\n    float duration = min(max(chipSkidSeconds, 0.001), max(particle.life, 0.001));\n    float remaining = max(duration - particle.age, 0.0);\n    float nextRemaining = max(remaining - doc.delta, 0.0);\n    // Scale the current tangent velocity by the remaining-time ratio for a linear slowdown.\n    vec2 slide = particle.velocity.xy * (nextRemaining / max(remaining, 0.000001));\n    float heat = nextRemaining / duration;\n    if (dot(slide, slide) < 0.00000001) {\n      slide = vec2(0.0);\n      heat = 0.0;\n    }\n    particle.velocity = vec3(slide, 0.0);\n    particle.temperature = heat;\n    // Red carries normalized heat for the material. Green and blue fade faster for an ember tint.\n    particle.color = vec3(heat, hotColor.g * heat * heat, hotColor.b * heat * heat * heat);\n    return;\n  }\n\n  float r = max(particle.radius, 0.0001);\n  float gap = particle.position.z - r - surfaceZ;\n  if (particle.born || abs(gap) > 0.5 * r) particle.smoke = 0.0;\n  vec3 v = particle.velocity;\n  float tangentSq = dot(v.xy, v.xy);\n  if (particle.smoke > 0.5 || gap < -0.5 * r || v.z > 0.0) return;\n  if (tangentSq < 0.000001 || 4.0 * v.z * v.z > tangentSq) return;\n  if (gap > 0.05 * r && gap + v.z * doc.delta > 0.0) return;\n  particle.smoke = 1.0;\n\n  float hitTime = v.z < -0.000001 ? clamp(gap / -v.z, 0.0, doc.delta) : 0.0;\n  vec2 p = particle.position.xy + hitTime * v.xy;\n  vec2 dir = v.xy * inversesqrt(tangentSq);\n  float spacing = max(skidLength, 0.001) / 7.0;\n  float bead = 0.72 * spacing;\n  float turn = radians(clamp(hookDegrees, -150.0, 150.0)) / 3.0;\n  vec2 rot = vec2(cos(turn), sin(turn));\n  float lifeSeconds = max(markSeconds, 0.01);\n  for (int i = 0; i < 7; ++i) {\n    emitter[particle.emitter].create(vec3(p, surfaceZ - 0.25 * bead), vec3(0.0), vec3(0.23, 0.12, 0.055), bead, lifeSeconds, 0, 0);\n    if (i >= 4) dir = rot.x * dir + rot.y * vec2(-dir.y, dir.x);\n    p += spacing * dir;\n  }\n  // Only the chip inherits speed, directed along the final segment of the hook.\n  float chip = 1.4 * bead;\n  float launchSpeed = sqrt(tangentSq) * clamp(chipCarry, 0.0, 1.0);\n  emitter[particle.emitter].create(vec3(p, surfaceZ + 0.65 * chip), vec3(dir * launchSpeed, 0.0), hotColor, chip, lifeSeconds, 0, 0);\n}",
+            "name": "Hooked Skid and Leading Chip",
+            "params": [
+              {
+                "default": 0.0,
+                "label": "Contact Plane Z",
+                "name": "surfaceZ",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.2,
+                "label": "Skid Length",
+                "name": "skidLength",
+                "type": "FLOAT"
+              },
+              {
+                "default": 85.0,
+                "label": "Signed Hook Angle (Degrees)",
+                "name": "hookDegrees",
+                "type": "FLOAT"
+              },
+              {
+                "default": 2.0,
+                "label": "Mark Lifetime (Seconds)",
+                "name": "markSeconds",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.35,
+                "label": "Chip Speed Retained (0\u20131)",
+                "name": "chipCarry",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.4,
+                "label": "Chip Skid Duration (Seconds)",
+                "name": "chipSkidSeconds",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Contact Marks",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Contact Marks\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Hooked Skid and Leading Chip\",\n          \"glsl\": \"void main() {\\n  // Reserve this birth color for chips. Smoke stores the role after their color starts changing:\\n  // 0 = contact armed, 1 = contact latched, 0.5 = sliding or spent chip.\\n  vec3 hotColor = vec3(1.0, 0.62, 0.26);\\n  bool chipBirth = particle.born && particle.life > 0.0 && all(lessThan(abs(particle.color - hotColor), vec3(0.0021)));\\n  if (chipBirth) particle.smoke = 0.5;\\n  if (chipBirth || particle.smoke == 0.5) {\\n    float duration = min(max(chipSkidSeconds, 0.001), max(particle.life, 0.001));\\n    float remaining = max(duration - particle.age, 0.0);\\n    float nextRemaining = max(remaining - doc.delta, 0.0);\\n    // Scale the current tangent velocity by the remaining-time ratio for a linear slowdown.\\n    vec2 slide = particle.velocity.xy * (nextRemaining / max(remaining, 0.000001));\\n    float heat = nextRemaining / duration;\\n    if (dot(slide, slide) < 0.00000001) {\\n      slide = vec2(0.0);\\n      heat = 0.0;\\n    }\\n    particle.velocity = vec3(slide, 0.0);\\n    particle.temperature = heat;\\n    // Red carries normalized heat for the material. Green and blue fade faster for an ember tint.\\n    particle.color = vec3(heat, hotColor.g * heat * heat, hotColor.b * heat * heat * heat);\\n    return;\\n  }\\n\\n  float r = max(particle.radius, 0.0001);\\n  float gap = particle.position.z - r - surfaceZ;\\n  if (particle.born || abs(gap) > 0.5 * r) particle.smoke = 0.0;\\n  vec3 v = particle.velocity;\\n  float tangentSq = dot(v.xy, v.xy);\\n  if (particle.smoke > 0.5 || gap < -0.5 * r || v.z > 0.0) return;\\n  if (tangentSq < 0.000001 || 4.0 * v.z * v.z > tangentSq) return;\\n  if (gap > 0.05 * r && gap + v.z * doc.delta > 0.0) return;\\n  particle.smoke = 1.0;\\n\\n  float hitTime = v.z < -0.000001 ? clamp(gap / -v.z, 0.0, doc.delta) : 0.0;\\n  vec2 p = particle.position.xy + hitTime * v.xy;\\n  vec2 dir = v.xy * inversesqrt(tangentSq);\\n  float spacing = max(skidLength, 0.001) / 7.0;\\n  float bead = 0.72 * spacing;\\n  float turn = radians(clamp(hookDegrees, -150.0, 150.0)) / 3.0;\\n  vec2 rot = vec2(cos(turn), sin(turn));\\n  float lifeSeconds = max(markSeconds, 0.01);\\n  for (int i = 0; i < 7; ++i) {\\n    emitter[particle.emitter].create(vec3(p, surfaceZ - 0.25 * bead), vec3(0.0), vec3(0.23, 0.12, 0.055), bead, lifeSeconds, 0, 0);\\n    if (i >= 4) dir = rot.x * dir + rot.y * vec2(-dir.y, dir.x);\\n    p += spacing * dir;\\n  }\\n  // Only the chip inherits speed, directed along the final segment of the hook.\\n  float chip = 1.4 * bead;\\n  float launchSpeed = sqrt(tangentSq) * clamp(chipCarry, 0.0, 1.0);\\n  emitter[particle.emitter].create(vec3(p, surfaceZ + 0.65 * chip), vec3(dir * launchSpeed, 0.0), hotColor, chip, lifeSeconds, 0, 0);\\n}\",\n          \"params\": [\n            {\"name\": \"surfaceZ\", \"type\": \"FLOAT\", \"default\": 0.0, \"label\": \"Contact Plane Z\"},\n            {\"name\": \"skidLength\", \"type\": \"FLOAT\", \"default\": 0.2, \"label\": \"Skid Length\"},\n            {\"name\": \"hookDegrees\", \"type\": \"FLOAT\", \"default\": 85.0, \"label\": \"Signed Hook Angle (Degrees)\"},\n            {\"name\": \"markSeconds\", \"type\": \"FLOAT\", \"default\": 2.0, \"label\": \"Mark Lifetime (Seconds)\"},\n            {\"name\": \"chipCarry\", \"type\": \"FLOAT\", \"default\": 0.35, \"label\": \"Chip Speed Retained (0\u20131)\"},\n            {\"name\": \"chipSkidSeconds\", \"type\": \"FLOAT\", \"default\": 0.4, \"label\": \"Chip Skid Duration (Seconds)\"}\n          ]\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 2,
+  "elapsed_seconds": 79.08342146873474,
+  "applied_to_scene": false
+}

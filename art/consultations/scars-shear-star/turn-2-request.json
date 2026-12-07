@@ -1,0 +1,100 @@
+{
+  "prompt": "How can the final chip retain directional momentum and light until its skid ends? Revise the graph; expose heat as a particle color for a separate emissive material.",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  // Use a horizontal contact plane. Smoke latches one mark per contact and rearms after separation.\n  float r = max(particle.radius, 0.0001);\n  float gap = particle.position.z - r - surfaceZ;\n  if (particle.born || abs(gap) > 0.5 * r) particle.smoke = 0.0;\n  vec3 v = particle.velocity;\n  float tangentSq = dot(v.xy, v.xy);\n  if (particle.smoke > 0.5 || gap < -0.5 * r || v.z > 0.0) return;\n  if (tangentSq < 0.000001 || 4.0 * v.z * v.z > tangentSq) return;\n  if (gap > 0.05 * r && gap + v.z * doc.delta > 0.0) return;\n  particle.smoke = 1.0;\n\n  // Start along the incoming tangent. Overlapping beads form a ridge, and turning only the last steps hooks its tip.\n  float hitTime = v.z < -0.000001 ? clamp(gap / -v.z, 0.0, doc.delta) : 0.0;\n  vec2 p = particle.position.xy + hitTime * v.xy;\n  vec2 dir = v.xy * inversesqrt(tangentSq);\n  float spacing = max(skidLength, 0.001) / 7.0;\n  float bead = 0.72 * spacing;\n  float turn = radians(clamp(hookDegrees, -150.0, 150.0)) / 3.0;\n  vec2 rot = vec2(cos(turn), sin(turn));\n  float lifeSeconds = max(markSeconds, 0.01);\n  for (int i = 0; i < 7; ++i) {\n    emitter[particle.emitter].create(vec3(p, surfaceZ - 0.25 * bead), vec3(0.0), vec3(0.23, 0.12, 0.055), bead, lifeSeconds, 0, 0);\n    if (i >= 4) dir = rot.x * dir + rot.y * vec2(-dir.y, dir.x);\n    p += spacing * dir;\n  }\n  // A larger, brighter particle sits proud of the surface at the leading end of the hook.\n  float chip = 1.4 * bead;\n  emitter[particle.emitter].create(vec3(p, surfaceZ + 0.65 * chip), vec3(0.0), vec3(0.95, 0.62, 0.26), chip, lifeSeconds, 0, 0);\n}",
+            "name": "Hooked Skid and Leading Chip",
+            "params": [
+              {
+                "default": 0.0,
+                "label": "Contact Plane Z",
+                "name": "surfaceZ",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.2,
+                "label": "Skid Length",
+                "name": "skidLength",
+                "type": "FLOAT"
+              },
+              {
+                "default": 85.0,
+                "label": "Signed Hook Angle (Degrees)",
+                "name": "hookDegrees",
+                "type": "FLOAT"
+              },
+              {
+                "default": 2.0,
+                "label": "Mark Lifetime (Seconds)",
+                "name": "markSeconds",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Contact Marks",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "conversation": [
+    {
+      "prompt": "How can tangential contacts leave hooked skid ridges with a visible leading chip? Give the general particle technique as a small nxQuestion graph with a short rationale.",
+      "graph": {
+        "iterations": 1,
+        "nodes": [
+          {
+            "children": [
+              {
+                "glsl": "void main() {\n  // Use a horizontal contact plane. Smoke latches one mark per contact and rearms after separation.\n  float r = max(particle.radius, 0.0001);\n  float gap = particle.position.z - r - surfaceZ;\n  if (particle.born || abs(gap) > 0.5 * r) particle.smoke = 0.0;\n  vec3 v = particle.velocity;\n  float tangentSq = dot(v.xy, v.xy);\n  if (particle.smoke > 0.5 || gap < -0.5 * r || v.z > 0.0) return;\n  if (tangentSq < 0.000001 || 4.0 * v.z * v.z > tangentSq) return;\n  if (gap > 0.05 * r && gap + v.z * doc.delta > 0.0) return;\n  particle.smoke = 1.0;\n\n  // Start along the incoming tangent. Overlapping beads form a ridge, and turning only the last steps hooks its tip.\n  float hitTime = v.z < -0.000001 ? clamp(gap / -v.z, 0.0, doc.delta) : 0.0;\n  vec2 p = particle.position.xy + hitTime * v.xy;\n  vec2 dir = v.xy * inversesqrt(tangentSq);\n  float spacing = max(skidLength, 0.001) / 7.0;\n  float bead = 0.72 * spacing;\n  float turn = radians(clamp(hookDegrees, -150.0, 150.0)) / 3.0;\n  vec2 rot = vec2(cos(turn), sin(turn));\n  float lifeSeconds = max(markSeconds, 0.01);\n  for (int i = 0; i < 7; ++i) {\n    emitter[particle.emitter].create(vec3(p, surfaceZ - 0.25 * bead), vec3(0.0), vec3(0.23, 0.12, 0.055), bead, lifeSeconds, 0, 0);\n    if (i >= 4) dir = rot.x * dir + rot.y * vec2(-dir.y, dir.x);\n    p += spacing * dir;\n  }\n  // A larger, brighter particle sits proud of the surface at the leading end of the hook.\n  float chip = 1.4 * bead;\n  emitter[particle.emitter].create(vec3(p, surfaceZ + 0.65 * chip), vec3(0.0), vec3(0.95, 0.62, 0.26), chip, lifeSeconds, 0, 0);\n}",
+                "name": "Hooked Skid and Leading Chip",
+                "params": [
+                  {
+                    "default": 0.0,
+                    "label": "Contact Plane Z",
+                    "name": "surfaceZ",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.2,
+                    "label": "Skid Length",
+                    "name": "skidLength",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 85.0,
+                    "label": "Signed Hook Angle (Degrees)",
+                    "name": "hookDegrees",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 2.0,
+                    "label": "Mark Lifetime (Seconds)",
+                    "name": "markSeconds",
+                    "type": "FLOAT"
+                  }
+                ],
+                "type": "SCRIPT"
+              }
+            ],
+            "name": "Contact Marks",
+            "settings": {},
+            "type": "FOLDER"
+          }
+        ]
+      }
+    }
+  ],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796521540.2352238
+}

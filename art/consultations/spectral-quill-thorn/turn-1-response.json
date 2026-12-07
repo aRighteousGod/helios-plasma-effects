@@ -1,0 +1,64 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  const float tau = 6.2831853;\n  float r = max(orbRadius, 0.001);\n  float hold = max(orbSeconds, 0.05);\n  float peel = max(peelSeconds, 0.05);\n  float age = max(particle.age, 0.0);\n  float u = particle.random;\n  float v = math.random(particle.id + 137);\n  float w = math.random(particle.id + 619);\n  float side = v < 0.5 ? -1.0 : 1.0;\n  vec3 lime = vec3(0.50, 1.0, 0.02);\n  vec3 mint = vec3(0.08, 1.0, 0.46);\n  vec3 green = vec3(0.04, 1.0, 0.08);\n\n  // Adjacent longitudes share a fin. A small delay along each fin lets its tip peel first.\n  float longitude = min(u, 0.999999) * 6.0;\n  float strand = fract(longitude);\n  float meridian = tau * (floor(longitude) + 0.5) / 6.0;\n  float phase = (age - hold) / peel - 0.42 * (1.0 - strand);\n  float launchAngle = meridian + side * 1.1;\n  vec3 desired;\n  vec3 tint;\n\n  if (phase < 1.0) {\n    // Uniform heights and longitudes fill the orb surface, then converge into narrow polar cusps.\n    float gather = smoothstep(0.55 * hold, hold, age);\n    float p = clamp(phase, 0.0, 1.0);\n    float z = mix(2.0 * v - 1.0, side * (0.72 + 0.23 * strand), gather);\n    float angle = mix(tau * u, meridian + 0.09 * (w - 0.5), gather) + side * 1.1 * p;\n    float radial = sqrt(max(0.0, 1.0 - z * z)) + 1.8 * p * p;\n    vec3 outward = vec3(cos(angle), sin(angle), 0.0);\n    vec3 tangent = vec3(-outward.y, outward.x, 0.0);\n    vec3 target = orbCenter + r * (radial * outward + vec3(0.0, 0.0, z + side * 0.65 * p));\n    desired = (target - particle.position) * 9.0;\n    if (phase > 0.0) {\n      desired += (r / peel) * (3.6 * p * outward + side * 1.1 * radial * tangent + vec3(0.0, 0.0, side * 0.65));\n    }\n    tint = mix(lime, mint, gather * (0.25 + 0.75 * p));\n  } else {\n    // Each ribbon tip opens into a flat fan. Rotating its spread plane twists the sparks together.\n    float sinceBurst = (phase - 1.0) * peel;\n    vec3 outward = vec3(cos(launchAngle), sin(launchAngle), 0.0);\n    vec3 tangent = vec3(-outward.y, outward.x, 0.0);\n    float twist = side * (0.45 + 2.8 * sinceBurst);\n    vec3 spread = cos(twist) * tangent + vec3(0.0, 0.0, sin(twist));\n    desired = max(sparkSpeed, 0.0) * ((0.85 + 0.30 * strand) * outward + 1.15 * (2.0 * w - 1.0) * spread);\n    tint = mix(green, lime, 0.32 * w + 0.48 * exp(-7.0 * sinceBurst));\n  }\n\n  float response = 1.0 - exp(-14.0 * max(doc.delta, 0.0));\n  particle.velocity += (desired - particle.velocity) * response;\n  particle.color = tint;\n}",
+            "name": "Orb, Cusp Ribbons and Spark Fans",
+            "params": [
+              {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "label": "Orb Center",
+                "name": "orbCenter",
+                "type": "VEC"
+              },
+              {
+                "default": 1.0,
+                "label": "Orb Radius",
+                "name": "orbRadius",
+                "type": "FLOAT"
+              },
+              {
+                "default": 1.8,
+                "label": "Orb and Cusp Duration (s)",
+                "name": "orbSeconds",
+                "type": "FLOAT"
+              },
+              {
+                "default": 1.2,
+                "label": "Ribbon Peel Duration (s)",
+                "name": "peelSeconds",
+                "type": "FLOAT"
+              },
+              {
+                "default": 5.0,
+                "label": "Spark Launch Speed",
+                "name": "sparkSpeed",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Chartreuse Aurora",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Chartreuse Aurora\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Orb, Cusp Ribbons and Spark Fans\",\n          \"glsl\": \"void main() {\\n  const float tau = 6.2831853;\\n  float r = max(orbRadius, 0.001);\\n  float hold = max(orbSeconds, 0.05);\\n  float peel = max(peelSeconds, 0.05);\\n  float age = max(particle.age, 0.0);\\n  float u = particle.random;\\n  float v = math.random(particle.id + 137);\\n  float w = math.random(particle.id + 619);\\n  float side = v < 0.5 ? -1.0 : 1.0;\\n  vec3 lime = vec3(0.50, 1.0, 0.02);\\n  vec3 mint = vec3(0.08, 1.0, 0.46);\\n  vec3 green = vec3(0.04, 1.0, 0.08);\\n\\n  // Adjacent longitudes share a fin. A small delay along each fin lets its tip peel first.\\n  float longitude = min(u, 0.999999) * 6.0;\\n  float strand = fract(longitude);\\n  float meridian = tau * (floor(longitude) + 0.5) / 6.0;\\n  float phase = (age - hold) / peel - 0.42 * (1.0 - strand);\\n  float launchAngle = meridian + side * 1.1;\\n  vec3 desired;\\n  vec3 tint;\\n\\n  if (phase < 1.0) {\\n    // Uniform heights and longitudes fill the orb surface, then converge into narrow polar cusps.\\n    float gather = smoothstep(0.55 * hold, hold, age);\\n    float p = clamp(phase, 0.0, 1.0);\\n    float z = mix(2.0 * v - 1.0, side * (0.72 + 0.23 * strand), gather);\\n    float angle = mix(tau * u, meridian + 0.09 * (w - 0.5), gather) + side * 1.1 * p;\\n    float radial = sqrt(max(0.0, 1.0 - z * z)) + 1.8 * p * p;\\n    vec3 outward = vec3(cos(angle), sin(angle), 0.0);\\n    vec3 tangent = vec3(-outward.y, outward.x, 0.0);\\n    vec3 target = orbCenter + r * (radial * outward + vec3(0.0, 0.0, z + side * 0.65 * p));\\n    desired = (target - particle.position) * 9.0;\\n    if (phase > 0.0) {\\n      desired += (r / peel) * (3.6 * p * outward + side * 1.1 * radial * tangent + vec3(0.0, 0.0, side * 0.65));\\n    }\\n    tint = mix(lime, mint, gather * (0.25 + 0.75 * p));\\n  } else {\\n    // Each ribbon tip opens into a flat fan. Rotating its spread plane twists the sparks together.\\n    float sinceBurst = (phase - 1.0) * peel;\\n    vec3 outward = vec3(cos(launchAngle), sin(launchAngle), 0.0);\\n    vec3 tangent = vec3(-outward.y, outward.x, 0.0);\\n    float twist = side * (0.45 + 2.8 * sinceBurst);\\n    vec3 spread = cos(twist) * tangent + vec3(0.0, 0.0, sin(twist));\\n    desired = max(sparkSpeed, 0.0) * ((0.85 + 0.30 * strand) * outward + 1.15 * (2.0 * w - 1.0) * spread);\\n    tint = mix(green, lime, 0.32 * w + 0.48 * exp(-7.0 * sinceBurst));\\n  }\\n\\n  float response = 1.0 - exp(-14.0 * max(doc.delta, 0.0));\\n  particle.velocity += (desired - particle.velocity) * response;\\n  particle.color = tint;\\n}\",\n          \"params\": [\n            {\"name\":\"orbCenter\",\"type\":\"VEC\",\"default\":[0.0,0.0,0.0],\"label\":\"Orb Center\"},\n            {\"name\":\"orbRadius\",\"type\":\"FLOAT\",\"default\":1.0,\"label\":\"Orb Radius\"},\n            {\"name\":\"orbSeconds\",\"type\":\"FLOAT\",\"default\":1.8,\"label\":\"Orb and Cusp Duration (s)\"},\n            {\"name\":\"peelSeconds\",\"type\":\"FLOAT\",\"default\":1.2,\"label\":\"Ribbon Peel Duration (s)\"},\n            {\"name\":\"sparkSpeed\",\"type\":\"FLOAT\",\"default\":5.0,\"label\":\"Spark Launch Speed\"}\n          ]\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 1,
+  "elapsed_seconds": 45.2397677898407,
+  "applied_to_scene": false
+}

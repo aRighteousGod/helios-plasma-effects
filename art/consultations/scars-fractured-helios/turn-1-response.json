@@ -1,0 +1,48 @@
+{
+  "graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  // Each fan supplies its own starting positions and outward velocities on the XY plane.\n  // Crack grains share narrow rays before forking. Plate grains fill the gaps and rise together.\n  float dt = doc.delta;\n  if (dt <= 0.0) return;\n  float age = max(particle.age, 0.0);\n  float fork = max(forkTime, 0.0);\n  float spacing = radians(clamp(raySpacing, 2.0, 90.0));\n  float role = math.random(particle.id);\n  bool plate = role >= 0.4;\n  vec3 v = particle.velocity;\n\n  if (particle.born) {\n    float speedXY = length(v.xy);\n    if (speedXY > 0.00001) {\n      float heading = atan(v.y, v.x);\n      float ray = floor(heading / spacing + 0.5) * spacing;\n      float offset = heading - ray;\n      float side = offset < 0.0 ? -1.0 : 1.0;\n      float angle = plate ? ray + 0.8 * offset + side * 0.1 * spacing : ray;\n      v.xy = speedXY * vec2(cos(angle), sin(angle));\n    }\n    if (plate) particle.scale *= vec3(1.0, 1.0, 0.3);\n  }\n\n  // Some grains continue down the trunk while others peel left or right exactly once.\n  bool atFork = (age < fork && age + dt >= fork) || (particle.born && fork <= age);\n  if (!plate && atFork && role < 0.26) {\n    float turn = (role < 0.13 ? -0.45 : 0.45) * spacing;\n    float c = cos(turn);\n    float s = sin(turn);\n    v.xy = mat2(c, s, -s, c) * v.xy;\n  }\n\n  // Stagger the stopping times so even a single burst leaves grains along each trace.\n  float runout = (fork + 0.75) * math.random(particle.id + 7919);\n  v.xy *= clamp((runout - age) / dt, 0.0, 1.0);\n  float liftWindow = clamp(age + dt - 0.1, 0.0, 0.25) - clamp(age - 0.1, 0.0, 0.25);\n  v.z = plate ? max(plateLift, 0.0) * liftWindow / (0.25 * dt) : 0.0;\n  particle.velocity = v;\n}",
+            "name": "Fork Cracks and Lift Plates",
+            "params": [
+              {
+                "default": 24.0,
+                "label": "Crack Spacing (Degrees)",
+                "name": "raySpacing",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.35,
+                "label": "Time to Fork (Seconds)",
+                "name": "forkTime",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.05,
+                "label": "Plate Lift (Scene Units)",
+                "name": "plateLift",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Debris Fracture",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "diagnostics": [],
+  "raw_reply": "```json\n{\n  \"iterations\": 1,\n  \"nodes\": [\n    {\n      \"type\": \"FOLDER\",\n      \"name\": \"Debris Fracture\",\n      \"settings\": {},\n      \"children\": [\n        {\n          \"type\": \"SCRIPT\",\n          \"name\": \"Fork Cracks and Lift Plates\",\n          \"params\": [\n            {\"name\": \"raySpacing\", \"type\": \"FLOAT\", \"default\": 24.0, \"label\": \"Crack Spacing (Degrees)\"},\n            {\"name\": \"forkTime\", \"type\": \"FLOAT\", \"default\": 0.35, \"label\": \"Time to Fork (Seconds)\"},\n            {\"name\": \"plateLift\", \"type\": \"FLOAT\", \"default\": 0.05, \"label\": \"Plate Lift (Scene Units)\"}\n          ],\n          \"glsl\": \"void main() {\\n  // Each fan supplies its own starting positions and outward velocities on the XY plane.\\n  // Crack grains share narrow rays before forking. Plate grains fill the gaps and rise together.\\n  float dt = doc.delta;\\n  if (dt <= 0.0) return;\\n  float age = max(particle.age, 0.0);\\n  float fork = max(forkTime, 0.0);\\n  float spacing = radians(clamp(raySpacing, 2.0, 90.0));\\n  float role = math.random(particle.id);\\n  bool plate = role >= 0.4;\\n  vec3 v = particle.velocity;\\n\\n  if (particle.born) {\\n    float speedXY = length(v.xy);\\n    if (speedXY > 0.00001) {\\n      float heading = atan(v.y, v.x);\\n      float ray = floor(heading / spacing + 0.5) * spacing;\\n      float offset = heading - ray;\\n      float side = offset < 0.0 ? -1.0 : 1.0;\\n      float angle = plate ? ray + 0.8 * offset + side * 0.1 * spacing : ray;\\n      v.xy = speedXY * vec2(cos(angle), sin(angle));\\n    }\\n    if (plate) particle.scale *= vec3(1.0, 1.0, 0.3);\\n  }\\n\\n  // Some grains continue down the trunk while others peel left or right exactly once.\\n  bool atFork = (age < fork && age + dt >= fork) || (particle.born && fork <= age);\\n  if (!plate && atFork && role < 0.26) {\\n    float turn = (role < 0.13 ? -0.45 : 0.45) * spacing;\\n    float c = cos(turn);\\n    float s = sin(turn);\\n    v.xy = mat2(c, s, -s, c) * v.xy;\\n  }\\n\\n  // Stagger the stopping times so even a single burst leaves grains along each trace.\\n  float runout = (fork + 0.75) * math.random(particle.id + 7919);\\n  v.xy *= clamp((runout - age) / dt, 0.0, 1.0);\\n  float liftWindow = clamp(age + dt - 0.1, 0.0, 0.25) - clamp(age - 0.1, 0.0, 0.25);\\n  v.z = plate ? max(plateLift, 0.0) * liftWindow / (0.25 * dt) : 0.0;\\n  particle.velocity = v;\\n}\"\n        }\n      ]\n    }\n  ]\n}\n```",
+  "error": "",
+  "clean": true,
+  "attempts": 1,
+  "aborted": false,
+  "turn": 1,
+  "elapsed_seconds": 85.17366862297058,
+  "applied_to_scene": false
+}

@@ -1,0 +1,20 @@
+{
+  "prompt": "How would you make a chartreuse orb with auroral cusp fins that peel away like ribbons, then burst into twisting fans of green sparks? Give generic particle motion ideas in an nxQuestion graph with short rationale.",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "type": "SCRIPT",
+        "name": "Generic particle consultation",
+        "glsl": "particle.velocity *= 1.0;\n"
+      }
+    ]
+  },
+  "conversation": [],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796498342.6252575
+}

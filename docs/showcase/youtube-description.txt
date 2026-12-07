@@ -1,0 +1,20 @@
+HELIOS | Six plasma effects for Factorio
+
+Follow six plasma orbs from muzzle flash through flight, impact and the last glow of the scar. The closing volley fires all six together in Factorio.
+
+HELIOS on the Factorio Mod Portal
+https://mods.factorio.com/mod/helios-plasma-effects
+
+For modders, HELIOS supplies the flight, explosion, target hit, terrain shockwave and cooling scar. Register the components you need and set flight and impact scale in your own mod.
+
+00:00 HELIOS / The Captive Sun
+00:15 The Eclipse Engine
+00:28 The Shear Star
+00:42 The Fractured Helios
+00:55 Cobalt Undertow
+01:08 Viridian Thorn
+01:22 Use HELIOS in your mod
+01:32 All six fire
+
+Captured in Factorio with the ESIR plasma turret. Sound uses the ESIR firing and impact recordings and Factorio terrain ambience.
+Music: Star Sonata — StreamBeats (Midnight).

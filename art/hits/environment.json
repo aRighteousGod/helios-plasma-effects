@@ -1,0 +1,49 @@
+{
+  "backend": "nexus-2026.1.0-beta.3-d2d065a2-blender-5.3.0",
+  "blender": "5.3.0",
+  "executable": "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe",
+  "extension_root": "C:\\Users\\Theorun\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions\\extensions_insydium_ltd\\insydium_nexus",
+  "version": "2026.1.0",
+  "build": "beta.3",
+  "commit": "d2d065a2",
+  "initialized": true,
+  "engine_status": "License active",
+  "background": false,
+  "cpu_count": 16,
+  "cpu_budget": 14,
+  "cpu_corender": false,
+  "gpu": "NVIDIA GeForce GTX 1080",
+  "vram_free": 6226022400,
+  "vram_allocated": 0,
+  "threads": 8,
+  "threads_mode": "FIXED",
+  "cycles_saved_devices": [
+    {
+      "name": "NVIDIA GeForce GTX 1070",
+      "type": "CUDA",
+      "use": false
+    },
+    {
+      "name": "AMD Ryzen 7 5700X3D 8-Core Processor",
+      "type": "CPU",
+      "use": false
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1070",
+      "type": "OPTIX",
+      "use": false
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1080",
+      "type": "CUDA",
+      "use": false
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1080",
+      "type": "OPTIX",
+      "use": true
+    }
+  ],
+  "cpu_corender_note": "Managed-render policy; saved device flags are reported separately and not changed by doctor",
+  "version_supported": true
+}

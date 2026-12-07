@@ -1,0 +1,829 @@
+{
+  "file": "HELIOS - Plasma Effects for Factorio - 4K60.mp4",
+  "bytes": 645805060,
+  "sha256": "ece3516890fb29ca41d6c7e90df0883d7015cf128b3c732f43232343da625ee9",
+  "frames": 6272,
+  "fps": 60,
+  "duration_seconds": 104.53333333333333,
+  "size": [
+    3840,
+    2160
+  ],
+  "audio_hz": 48000,
+  "audio_channels": 2,
+  "loudness": {
+    "input_i": "-17.05",
+    "input_tp": "-1.44",
+    "input_lra": "5.30",
+    "input_thresh": "-27.13",
+    "output_i": "-16.79",
+    "output_tp": "-1.50",
+    "output_lra": "3.30",
+    "output_thresh": "-26.83",
+    "normalization_type": "dynamic",
+    "target_offset": "-0.21"
+  },
+  "game_sound_files": {
+    "world_base_wind.ogg": "a1c38d63f5287c71527103682a960bd1ae24b95ffdf802d312ec3750b049f0af",
+    "waterlap.ogg": "33f009f005a984af59bf22abb655c8a2dc89360d3ae66d83aa7f7c096bd1a542",
+    "plasma_bullet_explosion_1.ogg": "28f66432a30c2d1aca17ffe181dc33e9e4bd3680f100a592acad5d6851df3000",
+    "plasma_turret_firing_1.ogg": "98196e9d86435517f0ae19015c8437b6c755c566b78216354e5047d653ca7739",
+    "plasma_turret_firing_2.ogg": "3c4b979ed9cdf0fb3923c2e557f9439d9a6e44ce1a7672e51369f6e9810ed4d6",
+    "plasma_bullet_explosion_2.ogg": "46cd70b44b22914b7ad47328aac018f95124aad644681badea3df5837d33946d",
+    "plasma_turret_firing_3.ogg": "1a2ec19954d7c6876d79370143833dea0aa1a902549d824388882bb5582379cc",
+    "plasma_bullet_explosion_3.ogg": "9edaa30c2cec2d926d498329593c44b506ba5f6af5f543673f9f315befbc8246",
+    "plasma_turret_firing_4.ogg": "5e5d99b383d4e391eba506eb544bfc11f4c24aa994c8700ab7753c13abd7cc8a",
+    "plasma_bullet_explosion_4.ogg": "d59210ca82ed38d5c407e123522081dfd7cc8b866aad45fe68e73a5a46b17ac7",
+    "plasma_turret_firing_5.ogg": "574c1aa112bc59e104d3f07b30bf37e803f3e20352f182bfa591ab2c85546ca8",
+    "plasma_bullet_explosion_5.ogg": "ecf2a07415925f4b475a633090048a3ce12119e5506dae55416aad34b3d28dc2",
+    "plasma_turret_firing_6.ogg": "e9cc30d728bd026af2e0b3e4b0b7760692407cc490a021d0ca07a007c16023c6",
+    "plasma_bullet_explosion_6.ogg": "153e8fa241280fb2c7cf80892db723db682b008538ec97ae0219176650c9d03b"
+  },
+  "audio_method": "Star Sonata mixed with the synchronized ESIR weapon sounds and Factorio terrain ambience",
+  "link": "https://mods.factorio.com/mod/helios-plasma-effects",
+  "link_status": "Planned Mod Portal address supplied by author; returned 404 before release",
+  "chapters": [
+    {
+      "frame": 0,
+      "seconds": 0.0,
+      "title": "HELIOS / The Captive Sun"
+    },
+    {
+      "frame": 941,
+      "seconds": 15.683333333333334,
+      "title": "The Eclipse Engine"
+    },
+    {
+      "frame": 1738,
+      "seconds": 28.966666666666665,
+      "title": "The Shear Star"
+    },
+    {
+      "frame": 2535,
+      "seconds": 42.25,
+      "title": "The Fractured Helios"
+    },
+    {
+      "frame": 3332,
+      "seconds": 55.53333333333333,
+      "title": "Cobalt Undertow"
+    },
+    {
+      "frame": 4129,
+      "seconds": 68.81666666666666,
+      "title": "Viridian Thorn"
+    },
+    {
+      "frame": 4926,
+      "seconds": 82.1,
+      "title": "Use HELIOS in your mod"
+    },
+    {
+      "frame": 5551,
+      "seconds": 92.51666666666667,
+      "title": "All six fire"
+    }
+  ],
+  "cues": [
+    {
+      "kind": "impact",
+      "index": 1,
+      "frame": 0,
+      "gain": 0.62,
+      "pan": 0.0
+    },
+    {
+      "kind": "fire",
+      "index": 1,
+      "frame": 283,
+      "gain": 1,
+      "pan": 0.0
+    },
+    {
+      "kind": "impact",
+      "index": 1,
+      "frame": 441,
+      "gain": 1,
+      "pan": 0.0
+    },
+    {
+      "kind": "fire",
+      "index": 2,
+      "frame": 1080,
+      "gain": 1,
+      "pan": 0.0
+    },
+    {
+      "kind": "impact",
+      "index": 2,
+      "frame": 1238,
+      "gain": 1,
+      "pan": 0.0
+    },
+    {
+      "kind": "fire",
+      "index": 3,
+      "frame": 1877,
+      "gain": 1,
+      "pan": 0.0
+    },
+    {
+      "kind": "impact",
+      "index": 3,
+      "frame": 2035,
+      "gain": 1,
+      "pan": 0.0
+    },
+    {
+      "kind": "fire",
+      "index": 4,
+      "frame": 2674,
+      "gain": 1,
+      "pan": 0.0
+    },
+    {
+      "kind": "impact",
+      "index": 4,
+      "frame": 2832,
+      "gain": 1,
+      "pan": 0.0
+    },
+    {
+      "kind": "fire",
+      "index": 5,
+      "frame": 3471,
+      "gain": 1,
+      "pan": 0.0
+    },
+    {
+      "kind": "impact",
+      "index": 5,
+      "frame": 3629,
+      "gain": 1,
+      "pan": 0.0
+    },
+    {
+      "kind": "fire",
+      "index": 6,
+      "frame": 4268,
+      "gain": 1,
+      "pan": 0.0
+    },
+    {
+      "kind": "impact",
+      "index": 6,
+      "frame": 4426,
+      "gain": 1,
+      "pan": 0.0
+    },
+    {
+      "kind": "impact",
+      "index": 5,
+      "frame": 5073,
+      "gain": 0.5,
+      "pan": 0.35
+    },
+    {
+      "kind": "fire",
+      "index": 1,
+      "frame": 5690,
+      "gain": 0.32,
+      "pan": -0.75
+    },
+    {
+      "kind": "impact",
+      "index": 1,
+      "frame": 5780,
+      "gain": 0.32,
+      "pan": -0.75
+    },
+    {
+      "kind": "fire",
+      "index": 2,
+      "frame": 5690,
+      "gain": 0.32,
+      "pan": -0.44999999999999996
+    },
+    {
+      "kind": "impact",
+      "index": 2,
+      "frame": 5780,
+      "gain": 0.32,
+      "pan": -0.44999999999999996
+    },
+    {
+      "kind": "fire",
+      "index": 3,
+      "frame": 5690,
+      "gain": 0.32,
+      "pan": -0.15
+    },
+    {
+      "kind": "impact",
+      "index": 3,
+      "frame": 5780,
+      "gain": 0.32,
+      "pan": -0.15
+    },
+    {
+      "kind": "fire",
+      "index": 4,
+      "frame": 5690,
+      "gain": 0.32,
+      "pan": 0.15
+    },
+    {
+      "kind": "impact",
+      "index": 4,
+      "frame": 5780,
+      "gain": 0.32,
+      "pan": 0.15
+    },
+    {
+      "kind": "fire",
+      "index": 5,
+      "frame": 5690,
+      "gain": 0.32,
+      "pan": 0.44999999999999996
+    },
+    {
+      "kind": "impact",
+      "index": 5,
+      "frame": 5780,
+      "gain": 0.32,
+      "pan": 0.44999999999999996
+    },
+    {
+      "kind": "fire",
+      "index": 6,
+      "frame": 5690,
+      "gain": 0.32,
+      "pan": 0.75
+    },
+    {
+      "kind": "impact",
+      "index": 6,
+      "frame": 5780,
+      "gain": 0.32,
+      "pan": 0.75
+    }
+  ],
+  "native": {
+    "captive-sun": {
+      "family": "captive-sun",
+      "begin": 0,
+      "launch": 159,
+      "impact": 316,
+      "daytime": 0.32,
+      "darkness": 0.3499999940395355,
+      "volley_impacts": {},
+      "volley_launch": {},
+      "settled": true,
+      "capture_resolution": [
+        3840,
+        2160
+      ],
+      "camera_zooms": {
+        "gun": 5.4,
+        "flight": 8.4,
+        "arrival": 2.27,
+        "blast": 2.27,
+        "particles": 4.15,
+        "scar": 2.32,
+        "terrain": 2.32,
+        "formation": 0.654,
+        "finale": 0.608
+      },
+      "hit_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "film_family": "captive-sun",
+      "engine": "2.1.25",
+      "pack": "1.0.0",
+      "source_frames": 945
+    },
+    "eclipse-engine": {
+      "family": "eclipse-engine",
+      "begin": 817,
+      "launch": 976,
+      "impact": 1133,
+      "daytime": 0.5,
+      "darkness": 0.7400000095367432,
+      "volley_impacts": {},
+      "volley_launch": {},
+      "settled": true,
+      "capture_resolution": [
+        3840,
+        2160
+      ],
+      "camera_zooms": {
+        "gun": 5.4,
+        "flight": 8.4,
+        "arrival": 2.27,
+        "blast": 2.27,
+        "particles": 4.15,
+        "scar": 2.32,
+        "terrain": 2.32,
+        "formation": 0.654,
+        "finale": 0.608
+      },
+      "hit_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "film_family": "eclipse-engine",
+      "engine": "2.1.25",
+      "pack": "1.0.0",
+      "source_frames": 945
+    },
+    "shear-star": {
+      "family": "shear-star",
+      "begin": 1634,
+      "launch": 1793,
+      "impact": 1950,
+      "daytime": 0.78,
+      "darkness": 0,
+      "volley_impacts": {},
+      "volley_launch": {},
+      "settled": true,
+      "capture_resolution": [
+        3840,
+        2160
+      ],
+      "camera_zooms": {
+        "gun": 5.4,
+        "flight": 8.4,
+        "arrival": 2.27,
+        "blast": 2.27,
+        "particles": 4.15,
+        "scar": 2.32,
+        "terrain": 2.32,
+        "formation": 0.654,
+        "finale": 0.608
+      },
+      "hit_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "film_family": "shear-star",
+      "engine": "2.1.25",
+      "pack": "1.0.0",
+      "source_frames": 945
+    },
+    "fractured-helios": {
+      "family": "fractured-helios",
+      "begin": 2451,
+      "launch": 2610,
+      "impact": 2767,
+      "daytime": 0.39,
+      "darkness": 0.699999988079071,
+      "volley_impacts": {},
+      "volley_launch": {},
+      "settled": true,
+      "capture_resolution": [
+        3840,
+        2160
+      ],
+      "camera_zooms": {
+        "gun": 5.4,
+        "flight": 8.4,
+        "arrival": 2.27,
+        "blast": 2.27,
+        "particles": 4.15,
+        "scar": 2.32,
+        "terrain": 2.32,
+        "formation": 0.654,
+        "finale": 0.608
+      },
+      "hit_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "film_family": "fractured-helios",
+      "engine": "2.1.25",
+      "pack": "1.0.0",
+      "source_frames": 945
+    },
+    "cobalt-undertow": {
+      "family": "cobalt-undertow",
+      "begin": 3268,
+      "launch": 3427,
+      "impact": 3584,
+      "daytime": 0.64,
+      "darkness": 0.550000011920929,
+      "volley_impacts": {},
+      "volley_launch": {},
+      "settled": true,
+      "capture_resolution": [
+        3840,
+        2160
+      ],
+      "camera_zooms": {
+        "gun": 5.4,
+        "flight": 8.4,
+        "arrival": 2.27,
+        "blast": 2.27,
+        "particles": 4.15,
+        "scar": 2.32,
+        "terrain": 2.32,
+        "formation": 0.654,
+        "finale": 0.608
+      },
+      "hit_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "film_family": "cobalt-undertow",
+      "engine": "2.1.25",
+      "pack": "1.0.0",
+      "source_frames": 945
+    },
+    "viridian-thorn": {
+      "family": "viridian-thorn",
+      "begin": 4085,
+      "launch": 4244,
+      "impact": 4401,
+      "daytime": 0,
+      "darkness": 0,
+      "volley_impacts": {},
+      "volley_launch": {},
+      "settled": true,
+      "capture_resolution": [
+        3840,
+        2160
+      ],
+      "camera_zooms": {
+        "gun": 5.4,
+        "flight": 8.4,
+        "arrival": 2.27,
+        "blast": 2.27,
+        "particles": 4.15,
+        "scar": 2.32,
+        "terrain": 2.32,
+        "formation": 0.654,
+        "finale": 0.608
+      },
+      "hit_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "film_family": "viridian-thorn",
+      "engine": "2.1.25",
+      "pack": "1.0.0",
+      "source_frames": 945
+    },
+    "volley": {
+      "family": "volley",
+      "begin": 4902,
+      "launch": 5061,
+      "impact": 5150,
+      "daytime": 0.4050000000000001,
+      "darkness": 0.7400000095367432,
+      "volley_impacts": [
+        5150,
+        5150,
+        5150,
+        5150,
+        5150,
+        5150
+      ],
+      "volley_launch": [
+        5061,
+        5061,
+        5061,
+        5061,
+        5061,
+        5061
+      ],
+      "settled": true,
+      "capture_resolution": [
+        3840,
+        2160
+      ],
+      "camera_zooms": {
+        "gun": 5.4,
+        "flight": 8.4,
+        "arrival": 2.27,
+        "blast": 2.27,
+        "particles": 4.15,
+        "scar": 2.32,
+        "terrain": 2.32,
+        "formation": 0.654,
+        "finale": 0.608
+      },
+      "hit_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "film_family": "all six synchronized passes",
+      "engine": "2.1.25",
+      "pack": "1.0.0",
+      "native_lanes": [
+        "captive-sun",
+        "eclipse-engine",
+        "shear-star",
+        "fractured-helios",
+        "cobalt-undertow",
+        "viridian-thorn"
+      ],
+      "source_frames": 721
+    }
+  },
+  "source_fingerprints": {
+    "captive-sun": {
+      "capture": {
+        "pack": "8a5cebeb2021eb6cb88ee373106fd93b397fe8571f6c9efd5850db8e73362ce9",
+        "camera": "3de7359e5bef365b92cad4181d76a423e6b461afef4a6a373114916effacb36f",
+        "control": "eddfdaffb04cc91c8579184e17bda871656bd5cf9c15d6be37f73608e9697fc1",
+        "prototypes": "a55affa4afd42293d8a234c77bca32fe20fb95c2e0c1c28f065b4d952f2b84e0",
+        "profile": "hq64",
+        "family": "captive-sun",
+        "masters": "287169152559d77143b04d5462fd137da9eafcdb1d316f6ae768d981492acb2c",
+        "overrides": "c9fbb053b4dd2bb8e475509ca8ca4b482b09d8b8d477299a0bb73b9024e1713a"
+      },
+      "media": {
+        "family": "captive-sun",
+        "px_per_tile": 64,
+        "flight_frames": 96,
+        "explosion_frames": 192,
+        "hit_frames": 96,
+        "scar_frames": 480,
+        "trail_frames": 24,
+        "lighting": "separate colour and light maps",
+        "temporal": "Native 60 Hz flight, trail and blast. Coverage-weighted inbetweens from 48 hit poses and 121 scar poses including cold.",
+        "source_sha256": {
+          "atlas.png": "f67fd86c4182d580d0a5c2300db5d3abc5917dbeae6808e8cbd6c31f57b2b612",
+          "qa.json": "ffe2a1a1c3dffddeb36f5a40727675603f2e251f8c0bd679defc88f6e3c7f44a",
+          "emission.json": "4bbed765d3b701560e0fcc10e6e1d341b02324e8ee6e698d83a895cf2aa0e133",
+          "hit.json": "a828638e85be93192cb2be2b4ded97b93eff85a1aac6008e2588bbbaec73d3d3"
+        }
+      }
+    },
+    "eclipse-engine": {
+      "capture": {
+        "pack": "8a5cebeb2021eb6cb88ee373106fd93b397fe8571f6c9efd5850db8e73362ce9",
+        "camera": "3de7359e5bef365b92cad4181d76a423e6b461afef4a6a373114916effacb36f",
+        "control": "eddfdaffb04cc91c8579184e17bda871656bd5cf9c15d6be37f73608e9697fc1",
+        "prototypes": "a55affa4afd42293d8a234c77bca32fe20fb95c2e0c1c28f065b4d952f2b84e0",
+        "profile": "hq64",
+        "family": "eclipse-engine",
+        "masters": "ef00e29f88a50abfe6976bddf510a3bf56a535114422689a6e917b9dbd601e19",
+        "overrides": "c9fbb053b4dd2bb8e475509ca8ca4b482b09d8b8d477299a0bb73b9024e1713a"
+      },
+      "media": {
+        "family": "eclipse-engine",
+        "px_per_tile": 64,
+        "flight_frames": 96,
+        "explosion_frames": 192,
+        "hit_frames": 96,
+        "scar_frames": 480,
+        "trail_frames": 24,
+        "lighting": "separate colour and light maps",
+        "temporal": "Native 60 Hz flight, trail and blast. Coverage-weighted inbetweens from 48 hit poses and 121 scar poses including cold.",
+        "source_sha256": {
+          "atlas.png": "994c5d0dcd6dd1030a7559df8021f40367d7a865670d303c77140a099abe8b02",
+          "qa.json": "5fa6e3074a90ab41fd73c06a78160d9106fcc8ac7ef3b3276d1b7a243fe37138",
+          "emission.json": "126183761264dc40b9ab88dfb34418b8ba83e086619141ef8c3dc8ea5568a605",
+          "hit.json": "a1c9fcbf19f08395e64775f83d575a8e805f79b767c492ee4e05af599a25a548"
+        }
+      }
+    },
+    "shear-star": {
+      "capture": {
+        "pack": "8a5cebeb2021eb6cb88ee373106fd93b397fe8571f6c9efd5850db8e73362ce9",
+        "camera": "3de7359e5bef365b92cad4181d76a423e6b461afef4a6a373114916effacb36f",
+        "control": "eddfdaffb04cc91c8579184e17bda871656bd5cf9c15d6be37f73608e9697fc1",
+        "prototypes": "a55affa4afd42293d8a234c77bca32fe20fb95c2e0c1c28f065b4d952f2b84e0",
+        "profile": "hq64",
+        "family": "shear-star",
+        "masters": "eb9fb4001c2dd74a03ba24d4a459a13d470a31e54635bad43e240f5ed8ede5ae",
+        "overrides": "c9fbb053b4dd2bb8e475509ca8ca4b482b09d8b8d477299a0bb73b9024e1713a"
+      },
+      "media": {
+        "family": "shear-star",
+        "px_per_tile": 64,
+        "flight_frames": 96,
+        "explosion_frames": 192,
+        "hit_frames": 96,
+        "scar_frames": 480,
+        "trail_frames": 24,
+        "lighting": "separate colour and light maps",
+        "temporal": "Native 60 Hz flight, trail and blast. Coverage-weighted inbetweens from 48 hit poses and 121 scar poses including cold.",
+        "source_sha256": {
+          "atlas.png": "20277dabab2449c3016f0354b0c541b5d21a687962892f0c3e047b72ca837dd1",
+          "qa.json": "453ed0cbb873024a53f0b57a485003423ccf5ccc5492f51e8d5da8a53d2cf4ab",
+          "emission.json": "0fd55a38f2f2279c502fd9ad94da8045834677eec71ae525c42ff0aa5f29cb61",
+          "hit.json": "070c480771e0bd2751c7ca106132a2f35ad89a15fdfceb33f3dba172c71f701f"
+        }
+      }
+    },
+    "fractured-helios": {
+      "capture": {
+        "pack": "8a5cebeb2021eb6cb88ee373106fd93b397fe8571f6c9efd5850db8e73362ce9",
+        "camera": "3de7359e5bef365b92cad4181d76a423e6b461afef4a6a373114916effacb36f",
+        "control": "eddfdaffb04cc91c8579184e17bda871656bd5cf9c15d6be37f73608e9697fc1",
+        "prototypes": "a55affa4afd42293d8a234c77bca32fe20fb95c2e0c1c28f065b4d952f2b84e0",
+        "profile": "hq64",
+        "family": "fractured-helios",
+        "masters": "a597eb93f59678826518bd10fbbe0a4d09285647595cf2b4edf3f943f09bf0ed",
+        "overrides": "c9fbb053b4dd2bb8e475509ca8ca4b482b09d8b8d477299a0bb73b9024e1713a"
+      },
+      "media": {
+        "family": "fractured-helios",
+        "px_per_tile": 64,
+        "flight_frames": 96,
+        "explosion_frames": 192,
+        "hit_frames": 96,
+        "scar_frames": 480,
+        "trail_frames": 24,
+        "lighting": "separate colour and light maps",
+        "temporal": "Native 60 Hz flight, trail and blast. Coverage-weighted inbetweens from 48 hit poses and 121 scar poses including cold.",
+        "source_sha256": {
+          "atlas.png": "05f304cc3b7da6240bc6fb44aaace0b25097499428425d3f051e28c53f7adcef",
+          "qa.json": "5cfbf29dce7d173c20681b654d95bc9fed517a61217aa13b1407a57372014639",
+          "emission.json": "599a484f98736743b2f54cb520c2f4c2344d5fa90d90ea686b8896d3c84b072b",
+          "hit.json": "b798a84f0ab1a604addab01c202312663cb237ea0a0c9298d17094b7d9165b58"
+        }
+      }
+    },
+    "cobalt-undertow": {
+      "capture": {
+        "pack": "8a5cebeb2021eb6cb88ee373106fd93b397fe8571f6c9efd5850db8e73362ce9",
+        "camera": "3de7359e5bef365b92cad4181d76a423e6b461afef4a6a373114916effacb36f",
+        "control": "eddfdaffb04cc91c8579184e17bda871656bd5cf9c15d6be37f73608e9697fc1",
+        "prototypes": "a55affa4afd42293d8a234c77bca32fe20fb95c2e0c1c28f065b4d952f2b84e0",
+        "profile": "hq64",
+        "family": "cobalt-undertow",
+        "masters": "131da3b0ba5f45e2badaf56aadcb500e802e29fef542082155b19d770b610669",
+        "overrides": "c9fbb053b4dd2bb8e475509ca8ca4b482b09d8b8d477299a0bb73b9024e1713a"
+      },
+      "media": {
+        "family": "cobalt-undertow",
+        "px_per_tile": 64,
+        "flight_frames": 192,
+        "explosion_frames": 192,
+        "hit_frames": 96,
+        "scar_frames": 480,
+        "trail_frames": 24,
+        "lighting": "separate colour and light maps",
+        "temporal": "Native 60 Hz flight, trail and blast. Coverage-weighted inbetweens from 48 hit poses and 121 scar poses including cold.",
+        "source_sha256": {
+          "atlas.png": "0723ac74044584d4ff0333a631b7ff7ee59d7eba8961be56689c4fd83d10dcf9",
+          "qa.json": "175e65145d01025219c9d6e13a9ef99db425b0487d68608a39ef40ecf834fe54",
+          "emission.json": "c226eccdf80351248d864c1762afcdec4917f08ccbd4cb3b8d28481417ae81c3",
+          "hit.json": "b759509cd0e2cb055b6b0086ef9fb15f8913ae002ff81c30cd50b546c0096762"
+        }
+      }
+    },
+    "viridian-thorn": {
+      "capture": {
+        "pack": "8a5cebeb2021eb6cb88ee373106fd93b397fe8571f6c9efd5850db8e73362ce9",
+        "camera": "3de7359e5bef365b92cad4181d76a423e6b461afef4a6a373114916effacb36f",
+        "control": "eddfdaffb04cc91c8579184e17bda871656bd5cf9c15d6be37f73608e9697fc1",
+        "prototypes": "a55affa4afd42293d8a234c77bca32fe20fb95c2e0c1c28f065b4d952f2b84e0",
+        "profile": "hq64",
+        "family": "viridian-thorn",
+        "masters": "2d93443cc88467b276f2fc15958da7710cf03389826c5d8ac0e0f8b833e7b73b",
+        "overrides": "c9fbb053b4dd2bb8e475509ca8ca4b482b09d8b8d477299a0bb73b9024e1713a"
+      },
+      "media": {
+        "family": "viridian-thorn",
+        "px_per_tile": 64,
+        "flight_frames": 192,
+        "explosion_frames": 192,
+        "hit_frames": 96,
+        "scar_frames": 480,
+        "trail_frames": 24,
+        "lighting": "separate colour and light maps",
+        "temporal": "Native 60 Hz flight, trail and blast. Coverage-weighted inbetweens from 48 hit poses and 121 scar poses including cold.",
+        "source_sha256": {
+          "atlas.png": "8ed382ea5ce2d4c4d028011d6848a6dfeecf33ad6f51c8b5cc6ceb96f4c6fe28",
+          "qa.json": "bd4076916807ef139ec582068b1b7d2f8dd229e732f547ab6f1fb5d67382fb34",
+          "emission.json": "8b26c5ab5d1ca2a0ef6ea5d790645150778446b56a729934282696a2cab06641",
+          "hit.json": "540eac46e1fee490dc45195003a5fa04f78acc70a1f5841af20e655381581603"
+        }
+      }
+    }
+  },
+  "master_path": "D:\\ESIR\\renders\\helios-youtube-hq64-r1\\master\\HELIOS - Plasma Effects for Factorio - 4K60.mp4",
+  "camera_sampling": "One native simulation tick per output frame in each cut",
+  "private_projectile_acceleration": 0.0098,
+  "source_px_per_tile": 64,
+  "volley_method": "Six synchronized native 4K passes, one full-resolution effect lane from each",
+  "temporal_sources": "Original one-tick orb, filament, accent and explosion poses. Hits and cooling scars use alpha-weighted inbetweens between original poses.",
+  "music": {
+    "title": "Star Sonata",
+    "credit": "Star Sonata \u2014 StreamBeats (Midnight)",
+    "source": "K:\\Music\\Streambeats\\Synthwave\\7. Midnight\\Star Sonata.wav",
+    "sha256": "9d72f392459ad2fcfaacd7047fc178afeca48075f1b098c0f3c2f37eacd03ab3",
+    "start_seconds": 0,
+    "end_seconds": 104.53333333333333,
+    "fade_out_seconds": 2.4,
+    "gain_db": -5.92,
+    "ducking_db": {
+      "fire": 4,
+      "impact": 5,
+      "six_together": 7
+    },
+    "cue_levels": [
+      {
+        "frame": 0,
+        "kind": "impact",
+        "game_over_music_db": 23.86
+      },
+      {
+        "frame": 283,
+        "kind": "fire",
+        "game_over_music_db": 23.43
+      },
+      {
+        "frame": 441,
+        "kind": "impact",
+        "game_over_music_db": 19.65
+      },
+      {
+        "frame": 1080,
+        "kind": "fire",
+        "game_over_music_db": 12.83
+      },
+      {
+        "frame": 1238,
+        "kind": "impact",
+        "game_over_music_db": 16.2
+      },
+      {
+        "frame": 1877,
+        "kind": "fire",
+        "game_over_music_db": 7.61
+      },
+      {
+        "frame": 2035,
+        "kind": "impact",
+        "game_over_music_db": 11.84
+      },
+      {
+        "frame": 2674,
+        "kind": "fire",
+        "game_over_music_db": 3.81
+      },
+      {
+        "frame": 2832,
+        "kind": "impact",
+        "game_over_music_db": 10.35
+      },
+      {
+        "frame": 3471,
+        "kind": "fire",
+        "game_over_music_db": 5.19
+      },
+      {
+        "frame": 3629,
+        "kind": "impact",
+        "game_over_music_db": 9.69
+      },
+      {
+        "frame": 4268,
+        "kind": "fire",
+        "game_over_music_db": 6.27
+      },
+      {
+        "frame": 4426,
+        "kind": "impact",
+        "game_over_music_db": 8.75
+      },
+      {
+        "frame": 5073,
+        "kind": "impact",
+        "game_over_music_db": 7.91
+      },
+      {
+        "frame": 5690,
+        "kind": "fire",
+        "game_over_music_db": 7.52
+      },
+      {
+        "frame": 5780,
+        "kind": "impact",
+        "game_over_music_db": 12.53
+      }
+    ]
+  },
+  "game_music": false,
+  "game_audio_method": "Twelve original weapon cues plus wind and water",
+  "video_stream_sha256": "5aaa98ddecc82680bce0f6bee078b568132559c8605ed0d3eda7c1f9f794488d"
+}

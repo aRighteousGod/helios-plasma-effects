@@ -1,0 +1,108 @@
+{
+  "prompt": "Challenge broad blur and uniform velocities. How should the first grit, near-side dust and final recoil overlap a fixed ground light on dirt, paving and wet edges? Revise the simple graph and annotate acceptance cues.",
+  "current_graph": {
+    "iterations": 1,
+    "nodes": [
+      {
+        "children": [
+          {
+            "glsl": "void main() {\n  // Top view looks down Z. Scatter small, initially still particles across the footprint and the full tide path.\n  float size = max(footprintRadius, 0.001);\n  vec2 p = (particle.position.xy - effectCenter.xy) / size;\n  float pad = max(particle.radius, 0.0) / size;\n\n  // Subtract an offset disc that crosses the outer rim. The sideways and upward offset leaves unequal horns.\n  // Reserve one visible particle radius at the cut edge. Keep sprite halos within that margin so the bite stays empty.\n  float outer = length(p);\n  float bite = length(p - vec2(0.46, 0.16));\n  if (outer + pad < 1.0 && bite - pad > 0.80) {\n    float rim = 1.0 - smoothstep(0.0, 0.22, 1.0 - outer - pad);\n    float seed = math.random(particle.id);\n    if (rim > 0.35 && seed < 0.22) {\n      // Lift sparse earth flecks vertically. Their top-view silhouettes stay on the solid side of the cut.\n      float age = max(particle.age, 0.0);\n      float dt = max(doc.delta, 0.0);\n      float liftTime = clamp(0.10 - age, 0.0, dt);\n      float fallTime = clamp(0.55 - age, 0.0, dt);\n      particle.velocity += vec3(0.0, 0.0, size * (16.0 * liftTime - 3.0 * fallTime));\n      particle.scale = vec3(0.75 * (1.0 - smoothstep(0.22, 0.55, age)));\n      particle.color = mix(vec3(0.16, 0.065, 0.025), vec3(0.46, 0.24, 0.09), seed / 0.22);\n    } else {\n      // Concentrate the warm contact light on the outer lip and keep the thicker interior quieter.\n      particle.color = mix(vec3(0.48, 0.19, 0.045), vec3(1.0, 0.78, 0.36), rim);\n      particle.scale = vec3(1.0);\n    }\n  } else {\n    // Move a thin wet band toward negative Y. A shared clock keeps the shoreline continuous across particle ages.\n    float t = smoothstep(0.0, max(retreatSeconds, 0.001), doc.time);\n    float shoreY = -1.18 - 0.24 * p.x * p.x - t * max(retreatDistance, 0.0) / size;\n    float depth = shoreY - p.y;\n    if (abs(p.x) + pad < 1.30 && depth > pad && depth < 0.20 - pad) {\n      float edge = 1.0 - smoothstep(0.0, 0.12, depth - pad);\n      particle.color = mix(vec3(0.065, 0.15, 0.17), vec3(0.48, 0.68, 0.65), edge);\n      particle.scale = vec3(1.0);\n    } else {\n      // Let the underlying dry ground show through both the vacated strip and the crescent bite.\n      particle.scale = vec3(0.0);\n    }\n  }\n}",
+            "name": "Crescent and Receding Tide",
+            "params": [
+              {
+                "default": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "label": "Footprint Center",
+                "name": "effectCenter",
+                "type": "VEC"
+              },
+              {
+                "default": 1.0,
+                "label": "Footprint Radius",
+                "name": "footprintRadius",
+                "type": "FLOAT"
+              },
+              {
+                "default": 0.8,
+                "label": "Tide Retreat Distance",
+                "name": "retreatDistance",
+                "type": "FLOAT"
+              },
+              {
+                "default": 1.5,
+                "label": "Tide Retreat Time (s)",
+                "name": "retreatSeconds",
+                "type": "FLOAT"
+              }
+            ],
+            "type": "SCRIPT"
+          }
+        ],
+        "name": "Contact Light and Soil",
+        "settings": {},
+        "type": "FOLDER"
+      }
+    ]
+  },
+  "conversation": [
+    {
+      "prompt": "For a top-down shaped contact light and soil kickup, how can a hollow asymmetric crescent preserve its empty bite, and a receding tidal arc expose a dry strip? Use a simple nxQuestion graph with art advice in comments, referencing only generic particle techniques.",
+      "graph": {
+        "iterations": 1,
+        "nodes": [
+          {
+            "children": [
+              {
+                "glsl": "void main() {\n  // Top view looks down Z. Scatter small, initially still particles across the footprint and the full tide path.\n  float size = max(footprintRadius, 0.001);\n  vec2 p = (particle.position.xy - effectCenter.xy) / size;\n  float pad = max(particle.radius, 0.0) / size;\n\n  // Subtract an offset disc that crosses the outer rim. The sideways and upward offset leaves unequal horns.\n  // Reserve one visible particle radius at the cut edge. Keep sprite halos within that margin so the bite stays empty.\n  float outer = length(p);\n  float bite = length(p - vec2(0.46, 0.16));\n  if (outer + pad < 1.0 && bite - pad > 0.80) {\n    float rim = 1.0 - smoothstep(0.0, 0.22, 1.0 - outer - pad);\n    float seed = math.random(particle.id);\n    if (rim > 0.35 && seed < 0.22) {\n      // Lift sparse earth flecks vertically. Their top-view silhouettes stay on the solid side of the cut.\n      float age = max(particle.age, 0.0);\n      float dt = max(doc.delta, 0.0);\n      float liftTime = clamp(0.10 - age, 0.0, dt);\n      float fallTime = clamp(0.55 - age, 0.0, dt);\n      particle.velocity += vec3(0.0, 0.0, size * (16.0 * liftTime - 3.0 * fallTime));\n      particle.scale = vec3(0.75 * (1.0 - smoothstep(0.22, 0.55, age)));\n      particle.color = mix(vec3(0.16, 0.065, 0.025), vec3(0.46, 0.24, 0.09), seed / 0.22);\n    } else {\n      // Concentrate the warm contact light on the outer lip and keep the thicker interior quieter.\n      particle.color = mix(vec3(0.48, 0.19, 0.045), vec3(1.0, 0.78, 0.36), rim);\n      particle.scale = vec3(1.0);\n    }\n  } else {\n    // Move a thin wet band toward negative Y. A shared clock keeps the shoreline continuous across particle ages.\n    float t = smoothstep(0.0, max(retreatSeconds, 0.001), doc.time);\n    float shoreY = -1.18 - 0.24 * p.x * p.x - t * max(retreatDistance, 0.0) / size;\n    float depth = shoreY - p.y;\n    if (abs(p.x) + pad < 1.30 && depth > pad && depth < 0.20 - pad) {\n      float edge = 1.0 - smoothstep(0.0, 0.12, depth - pad);\n      particle.color = mix(vec3(0.065, 0.15, 0.17), vec3(0.48, 0.68, 0.65), edge);\n      particle.scale = vec3(1.0);\n    } else {\n      // Let the underlying dry ground show through both the vacated strip and the crescent bite.\n      particle.scale = vec3(0.0);\n    }\n  }\n}",
+                "name": "Crescent and Receding Tide",
+                "params": [
+                  {
+                    "default": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "label": "Footprint Center",
+                    "name": "effectCenter",
+                    "type": "VEC"
+                  },
+                  {
+                    "default": 1.0,
+                    "label": "Footprint Radius",
+                    "name": "footprintRadius",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 0.8,
+                    "label": "Tide Retreat Distance",
+                    "name": "retreatDistance",
+                    "type": "FLOAT"
+                  },
+                  {
+                    "default": 1.5,
+                    "label": "Tide Retreat Time (s)",
+                    "name": "retreatSeconds",
+                    "type": "FLOAT"
+                  }
+                ],
+                "type": "SCRIPT"
+              }
+            ],
+            "name": "Contact Light and Soil",
+            "settings": {},
+            "type": "FOLDER"
+          }
+        ]
+      }
+    }
+  ],
+  "provider": "Codex CLI using existing login and model default",
+  "max_iterations": 1,
+  "effort": "high",
+  "self_check": false,
+  "applied_to_scene": false,
+  "started": 1796606203.9608464
+}

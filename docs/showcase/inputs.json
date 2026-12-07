@@ -1,0 +1,176 @@
+{
+  "captive-sun": {
+    "capture": {
+      "pack": "8a5cebeb2021eb6cb88ee373106fd93b397fe8571f6c9efd5850db8e73362ce9",
+      "camera": "3de7359e5bef365b92cad4181d76a423e6b461afef4a6a373114916effacb36f",
+      "control": "eddfdaffb04cc91c8579184e17bda871656bd5cf9c15d6be37f73608e9697fc1",
+      "prototypes": "a55affa4afd42293d8a234c77bca32fe20fb95c2e0c1c28f065b4d952f2b84e0",
+      "profile": "hq64",
+      "family": "captive-sun",
+      "masters": "287169152559d77143b04d5462fd137da9eafcdb1d316f6ae768d981492acb2c",
+      "overrides": "c9fbb053b4dd2bb8e475509ca8ca4b482b09d8b8d477299a0bb73b9024e1713a"
+    },
+    "media": {
+      "family": "captive-sun",
+      "px_per_tile": 64,
+      "flight_frames": 96,
+      "explosion_frames": 192,
+      "hit_frames": 96,
+      "scar_frames": 480,
+      "trail_frames": 24,
+      "lighting": "separate colour and light maps",
+      "temporal": "Native 60 Hz flight, trail and blast. Coverage-weighted inbetweens from 48 hit poses and 121 scar poses including cold.",
+      "source_sha256": {
+        "atlas.png": "f67fd86c4182d580d0a5c2300db5d3abc5917dbeae6808e8cbd6c31f57b2b612",
+        "qa.json": "ffe2a1a1c3dffddeb36f5a40727675603f2e251f8c0bd679defc88f6e3c7f44a",
+        "emission.json": "4bbed765d3b701560e0fcc10e6e1d341b02324e8ee6e698d83a895cf2aa0e133",
+        "hit.json": "a828638e85be93192cb2be2b4ded97b93eff85a1aac6008e2588bbbaec73d3d3"
+      }
+    }
+  },
+  "eclipse-engine": {
+    "capture": {
+      "pack": "8a5cebeb2021eb6cb88ee373106fd93b397fe8571f6c9efd5850db8e73362ce9",
+      "camera": "3de7359e5bef365b92cad4181d76a423e6b461afef4a6a373114916effacb36f",
+      "control": "eddfdaffb04cc91c8579184e17bda871656bd5cf9c15d6be37f73608e9697fc1",
+      "prototypes": "a55affa4afd42293d8a234c77bca32fe20fb95c2e0c1c28f065b4d952f2b84e0",
+      "profile": "hq64",
+      "family": "eclipse-engine",
+      "masters": "ef00e29f88a50abfe6976bddf510a3bf56a535114422689a6e917b9dbd601e19",
+      "overrides": "c9fbb053b4dd2bb8e475509ca8ca4b482b09d8b8d477299a0bb73b9024e1713a"
+    },
+    "media": {
+      "family": "eclipse-engine",
+      "px_per_tile": 64,
+      "flight_frames": 96,
+      "explosion_frames": 192,
+      "hit_frames": 96,
+      "scar_frames": 480,
+      "trail_frames": 24,
+      "lighting": "separate colour and light maps",
+      "temporal": "Native 60 Hz flight, trail and blast. Coverage-weighted inbetweens from 48 hit poses and 121 scar poses including cold.",
+      "source_sha256": {
+        "atlas.png": "994c5d0dcd6dd1030a7559df8021f40367d7a865670d303c77140a099abe8b02",
+        "qa.json": "5fa6e3074a90ab41fd73c06a78160d9106fcc8ac7ef3b3276d1b7a243fe37138",
+        "emission.json": "126183761264dc40b9ab88dfb34418b8ba83e086619141ef8c3dc8ea5568a605",
+        "hit.json": "a1c9fcbf19f08395e64775f83d575a8e805f79b767c492ee4e05af599a25a548"
+      }
+    }
+  },
+  "shear-star": {
+    "capture": {
+      "pack": "8a5cebeb2021eb6cb88ee373106fd93b397fe8571f6c9efd5850db8e73362ce9",
+      "camera": "3de7359e5bef365b92cad4181d76a423e6b461afef4a6a373114916effacb36f",
+      "control": "eddfdaffb04cc91c8579184e17bda871656bd5cf9c15d6be37f73608e9697fc1",
+      "prototypes": "a55affa4afd42293d8a234c77bca32fe20fb95c2e0c1c28f065b4d952f2b84e0",
+      "profile": "hq64",
+      "family": "shear-star",
+      "masters": "eb9fb4001c2dd74a03ba24d4a459a13d470a31e54635bad43e240f5ed8ede5ae",
+      "overrides": "c9fbb053b4dd2bb8e475509ca8ca4b482b09d8b8d477299a0bb73b9024e1713a"
+    },
+    "media": {
+      "family": "shear-star",
+      "px_per_tile": 64,
+      "flight_frames": 96,
+      "explosion_frames": 192,
+      "hit_frames": 96,
+      "scar_frames": 480,
+      "trail_frames": 24,
+      "lighting": "separate colour and light maps",
+      "temporal": "Native 60 Hz flight, trail and blast. Coverage-weighted inbetweens from 48 hit poses and 121 scar poses including cold.",
+      "source_sha256": {
+        "atlas.png": "20277dabab2449c3016f0354b0c541b5d21a687962892f0c3e047b72ca837dd1",
+        "qa.json": "453ed0cbb873024a53f0b57a485003423ccf5ccc5492f51e8d5da8a53d2cf4ab",
+        "emission.json": "0fd55a38f2f2279c502fd9ad94da8045834677eec71ae525c42ff0aa5f29cb61",
+        "hit.json": "070c480771e0bd2751c7ca106132a2f35ad89a15fdfceb33f3dba172c71f701f"
+      }
+    }
+  },
+  "fractured-helios": {
+    "capture": {
+      "pack": "8a5cebeb2021eb6cb88ee373106fd93b397fe8571f6c9efd5850db8e73362ce9",
+      "camera": "3de7359e5bef365b92cad4181d76a423e6b461afef4a6a373114916effacb36f",
+      "control": "eddfdaffb04cc91c8579184e17bda871656bd5cf9c15d6be37f73608e9697fc1",
+      "prototypes": "a55affa4afd42293d8a234c77bca32fe20fb95c2e0c1c28f065b4d952f2b84e0",
+      "profile": "hq64",
+      "family": "fractured-helios",
+      "masters": "a597eb93f59678826518bd10fbbe0a4d09285647595cf2b4edf3f943f09bf0ed",
+      "overrides": "c9fbb053b4dd2bb8e475509ca8ca4b482b09d8b8d477299a0bb73b9024e1713a"
+    },
+    "media": {
+      "family": "fractured-helios",
+      "px_per_tile": 64,
+      "flight_frames": 96,
+      "explosion_frames": 192,
+      "hit_frames": 96,
+      "scar_frames": 480,
+      "trail_frames": 24,
+      "lighting": "separate colour and light maps",
+      "temporal": "Native 60 Hz flight, trail and blast. Coverage-weighted inbetweens from 48 hit poses and 121 scar poses including cold.",
+      "source_sha256": {
+        "atlas.png": "05f304cc3b7da6240bc6fb44aaace0b25097499428425d3f051e28c53f7adcef",
+        "qa.json": "5cfbf29dce7d173c20681b654d95bc9fed517a61217aa13b1407a57372014639",
+        "emission.json": "599a484f98736743b2f54cb520c2f4c2344d5fa90d90ea686b8896d3c84b072b",
+        "hit.json": "b798a84f0ab1a604addab01c202312663cb237ea0a0c9298d17094b7d9165b58"
+      }
+    }
+  },
+  "cobalt-undertow": {
+    "capture": {
+      "pack": "8a5cebeb2021eb6cb88ee373106fd93b397fe8571f6c9efd5850db8e73362ce9",
+      "camera": "3de7359e5bef365b92cad4181d76a423e6b461afef4a6a373114916effacb36f",
+      "control": "eddfdaffb04cc91c8579184e17bda871656bd5cf9c15d6be37f73608e9697fc1",
+      "prototypes": "a55affa4afd42293d8a234c77bca32fe20fb95c2e0c1c28f065b4d952f2b84e0",
+      "profile": "hq64",
+      "family": "cobalt-undertow",
+      "masters": "131da3b0ba5f45e2badaf56aadcb500e802e29fef542082155b19d770b610669",
+      "overrides": "c9fbb053b4dd2bb8e475509ca8ca4b482b09d8b8d477299a0bb73b9024e1713a"
+    },
+    "media": {
+      "family": "cobalt-undertow",
+      "px_per_tile": 64,
+      "flight_frames": 192,
+      "explosion_frames": 192,
+      "hit_frames": 96,
+      "scar_frames": 480,
+      "trail_frames": 24,
+      "lighting": "separate colour and light maps",
+      "temporal": "Native 60 Hz flight, trail and blast. Coverage-weighted inbetweens from 48 hit poses and 121 scar poses including cold.",
+      "source_sha256": {
+        "atlas.png": "0723ac74044584d4ff0333a631b7ff7ee59d7eba8961be56689c4fd83d10dcf9",
+        "qa.json": "175e65145d01025219c9d6e13a9ef99db425b0487d68608a39ef40ecf834fe54",
+        "emission.json": "c226eccdf80351248d864c1762afcdec4917f08ccbd4cb3b8d28481417ae81c3",
+        "hit.json": "b759509cd0e2cb055b6b0086ef9fb15f8913ae002ff81c30cd50b546c0096762"
+      }
+    }
+  },
+  "viridian-thorn": {
+    "capture": {
+      "pack": "8a5cebeb2021eb6cb88ee373106fd93b397fe8571f6c9efd5850db8e73362ce9",
+      "camera": "3de7359e5bef365b92cad4181d76a423e6b461afef4a6a373114916effacb36f",
+      "control": "eddfdaffb04cc91c8579184e17bda871656bd5cf9c15d6be37f73608e9697fc1",
+      "prototypes": "a55affa4afd42293d8a234c77bca32fe20fb95c2e0c1c28f065b4d952f2b84e0",
+      "profile": "hq64",
+      "family": "viridian-thorn",
+      "masters": "2d93443cc88467b276f2fc15958da7710cf03389826c5d8ac0e0f8b833e7b73b",
+      "overrides": "c9fbb053b4dd2bb8e475509ca8ca4b482b09d8b8d477299a0bb73b9024e1713a"
+    },
+    "media": {
+      "family": "viridian-thorn",
+      "px_per_tile": 64,
+      "flight_frames": 192,
+      "explosion_frames": 192,
+      "hit_frames": 96,
+      "scar_frames": 480,
+      "trail_frames": 24,
+      "lighting": "separate colour and light maps",
+      "temporal": "Native 60 Hz flight, trail and blast. Coverage-weighted inbetweens from 48 hit poses and 121 scar poses including cold.",
+      "source_sha256": {
+        "atlas.png": "8ed382ea5ce2d4c4d028011d6848a6dfeecf33ad6f51c8b5cc6ceb96f4c6fe28",
+        "qa.json": "bd4076916807ef139ec582068b1b7d2f8dd229e732f547ab6f1fb5d67382fb34",
+        "emission.json": "8b26c5ab5d1ca2a0ef6ea5d790645150778446b56a729934282696a2cab06641",
+        "hit.json": "540eac46e1fee490dc45195003a5fa04f78acc70a1f5841af20e655381581603"
+      }
+    }
+  }
+}
